@@ -1,0 +1,32 @@
+---
+import Pendente from '../Pendente.astro';
+
+const perguntas = [
+  ['Quanto custa?', 'A primeira conversa não tem custo. O diagnóstico tem preço fixo de [preço do diagnóstico] e leva [prazo do diagnóstico]. O CFO as a Service é uma mensalidade a partir de [preço mensal do CFO as a Service]. O valor depende da dedicação e da complexidade: faturamento, número de empresas e de contas bancárias, volume de lançamentos e frequência de reuniões. A reestruturação com IA tem preço fechado, definido depois do diagnóstico, quando já se conhece o tamanho do trabalho, [forma de pagamento: por exemplo, por etapa entregue]. Licenças e uso de IA aparecem na proposta antes de começar e entram na conta da economia.'],
+  ['Preciso trocar meus sistemas?', 'Não necessariamente. A automação parte do que você já usa: sistema de gestão, planilhas, extratos, e-mail e WhatsApp. O diagnóstico indica o que manter, ajustar, integrar, trocar ou desligar. Trocar só entra na recomendação quando a conta mostra que manter custa mais, com custo e prazo na mesa.'],
+  ['A IA decide sozinha ou mexe no meu dinheiro?', 'Não. A IA concilia, confere, prepara e alerta. Quem decide é uma pessoa. Nenhum pagamento sai sem aprovação de alguém da sua empresa e, acima da alçada, duas pessoas aprovam. O que foge da regra vai para uma pessoa, e tudo fica registrado.'],
+  ['Meus dados ficam seguros?', 'A IA acessa só os dados que você autorizar, de preferência só para leitura. Os acessos ficam em nome da sua empresa, e você pode retirá-los quando quiser. Dados pessoais são tratados conforme a LGPD (Lei Geral de Proteção de Dados), só para a finalidade combinada. [Ferramentas de IA usadas, local de processamento dos dados e cláusula de confidencialidade: a confirmar.]'],
+  ['Como vocês medem a economia? Vocês garantem resultado?', 'Não garantimos. Medimos. Antes de começar, combinamos por escrito a linha de base, o período de medição e quem na sua empresa valida o número. Depois, aplicamos a fórmula publicada nesta página e mostramos a economia realizada contra a projetada, com o efeito no caixa separado da capacidade liberada: no fim do período de medição e, no CFO as a Service, todo mês. Os resultados da trajetória do sócio-fundador mostram experiência. Não são promessa.'],
+  ['Qual a diferença para um BPO financeiro e para o meu contador?', 'O contador cuida da contabilidade e das obrigações fiscais. O BPO financeiro (terceirização da rotina financeira) executa tarefas: lança, paga e concilia. O CFO as a Service lidera: organiza caixa e fechamento, planeja, apoia as decisões, negocia com bancos e fornecedores e responde pelos números com você. Com a reestruturação, a rotina passa a dar menos trabalho, em vez de só mudar de mãos. Trabalhamos junto com o seu contador e, se houver, com o seu BPO.'],
+  ['Em quanto tempo começamos?', 'A primeira conversa acontece em até [prazo para a primeira conversa]. O diagnóstico começa em até [prazo após o aceite] e leva [prazo do diagnóstico]. No CFO as a Service, as primeiras entregas saem em [prazo de implantação]: caixa consolidado, calendário de fechamento e primeira reunião de resultados.'],
+  ['O atendimento é remoto ou presencial?', 'A rotina é [remota, com reuniões por vídeo e contato por WhatsApp: a confirmar]. Visitas presenciais: [frequência] em [região atendida]. O diagnóstico pode incluir [visita à operação], quando o processo pede.'],
+];
+---
+<section class="secao secao--nevoa" id="perguntas" aria-labelledby="perg-titulo">
+  <div class="dentro perguntas">
+    <h2 class="titulo-secao" id="perg-titulo">Perguntas frequentes</h2>
+    <div>
+      {perguntas.map(([p, r]) => (
+        <details class="abre">
+          <summary>{p}</summary>
+          <p class="abre__corpo"><Pendente texto={r} /></p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .perguntas { max-width: 52rem; }
+  .perguntas summary { font-size: 1.08rem; }
+</style>

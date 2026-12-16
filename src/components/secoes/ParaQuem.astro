@@ -1,0 +1,56 @@
+---
+import Pendente from '../Pendente.astro';
+
+const sim = [
+  'Sua empresa é pequena ou média, de qualquer setor: indústria, comércio, distribuição, serviços, saúde, educação, agronegócio e outros.',
+  'Fatura [faixa de faturamento atendida].',
+  'Você precisa de liderança financeira sênior, mas ainda não comporta um diretor financeiro em tempo integral.',
+  'Você só sabe o resultado do mês tarde demais para agir.',
+  'Sua equipe gasta horas copiando, digitando e conferindo dados em sistemas que não conversam.',
+  'O custo administrativo cresceu junto com o volume.',
+  'Você presta contas a sócios, conselho ou bancos e precisa de números confiáveis.',
+  'Você quer usar IA com regra, controle e economia medida em reais.',
+];
+const nao = [
+  'Você quer só um software pronto, sem mexer em nenhum processo.',
+  'Você quer que a IA aprove ou faça pagamentos sozinha.',
+  'Você quer garantia de economia. Nós medimos o resultado. Não prometemos número.',
+  'Você procura recomendação de investimentos. Não fazemos esse trabalho.',
+  'Você precisa só de contabilidade e obrigações fiscais. Nesse caso, o parceiro certo é o seu contador.',
+  'Você quer só terceirizar a rotina, sem liderança nem mudança de processo. Nesse caso, um BPO financeiro atende melhor.',
+  'Ninguém na empresa pode acompanhar o trabalho.',
+];
+---
+<section class="secao" id="para-quem" aria-label="Para quem é e para quem não é">
+  <div class="dentro grade-2 para-quem">
+    <div class="coluna coluna--sim">
+      <h2 class="titulo-secao">É para você se</h2>
+      <ul>{sim.map((s) => <li><Pendente texto={s} /></li>)}</ul>
+    </div>
+    <div class="coluna coluna--nao">
+      <h2 class="titulo-secao">Não é para você se</h2>
+      <ul>{nao.map((n) => <li>{n}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .para-quem { gap: 3rem 4rem; }
+  .coluna ul { list-style: none; padding: 0; margin: 0; }
+  .coluna li {
+    position: relative;
+    padding: 0.8rem 0 0.8rem 2rem;
+    border-bottom: 1px solid var(--linha);
+  }
+  .coluna li::before {
+    position: absolute;
+    left: 0;
+    top: 0.8rem;
+    font-weight: 700;
+    width: 1.3rem;
+    text-align: center;
+  }
+  .coluna--sim li::before { content: '✓'; color: var(--azul); }
+  .coluna--nao li::before { content: '✕'; color: var(--aco); }
+  .coluna--nao .titulo-secao { border-color: var(--aco); color: var(--aco); }
+</style>

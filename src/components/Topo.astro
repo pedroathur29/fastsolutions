@@ -1,0 +1,36 @@
+---
+import { menu, site } from '../data/site.ts';
+import BotaoWhats from './BotaoWhats.astro';
+interface Props { extras?: { rotulo: string; href: string }[] }
+const itens = [...menu, ...(Astro.props.extras ?? [])];
+---
+<header class="topo">
+  <div class="topo__dentro">
+    <a class="topo__logo" href="/" aria-label="Fast Solutions, início">
+      <img src="/logo.svg" alt="Fast Solutions" width="190" height="27" />
+    </a>
+    <nav class="topo__menu" aria-label="Seções">
+      <ul>
+        {itens.map((i) => <li><a href={i.href}>{i.rotulo}</a></li>)}
+      </ul>
+    </nav>
+    <BotaoWhats mensagem={site.mensagens.hero} class="topo__botao">Falar no WhatsApp</BotaoWhats>
+    <details class="topo__celular">
+      <summary>Menu</summary>
+      <nav aria-label="Seções no celular">
+        <ul>
+          {itens.map((i) => <li><a href={i.href}>{i.rotulo}</a></li>)}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script is:inline>
+  // Fecha o menu do celular depois de tocar num item, para ele não cobrir o título da seção.
+  document.querySelectorAll('.topo__celular a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      link.closest('.topo__celular').open = false;
+    });
+  });
+</script>

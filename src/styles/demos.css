@@ -1,0 +1,220 @@
+/* Telas de demonstração, gráficos e movimento. */
+
+.demo {
+  margin: 0;
+  background: var(--branco);
+  color: var(--aco);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(4, 10, 22, 0.35);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.demo__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid var(--linha);
+}
+.demo__titulo { font-weight: 700; color: var(--marinho); }
+.demo__aviso {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--pendente);
+  color: var(--marinho);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.demo__corpo { padding: 1.1rem; }
+.demo__rodape {
+  padding: 0.7rem 1.1rem;
+  background: var(--nevoa);
+  font-weight: 600;
+  color: var(--marinho);
+  font-size: 0.82rem;
+}
+.demo p { margin: 0; max-width: none; }
+
+.saldo {
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--marinho);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.demo .saldo__rotulo { font-size: 0.82rem; color: #5b6777; }
+
+.grafico {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 90px;
+  margin: 1rem 0 0.75rem;
+  border-bottom: 2px solid var(--marinho);
+}
+.grafico span {
+  flex: 1;
+  height: calc(var(--valor) * 1%);
+  background: #b9c6e8;
+  transform-origin: bottom;
+}
+.grafico span:last-child { background: var(--azul); }
+
+.eventos { list-style: none; margin: 0; padding: 0; }
+.eventos li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--nevoa);
+}
+.eventos li > span:not(.falso-botao) { flex: 1; min-width: 0; }
+.eventos small { display: block; color: #5b6777; }
+.eventos b { color: var(--marinho); white-space: nowrap; }
+
+.selo {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.selo--ok { background: #d8f1e2; color: #11603a; }
+.selo--alerta { background: #ffe7b8; color: #7a4a00; }
+.selo--prazo { background: #dfe7fb; color: var(--azul-escuro); }
+
+.falso-botao {
+  flex: none;
+  background: var(--azul);
+  color: var(--branco);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--raio);
+}
+
+.conversa { display: flex; flex-direction: column; gap: 0.6rem; }
+.demo .balao {
+  align-self: flex-start;
+  max-width: 85%;
+  background: var(--nevoa);
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px 10px 10px 2px;
+}
+.demo .balao--meu {
+  align-self: flex-end;
+  background: #d6f2df;
+  border-radius: 10px 10px 2px 10px;
+}
+.balao b { color: var(--marinho); }
+
+/* ---------- Barras de antes e depois ---------- */
+
+.barras { display: grid; gap: 1.25rem; margin: 1.5rem 0; }
+.barras__item h4 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.barras__linha { display: flex; align-items: center; gap: 0.75rem; font-size: 0.82rem; }
+.barras__trilho { flex: 1; }
+.barra {
+  display: block;
+  height: 0.9rem;
+  margin: 0.15rem 0;
+  width: calc(var(--valor) / 60 * 100%);
+  transform-origin: left;
+}
+.barra--antes { background: #aab6c8; }
+.barra--depois { background: var(--azul); }
+.barras__valor { width: 6.5rem; color: var(--marinho); font-weight: 600; white-space: nowrap; }
+
+/* ---------- Linha do tempo dos 3 passos ---------- */
+
+.linha-tempo {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.linha-tempo li {
+  position: relative;
+  padding-top: 2.4rem;
+  padding-right: 1rem;
+  font-weight: 700;
+  color: var(--marinho);
+  line-height: 1.35;
+}
+.linha-tempo li::before {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--marinho);
+  transform-origin: left;
+}
+.linha-tempo li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--azul);
+  border: 4px solid var(--nevoa);
+}
+.linha-tempo li:last-child::before { right: auto; width: 1.5rem; }
+.linha-tempo .seta { position: absolute; top: -0.15rem; right: 0.6rem; font-size: 1.2rem; line-height: 1.4; background: var(--nevoa); padding: 0 0.3rem; }
+@media (max-width: 560px) {
+  .linha-tempo { grid-template-columns: 1fr; }
+  .linha-tempo li,
+  .linha-tempo li:last-child { padding: 0 0 1.4rem 2.5rem; min-height: 1.5rem; }
+  .linha-tempo li::before,
+  .linha-tempo li:last-child::before { top: 0; bottom: 0; left: 0.6rem; right: auto; width: 4px; height: auto; transform-origin: top; }
+  .linha-tempo li:last-child::before { display: none; }
+  .linha-tempo .seta { display: none; }
+}
+
+/* ---------- Movimento ----------
+   Só existe com JavaScript e para quem não desligou animações.
+   Sem isso, tudo aparece pronto. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-animar] .eventos li,
+  .js [data-animar] .balao {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    transition-delay: calc(0.5s + var(--ordem) * 0.45s);
+  }
+  .js [data-animar] .grafico span {
+    transform: scaleY(0);
+    transition: transform 0.6s ease-out;
+    transition-delay: calc(var(--ordem) * 0.08s);
+  }
+  .js [data-animar] .barra,
+  .js [data-animar].linha-tempo li::before {
+    transform: scaleX(0);
+    transition: transform 0.8s ease-out;
+  }
+  .js [data-animar].linha-tempo li:nth-child(2)::before { transition-delay: 0.5s; }
+  .js [data-animar].linha-tempo li:nth-child(3)::before { transition-delay: 1s; }
+
+  @media (max-width: 560px) {
+    .js [data-animar].linha-tempo li::before { transform: scaleY(0); }
+  }
+
+  .js [data-animar].visto .eventos li,
+  .js [data-animar].visto .balao { opacity: 1; transform: none; }
+  .js [data-animar].visto .grafico span,
+  .js [data-animar].visto .barra,
+  .js [data-animar].visto.linha-tempo li::before { transform: none; }
+}

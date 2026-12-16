@@ -1,0 +1,24 @@
+---
+import BotaoWhats from '../BotaoWhats.astro';
+import Pendente from '../Pendente.astro';
+import { site } from '../../data/site.ts';
+---
+<section class="secao secao--escura final" id="contato" aria-labelledby="final-titulo">
+  <div class="dentro">
+    <h2 class="titulo-secao" id="final-titulo">Sua empresa precisa de um CFO? Comece por uma conversa.</h2>
+    <p class="abertura">
+      <Pendente texto="Em [duração da conversa], sem custo, você conta como estão o caixa e os custos." />
+      Você sai sabendo se o diagnóstico faz sentido e o que ele vai entregar.
+    </p>
+    <div class="botoes">
+      <BotaoWhats mensagem={site.mensagens.final}>Falar no WhatsApp</BotaoWhats>
+    </div>
+    <p class="final__numero">WhatsApp {site.numeroFormatado}</p>
+  </div>
+</section>
+
+<style>
+  .final { padding-block: clamp(5rem, 11vw, 9rem); }
+  .final .titulo-secao { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+  .final__numero { font-weight: 600; color: var(--branco); }
+</style>

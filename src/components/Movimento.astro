@@ -1,0 +1,33 @@
+---
+// Anima os gráficos quando aparecem na tela. Os valores finais já estão no HTML.
+---
+<script is:inline>
+  (function () {
+    var parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (parado || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js');
+
+    function contar(el) {
+      var alvo = Number(el.getAttribute('data-contar'));
+      var inicio = null;
+      function passo(agora) {
+        if (inicio === null) inicio = agora;
+        var t = Math.min((agora - inicio) / 1200, 1);
+        el.textContent = Math.round(alvo * (1 - Math.pow(1 - t, 3))).toLocaleString('pt-BR');
+        if (t < 1) requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    }
+
+    var olho = new IntersectionObserver(function (itens) {
+      itens.forEach(function (item) {
+        if (!item.isIntersecting) return;
+        item.target.classList.add('visto');
+        item.target.querySelectorAll('[data-contar]').forEach(contar);
+        olho.unobserve(item.target);
+      });
+    }, { threshold: 0.25 });
+
+    document.querySelectorAll('[data-animar]').forEach(function (el) { olho.observe(el); });
+  })();
+</script>

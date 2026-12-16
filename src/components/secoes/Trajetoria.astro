@@ -1,0 +1,136 @@
+---
+const numeros = [
+  ['Mais de 20 anos', 'em finanças corporativas'],
+  ['Mais de R$ 50 milhões', 'em crédito viabilizado'],
+  ['Mais de R$ 20 milhões', 'em financiamentos renegociados'],
+  ['Mais de R$ 3 milhões por ano', 'de economia em despesas operacionais com renegociação de contratos'],
+];
+
+const grupos = [
+  ['Custos, contratos e compras', [
+    'Como gerente administrativo-financeiro, mais de R$ 1 milhão por ano de economia em despesas operacionais e contratos renegociados para ajustar os compromissos ao caixa.',
+    'Prazo do processo de compras 30% menor.',
+  ]],
+  ['Cobrança e crédito a clientes', [
+    'Inadimplência 30% menor com regras de cobrança automatizadas.',
+    'Como gerente de operações, inadimplência de 10% para 4% com uma política de crédito.',
+    'Como gerente administrativo-financeiro, inadimplência de 4% para 2%.',
+  ]],
+  ['Processos e sistemas', [
+    'Implantações de ERP (Oracle NetSuite), de faturamento e CRM (Salesforce) e de uma plataforma de compras.',
+    'Revisão de negócio com mais de 50 iniciativas de automação de processos.',
+    'Como gerente de operações, implantação de ERP e estoque rebalanceado em cerca de 30%.',
+  ]],
+  ['Governança e prestação de contas', [
+    'Governança de pagamentos com dupla aprovação acima da alçada e trilha de auditoria.',
+    'Auditorias externas de firmas Big Four (as quatro maiores firmas de auditoria) com parecer sem ressalvas, isto é, o auditor concluiu que as demonstrações financeiras representam adequadamente a situação da empresa, em todos os aspectos relevantes.',
+    'Relatórios de indicadores de desempenho para o conselho.',
+  ]],
+  ['Diagnóstico e pessoas', [
+    'Como especialista financeiro sênior em uma consultoria de gestão financeira, diagnósticos econômico-financeiros de empresas clientes: rentabilidade por unidade de negócio, EBITDA (resultado da operação antes de juros, impostos, depreciação e amortização), margem de contribuição, ponto de equilíbrio e ciclo de caixa. Também painéis gerenciais, modelo de fluxo de caixa, políticas e treinamento.',
+    'Liderou equipes de até 30 pessoas.',
+    'Conduziu um workshop de IA para Finanças voltado a uma equipe financeira.',
+  ]],
+] as const;
+
+const ferramentas = [
+  ['Tesouraria', 'Consolida automaticamente o caixa de várias empresas e bancos, com conciliação e alertas de vencimento.', 'o saldo de todas as contas em um só lugar, todo dia, sem ninguém montar planilha.'],
+  ['Contratos de fornecedores', 'Antecipa renovações e mede a economia de cada renegociação.', 'nenhum contrato renova sem que alguém decida, e cada renegociação tem o ganho registrado.'],
+  ['Custos de nuvem', 'Painel atualizado todo dia com o gasto em serviços de nuvem (o que o mercado chama de FinOps).', 'o custo de software e de nuvem visível antes de a fatura chegar.'],
+];
+---
+<section class="secao" id="trajetoria" aria-labelledby="traj-titulo">
+  <div class="dentro">
+    <span class="chapeu">Trajetória</span>
+    <h2 class="titulo-secao" id="traj-titulo">O que o sócio-fundador já entregou como executivo</h2>
+    <p class="aviso">
+      Números da trajetória do sócio-fundador, nas empresas em que atuou. Não são resultados de clientes da Fast
+      Solutions nem promessa para a sua empresa. As empresas não são identificadas por confidencialidade.
+    </p>
+
+    <ul class="numeros" aria-label="Em números">
+      {numeros.map(([valor, rotulo]) => (
+        <li><strong>{valor}</strong> <span>{rotulo}</span></li>
+      ))}
+    </ul>
+
+    <div class="grupos">
+      {grupos.map(([tema, itens]) => (
+        <details class="abre">
+          <summary>{tema}</summary>
+          <ul class="lista abre__corpo">{itens.map((i) => <li>{i}</li>)}</ul>
+        </details>
+      ))}
+    </div>
+
+    <div class="ferramentas">
+      <h3>Ferramentas que o sócio-fundador construiu com IA</h3>
+      <p>Ele é executivo de finanças, não programador.</p>
+      <blockquote>
+        <p>“A IA escreve o código, eu decido o que construir e reviso cada entrega.”</p>
+        <footer>O sócio-fundador</footer>
+      </blockquote>
+      <ul class="ferramentas__lista">
+        {ferramentas.map(([nome, oque, parecida]) => (
+          <li>
+            <h4>{nome}</h4>
+            <p>{oque}</p>
+            <p class="ferramentas__parecida"><em>Uma automação parecida na sua empresa:</em> {parecida}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="nota">
+        Essas ferramentas foram construídas pelo sócio-fundador como executivo de finanças. Não são produtos da Fast
+        Solutions e não estão à venda. Mostram o que ele sabe construir com IA. Para cada cliente, construímos ou
+        implantamos automações parecidas, feitas para a operação dele e em nome da empresa cliente.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .numeros {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    border-block: 6px solid var(--marinho);
+  }
+  .numeros li { padding: 1.5rem 1.5rem 1.5rem 0; }
+  .numeros li + li { border-left: 1px solid var(--linha); padding-left: 1.5rem; }
+  .numeros strong {
+    display: block;
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+  }
+  .numeros span { font-size: 0.92rem; }
+  @media (max-width: 1000px) {
+    .numeros li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--linha); }
+  }
+  .grupos { max-width: 52rem; }
+  .ferramentas {
+    margin-top: 3.5rem;
+    background: var(--nevoa);
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  blockquote {
+    margin: 1.5rem 0 2rem;
+    padding-left: 1.25rem;
+    border-left: 6px solid var(--marinho);
+  }
+  blockquote p { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; color: var(--marinho); line-height: 1.35; margin-bottom: 0.4rem; }
+  blockquote footer { font-size: 0.9rem; }
+  .ferramentas__lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .ferramentas__lista li { background: var(--branco); padding: 1.25rem 1.4rem; border-top: 4px solid var(--marinho); }
+  .ferramentas__parecida { font-size: 0.92rem; margin: 0; }
+  .ferramentas__parecida em { font-style: normal; font-weight: 600; color: var(--marinho); }
+</style>

@@ -1,0 +1,58 @@
+---
+const principios = ['Todo número com a sua fonte.', 'A decisão fica com quem responde por ela.', 'Finanças com IA.'];
+---
+<section class="secao secao--nevoa" id="quem-conduz" aria-labelledby="quem-titulo">
+  <div class="dentro quem">
+    <div>
+      <h2 class="titulo-secao" id="quem-titulo">Quem conduz</h2>
+      <p>
+        O sócio-fundador da Fast Solutions é executivo de finanças, com mais de 20 anos em finanças corporativas. Ao
+        longo da carreira, reportou ao CEO e chegou a responder, ao mesmo tempo, por tesouraria, planejamento
+        financeiro, contabilidade, tributos, jurídico, compras, serviços gerais, faturamento e cobrança.
+      </p>
+      <p>
+        Foi analista sênior de tesouraria, gerente administrativo-financeiro à frente de 7 pessoas e gerente de
+        operações à frente de 30. Como especialista financeiro sênior em uma consultoria de gestão financeira, fez
+        diagnósticos econômico-financeiros de empresas clientes.
+      </p>
+      <p>
+        Liderou implantações de sistemas de gestão, faturamento e compras. Não é programador: constrói ferramentas de
+        finanças com IA. A IA escreve o código; ele decide o que construir e revisa cada entrega.
+      </p>
+      <p>
+        É formado em Administração, pós-graduado em Finanças e Controladoria (INPG) e cursou Liderança Centrada no
+        Coaching (FGV). Trabalha com duas regras: todo número com a sua fonte; a decisão com quem responde por ela.
+      </p>
+    </div>
+    <div class="principios">
+      <h3>Princípios</h3>
+      <ul>{principios.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quem {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .principios {
+    background: var(--marinho);
+    color: var(--branco);
+    padding: 2rem;
+  }
+  .principios h3 { color: #8fb0ff; font-size: 0.95rem; font-weight: 600; }
+  .principios ul { list-style: none; margin: 0; padding: 0; }
+  .principios li {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  @media (max-width: 860px) {
+    .quem { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>

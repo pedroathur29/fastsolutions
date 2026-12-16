@@ -1,0 +1,12 @@
+---
+import { linkWhats } from '../lib/whatsapp.ts';
+interface Props {
+  mensagem: string;
+  variante?: 'principal' | 'secundario' | 'texto';
+  class?: string;
+}
+const { mensagem, variante = 'principal', class: extra = '' } = Astro.props;
+---
+<a class={`botao botao--${variante} ${extra}`.trim()} href={linkWhats(mensagem)} target="_blank" rel="noopener">
+  <slot />
+</a>

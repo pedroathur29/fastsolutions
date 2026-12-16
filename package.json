@@ -1,0 +1,19 @@
+{
+  "name": "fast-solutions-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "logo": "node scripts/gerar-logo.mjs",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "opentype.js": "^2.0.2"
+  }
+}

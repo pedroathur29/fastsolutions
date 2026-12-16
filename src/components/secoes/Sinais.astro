@@ -1,0 +1,78 @@
+---
+import BotaoWhats from '../BotaoWhats.astro';
+
+const sinais = [
+  ['Caixa', 'A empresa fatura mais a cada ano, mas o dinheiro não sobra.', 'Olá! Faturo mais, mas o caixa não acompanha. Quero entender para onde vai o dinheiro.'],
+  ['Caixa', 'Para saber quanto posso pagar esta semana, abro vários bancos e uma planilha.', 'Olá! Quero saber todo dia quanto tenho em caixa e o que vence.'],
+  ['Resultado', 'Só sei se tive lucro quando o contador fecha o balanço.', 'Olá! Quero saber o resultado da empresa todo mês, sem esperar o balanço.'],
+  ['Trabalho manual', 'Minha equipe digita a mesma informação em dois ou três sistemas.', 'Olá! Minha equipe digita a mesma coisa em vários sistemas. Quero saber quanto isso custa.'],
+  ['Custo', 'A empresa cresceu, contratei mais gente no administrativo e o custo subiu junto.', 'Olá! Meu custo administrativo cresceu com o volume. Quero ver o que dá para automatizar.'],
+  ['Cobrança', 'Tem cliente atrasado e ninguém cobra até eu perguntar.', 'Olá! Quero organizar a cobrança e reduzir os atrasos.'],
+  ['Contratos', 'Um contrato renovou sozinho, com reajuste, e só vi na fatura.', 'Olá! Quero controlar as renovações de contratos e renegociar com fornecedores.'],
+  ['Liderança', 'Preciso de um diretor financeiro, mas não comporto um em tempo integral.', 'Olá! Quero entender como funciona o CFO as a Service para a minha empresa.'],
+  ['IA', 'Todo mundo fala de IA, mas não sei por onde começar nem se é seguro.', 'Olá! Quero usar IA na empresa com segurança. Por onde começo?'],
+];
+---
+<section class="secao" id="sinais" aria-labelledby="sinais-titulo">
+  <div class="dentro">
+    <h2 class="titulo-secao" id="sinais-titulo">Alguma destas frases é sua?</h2>
+    <p class="abertura">
+      Elas aparecem em empresas de todos os setores. Quase nunca é falta de esforço. Falta alguém sênior olhando os
+      números todo mês, e sobra trabalho manual em sistemas que não conversam entre si.
+    </p>
+
+    <ul class="sinais">
+      {sinais.map(([tema, frase, mensagem]) => (
+        <li class="sinal">
+          <span class="sinal__tema">{tema}</span>
+          <q class="sinal__frase">{frase}</q>
+          <BotaoWhats mensagem={mensagem} variante="texto">Isso acontece aqui</BotaoWhats>
+        </li>
+      ))}
+    </ul>
+
+    <div class="custo">
+      <h3>O custo que não aparece com esse nome</h3>
+      <p>
+        Horas de retrabalho. Multas e juros. Licenças sem uso. Decisões tomadas tarde. Esse custo fica espalhado pela
+        operação e quase nunca vira uma linha própria no DRE (o demonstrativo de resultado da empresa). O diagnóstico
+        encontra esse custo, mede em reais e mostra o que atacar primeiro.
+      </p>
+      <a class="botao botao--principal" href="#como-funciona">Quero saber quanto isso me custa</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sinais {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    border-top: 1px solid var(--linha);
+  }
+  .sinal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem 1.5rem 1.6rem 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .sinal__tema { font-size: 0.85rem; font-weight: 600; color: var(--azul); }
+  .sinal__frase {
+    flex: 1;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--marinho);
+    line-height: 1.45;
+    quotes: '“' '”';
+  }
+  .custo {
+    margin-top: 3.5rem;
+    background: var(--nevoa);
+    border-left: 6px solid var(--marinho);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .custo p { max-width: 46rem; }
+</style>

@@ -1,0 +1,18 @@
+---
+import Demo from './Demo.astro';
+
+// Saldo de cada uma das últimas 8 semanas, em % da maior.
+const semanas = [46, 52, 49, 61, 58, 72, 81, 100];
+---
+<Demo titulo="Caixa hoje" rodape="A IA confere. Uma pessoa aprova.">
+  <p class="saldo">R$ <span data-contar="184300">184.300</span></p>
+  <p class="saldo__rotulo">somando 4 contas em 3 bancos</p>
+  <div class="grafico" aria-hidden="true">
+    {semanas.map((v, i) => <span style={`--valor: ${v}; --ordem: ${i}`}></span>)}
+  </div>
+  <ul class="eventos">
+    <li style="--ordem: 0"><i class="selo selo--ok">✓</i><span><b data-contar="212">212</b> lançamentos conferidos</span></li>
+    <li style="--ordem: 1"><i class="selo selo--alerta">!</i><span><b>3</b> exceções para revisar</span></li>
+    <li style="--ordem: 2"><i class="selo selo--prazo">⏱</i><span>Boleto de R$ 4.820 vence amanhã</span><span class="falso-botao">Aprovar</span></li>
+  </ul>
+</Demo>

@@ -1,0 +1,177 @@
+---
+import BotaoWhats from '../BotaoWhats.astro';
+import Pendente from '../Pendente.astro';
+import { site } from '../../data/site.ts';
+
+const cobre = [
+  ['Caixa', [
+    'Saldo de todas as contas e de todas as empresas do grupo em um só lugar.',
+    'Fluxo de caixa projetado: quanto vai entrar e sair nas próximas semanas e meses.',
+    'Alertas de vencimento e agenda de pagamentos.',
+    'Alçadas de pagamento (o valor que cada pessoa pode aprovar), com dupla aprovação acima do limite e trilha de auditoria (o registro de quem aprovou o quê e quando).',
+  ]],
+  ['Planejamento', [
+    'Orçamento anual e comparação mensal entre o orçado e o realizado.',
+    'Cenários para decisões de preço, contratação, compras relevantes e dívida.',
+  ]],
+  ['Fechamento', [
+    'Calendário de fechamento com data combinada.',
+    'DRE gerencial (o relatório que mostra se a empresa teve lucro ou prejuízo e por quê) e painel de indicadores, com cada número ligado à sua fonte.',
+    'Relação com o seu contador para fechar no prazo.',
+  ]],
+  ['Decisões', [
+    'Reunião mensal de resultados com o dono ou o CEO.',
+    'Relação com bancos: crédito, financiamentos e renegociação de dívidas.',
+    'Contratos e fornecedores: renovações, reajustes e renegociações.',
+    'Políticas de crédito a clientes, cobrança, compras e pagamentos.',
+  ]],
+  ['Prestação de contas', [
+    'Material para reuniões de sócios e de conselho.',
+    'Preparação para auditoria externa, quando houver.',
+  ]],
+  ['Economia e equipe', [
+    'Relatório mensal da economia realizada contra a projetada, com o efeito no caixa e no DRE, quando houver reestruturação.',
+    'Orientação do time financeiro e capacitação no uso de IA, com regras claras.',
+  ]],
+] as const;
+
+const niveis = ['Base', 'Gestão', 'Direção'];
+const linhas: [string, string[]][] = [
+  ['Para quem', [
+    'Empresas que precisam organizar caixa e fechamento',
+    'Empresas que querem planejar e reduzir custos com método',
+    'Empresas que prestam contas a sócios, conselho, bancos ou auditoria',
+  ]],
+  ['Faturamento anual', ['[faixa]', '[faixa]', '[faixa]']],
+  ['Dedicação', ['[horas por mês]', '[horas por mês]', '[horas por mês]']],
+  ['Reuniões com o dono ou o CEO', ['[frequência]', '[frequência]', '[frequência]']],
+  ['Entregas', [
+    'Caixa consolidado e projetado, alertas de vencimento, alçadas de pagamento, fechamento com DRE gerencial, reunião de resultados e acompanhamento da economia, quando houver reestruturação',
+    'Tudo do Base, mais orçamento anual com orçado contra realizado, painel de indicadores, políticas de crédito, cobrança e compras e gestão de contratos',
+    'Tudo do Gestão, mais relação com bancos para crédito e renegociação de dívidas, material para sócios e conselho, preparação para auditoria e apoio às decisões estratégicas',
+  ]],
+  ['Mensalidade', ['a partir de [preço]', 'a partir de [preço]', 'a partir de [preço]']],
+];
+---
+<section class="secao" id="cfo" aria-labelledby="cfo-titulo">
+  <div class="dentro">
+    <span class="chapeu">CFO as a Service</span>
+    <h2 class="titulo-secao" id="cfo-titulo">Liderança financeira sênior, por mês, na dedicação que a sua empresa precisa</h2>
+    <p class="abertura">
+      CFO é o diretor financeiro: o executivo que responde pelo caixa, pelo resultado e pelas decisões financeiras. No
+      CFO as a Service, você contrata essa função por mês, sem vínculo de emprego e sem processo seletivo. A dedicação
+      acompanha o momento da empresa.
+    </p>
+
+    <h3 class="sub">O que o serviço cobre</h3>
+    <p class="nota">O escopo abaixo é o do nível Direção. Os níveis Base e Gestão estão na tabela seguinte.</p>
+    <div class="cobre">
+      {cobre.map(([tema, itens]) => (
+        <details class="abre">
+          <summary>{tema}</summary>
+          <ul class="lista abre__corpo">{itens.map((i) => <li>{i}</li>)}</ul>
+        </details>
+      ))}
+    </div>
+
+    <div class="fora">
+      <h3>O que não está incluído</h3>
+      <ul class="lista">
+        <li><strong>Contabilidade e obrigações fiscais.</strong> Trabalhamos junto com o seu contador.</li>
+        <li><strong>Execução da rotina</strong> (lançar, pagar, conciliar linha por linha). Fica com a sua equipe ou com um BPO financeiro (empresa que terceiriza a rotina financeira), cada vez mais apoiada por automação.</li>
+        <li><strong>Movimentação de dinheiro.</strong> Quem aprova e paga é sempre uma pessoa da sua empresa.</li>
+        <li><strong>Recomendação de investimentos.</strong></li>
+        <li><strong>Parecer jurídico ou de auditoria.</strong></li>
+      </ul>
+    </div>
+
+    <h3 class="sub">Níveis de dedicação</h3>
+    <p>Cada nível inclui tudo do anterior.</p>
+    <div class="tabela-moldura">
+      <table class="tabela niveis">
+        <thead>
+          <tr><td></td>{niveis.map((n) => <th scope="col">{n}</th>)}</tr>
+        </thead>
+        <tbody>
+          {linhas.map(([rotulo, valores]) => (
+            <tr>
+              <th scope="row">{rotulo}</th>
+              {valores.map((v, i) => <td data-rotulo={niveis[i]}><Pendente texto={v} /></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <strong>O que define o preço:</strong> dedicação, faturamento, número de empresas e de contas bancárias, volume de
+      lançamentos e frequência de reuniões.
+    </p>
+    <BotaoWhats mensagem={site.mensagens.nivel}>Qual nível faz sentido para mim?</BotaoWhats>
+
+    <h3 class="sub">Como funciona mês a mês</h3>
+    <div class="mes">
+      <details class="abre" open>
+        <summary>Entrada <span class="nota"><Pendente texto="(primeiras entregas em [prazo de implantação])" /></span></summary>
+        <ul class="lista abre__corpo">
+          <li>Acesso aos sistemas, bancos e documentos que você autorizar, de preferência só para leitura.</li>
+          <li>Linha de base: o retrato de hoje do caixa, do resultado, dos processos e dos custos.</li>
+          <li>Calendário de fechamento e alçadas de pagamento definidos.</li>
+          <li>Primeira posição de caixa consolidada e primeira reunião de resultados.</li>
+        </ul>
+      </details>
+      <details class="abre">
+        <summary>Todo dia e toda semana: a IA trabalha, uma pessoa confere</summary>
+        <ul class="lista abre__corpo">
+          <li>Saldos consolidados, conciliação (conferir se cada movimento do banco bate com o sistema) e alertas de vencimento.</li>
+          <li>Previsão de caixa atualizada e pagamentos da semana revisados com quem aprova.</li>
+          <li>Exceções e divergências enviadas para quem precisa decidir.</li>
+        </ul>
+      </details>
+      <details class="abre">
+        <summary>Todo mês: fechar e decidir</summary>
+        <ul class="lista abre__corpo">
+          <li><Pendente texto="Fechamento até o [dia útil combinado]." /></li>
+          <li>Reunião de resultados: o que aconteceu, por quê, o que fazer e quanto vale em reais.</li>
+          <li>Relatório de economia realizada contra a projetada, quando houver reestruturação.</li>
+        </ul>
+      </details>
+      <details class="abre">
+        <summary>Todo trimestre: revisar o rumo</summary>
+        <ul class="lista abre__corpo">
+          <li>Revisão do orçamento, das metas, da dedicação contratada e da lista de processos a automatizar.</li>
+        </ul>
+      </details>
+    </div>
+    <p class="contrato">
+      <strong>Contrato:</strong>
+      <Pendente texto="mensal, sem vínculo de emprego · prazo mínimo de [prazo mínimo] · encerramento com aviso de [prazo de aviso] · troca de nível: [regra] · acessos, painéis e documentação ficam em nome da sua empresa." />
+    </p>
+  </div>
+</section>
+
+<style>
+  .sub { margin-top: 3.5rem; }
+  .cobre {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    align-items: start;
+  }
+  .cobre .abre { border-bottom: 1px solid var(--linha); border-top: 3px solid var(--marinho); margin-bottom: 1rem; }
+  .fora {
+    margin-top: 2.5rem;
+    background: var(--nevoa);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .fora .lista { margin: 0; }
+  .niveis thead td { background: var(--branco); border-bottom-color: transparent; }
+  .niveis tbody th { width: 14rem; }
+  .niveis thead th { font-size: 1rem; }
+  .mes { max-width: 50rem; margin-top: 1rem; }
+  .mes summary .nota { font-weight: 400; font-style: normal; margin-left: auto; }
+  .contrato { margin-top: 1.5rem; font-size: 0.95rem; }
+  @media (max-width: 700px) {
+    .niveis tbody th { width: auto; background: var(--nevoa); }
+  }
+</style>

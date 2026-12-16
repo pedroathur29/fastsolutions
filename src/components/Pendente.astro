@@ -1,0 +1,7 @@
+---
+// Mostra um texto destacando os [trechos entre colchetes], que ainda faltam preencher.
+import { partesPendentes } from '../lib/pendentes.ts';
+interface Props { texto: string }
+const partes = partesPendentes(Astro.props.texto);
+---
+{partes.map((p) => (p.pendente ? <mark class="pendente">{p.texto}</mark> : p.texto))}

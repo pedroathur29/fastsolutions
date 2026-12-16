@@ -1,0 +1,193 @@
+---
+import BotaoWhats from '../BotaoWhats.astro';
+import { site } from '../../data/site.ts';
+
+// Horas por mês, antes e depois, do exemplo fictício.
+const horas: [string, number, number][] = [
+  ['Conciliação bancária', 60, 8],
+  ['Contas a pagar', 50, 15],
+  ['Compras', 24, 8],
+  ['Fechamento e relatório', 40, 16],
+];
+
+const exemplo = [
+  ['Conciliação bancária', '60 h por mês, 2 pessoas conferindo linha por linha', '8 h por mês, 1 pessoa revisa só as exceções', 'Registro de horas, 2 meses antes e 2 meses depois'],
+  ['Contas a pagar', '50 h por mês digitando boletos e notas em 2 sistemas; R$ 1.500 por mês em multas e juros', '15 h por mês conferindo o que a IA leu; R$ 300 por mês em multas e juros', 'Tempo por documento e multas pagas no período'],
+  ['Compras', '24 h por mês cotando e aprovando por e-mail', '8 h por mês em um fluxo único, com aprovação por alçada', 'Horas registradas e prazo de cada pedido'],
+  ['Fechamento e relatório', '40 h por mês; relatório pronto no 10º dia útil', '16 h por mês; relatório pronto no 3º dia útil', 'Horas registradas e data de entrega'],
+  ['Sistemas', 'Sistema duplicado: R$ 1.800 por mês', 'Desligado', 'Faturas do fornecedor'],
+];
+---
+<section class="secao secao--nevoa" id="reestruturacao" aria-labelledby="reest-titulo">
+  <div class="dentro">
+    <span class="chapeu">Reestruturação de processos e sistemas com IA</span>
+    <h2 class="titulo-secao" id="reest-titulo">Menos trabalho manual, menos erro, menos licença paga à toa. Com a economia medida em reais.</h2>
+    <p class="abertura">
+      Muitas empresas pagam por trabalho que a IA já pode fazer: digitar, copiar e conferir linha por linha. A
+      reestruturação ataca esse custo na empresa inteira, não só no financeiro. Quem desenha a mudança é um executivo de
+      finanças. Por isso cada automação nasce de uma conta: quanto o processo custa hoje e quanto deve custar depois. A
+      medição mostra o número real.
+    </p>
+
+    <h3 class="sub">Como funciona</h3>
+    <ol class="etapas">
+      <li><strong>Mapear e medir.</strong> Quem faz cada tarefa, quanto tempo leva, em qual sistema e quanto custa. Esse retrato é a linha de base, o ponto de partida para medir a economia. Você valida o retrato.</li>
+      <li><strong>Redesenhar.</strong> Sai a etapa que não agrega, a aprovação duplicada e a planilha paralela. Automatizar um processo ruim só faz o erro acontecer mais rápido.</li>
+      <li><strong>Decidir sobre cada sistema.</strong> Manter, ajustar, integrar, trocar ou desligar. Trocar é a última opção. Quando um sistema novo for necessário, comparamos as opções com custo e prazo, e você decide.</li>
+      <li><strong>Automatizar com IA, começando por um piloto.</strong> Um processo que se repete, tem dados organizados e resultado fácil de conferir. O piloto está pronto quando a sua equipe opera sozinha e a taxa de erro fica abaixo do limite combinado.</li>
+      <li><strong>Medir e expandir.</strong> Comparamos o depois com a linha de base. O que funcionou vai para os próximos processos.</li>
+    </ol>
+    <p><strong>Você recebe:</strong> o processo redesenhado, as automações documentadas, a equipe treinada e os acessos em nome da sua empresa.</p>
+
+    <h3 class="sub">Quais processos</h3>
+    <div class="grade-2">
+      <div>
+        <h4>No financeiro</h4>
+        <p>Caixa e conciliação bancária, contas a pagar, cobrança, fechamento e relatórios, contratos e fornecedores, custos de software e de nuvem.</p>
+      </div>
+      <div>
+        <h4>Além do financeiro</h4>
+        <ul class="lista">
+          <li><strong>Compras:</strong> requisição, cotação e aprovação em um fluxo só, sem pedido perdido no e-mail.</li>
+          <li><strong>Faturamento:</strong> a nota sai do pedido aprovado, sem redigitar.</li>
+          <li><strong>Vendas e clientes:</strong> um cadastro só, sem planilha paralela.</li>
+          <li><strong>Atendimento:</strong> perguntas repetidas, como segunda via e status de pedido, respondidas na hora, com passagem para uma pessoa quando necessário.</li>
+          <li><strong>Estoque:</strong> alerta quando o nível sai do combinado.</li>
+          <li><strong>Administrativo:</strong> documentos de fornecedores e colaboradores recebidos, conferidos e arquivados, com controle de validade.</li>
+        </ul>
+      </div>
+    </div>
+    <p>A lista da sua empresa sai do diagnóstico.</p>
+
+    <h3 class="sub">Como medimos a economia</h3>
+    <p>Antes de começar, combinamos por escrito três coisas: a linha de base, o período de medição e quem na sua empresa valida o número.</p>
+    <dl class="formulas">
+      <div><dt>Custo-hora completo</dt><dd>= (salário + encargos + benefícios) ÷ horas trabalhadas no mês.</dd></div>
+      <div><dt>Economia mensal líquida</dt><dd>= (horas por mês antes menos horas por mês depois) × custo-hora completo + multas, juros e erros evitados + licenças desligadas e contratos renegociados, menos o custo mensal da solução (licenças, uso de IA e manutenção).</dd></div>
+      <div><dt>Payback em meses</dt><dd>calculado de duas formas: <strong>em caixa</strong> = investimento no projeto ÷ efeito líquido no caixa; <strong>com a capacidade liberada</strong> = investimento no projeto ÷ economia mensal líquida.</dd></div>
+    </dl>
+    <p>O relatório separa dois tipos de ganho:</p>
+    <div class="grade-2 ganhos">
+      <div>
+        <h4>Efeito no caixa</h4>
+        <p>O que deixa de sair. Multas e juros evitados, pagamentos errados ou em duplicidade evitados, licenças desligadas e contratos renegociados, menos o custo da solução.</p>
+      </div>
+      <div>
+        <h4>Capacidade liberada</h4>
+        <p>Horas que a equipe deixa de gastar em tarefa manual. Viram dinheiro quando você decide o destino delas: absorver o crescimento sem contratar, levar pessoas para tarefas de mais valor ou ajustar a estrutura. A decisão é sua. Nós mostramos o número de cada opção.</p>
+      </div>
+    </div>
+    <p>No CFO as a Service, você vê todo mês a economia realizada contra a projetada. <strong>Não prometemos número. Medimos.</strong></p>
+
+    <div class="exemplo">
+      <h3>Exemplo fictício de antes e depois</h3>
+      <p class="aviso">
+        <strong>Exemplo fictício.</strong> Empresa e números inventados, só para mostrar o formato do relatório. Não é
+        caso de cliente nem promessa de resultado.
+      </p>
+      <p><strong>Empresa do exemplo:</strong> distribuidora fictícia com 40 funcionários. Custo-hora completo usado na conta: R$ 50.</p>
+      <div class="barras" data-animar>
+        {horas.map(([nome, antes, depois]) => (
+          <div class="barras__item">
+            <h4>{nome}</h4>
+            <div class="barras__linha">
+              <span class="barras__valor">Antes: {antes} h</span>
+              <span class="barras__trilho"><span class="barra barra--antes" style={`--valor: ${antes}`}></span></span>
+            </div>
+            <div class="barras__linha">
+              <span class="barras__valor">Depois: {depois} h</span>
+              <span class="barras__trilho"><span class="barra barra--depois" style={`--valor: ${depois}`}></span></span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <details class="abre">
+      <summary>Ver a tabela completa, com sistemas e como medimos</summary>
+      <div class="tabela-moldura">
+        <table class="tabela">
+          <thead>
+            <tr><th scope="col">Processo</th><th scope="col">Antes</th><th scope="col">Depois</th><th scope="col">Como medimos</th></tr>
+          </thead>
+          <tbody>
+            {exemplo.map(([processo, antes, depois, como]) => (
+              <tr>
+                <th scope="row">{processo}</th>
+                <td data-rotulo="Antes">{antes}</td>
+                <td data-rotulo="Depois">{depois}</td>
+                <td data-rotulo="Como medimos">{como}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      </details>
+      <h4>A conta do exemplo fictício</h4>
+      <ul class="lista conta">
+        <li>Horas liberadas: 52 + 35 + 16 + 24 = 127 h por mês. A R$ 50 a hora, são <strong>R$ 6.350 por mês de capacidade liberada</strong>.</li>
+        <li>Caixa que deixa de sair: R$ 1.200 em multas e juros + R$ 1.800 da licença = R$ 3.000 por mês.</li>
+        <li>Custo mensal da solução: R$ 1.200.</li>
+        <li><strong>Efeito líquido no caixa: R$ 1.800 por mês</strong> (R$ 3.000 menos R$ 1.200).</li>
+        <li><strong>Economia mensal líquida: R$ 8.150</strong> (R$ 6.350 de capacidade + R$ 1.800 de caixa).</li>
+      </ul>
+      <p>Com o investimento do projeto na mesa, a mesma conta mostra o payback de duas formas: só com o efeito no caixa (R$ 1.800 por mês) e com a capacidade liberada (R$ 8.150 por mês).</p>
+    </div>
+
+    <p class="origem">
+      <strong>De onde vem esse método:</strong> na trajetória como executivo, nas empresas em que atuou, o
+      sócio-fundador liderou implantações de ERP (sistema de gestão), de faturamento e CRM (gestão de clientes) e de uma
+      plataforma de compras, além de uma revisão de negócio com mais de 50 iniciativas de automação de processos.
+    </p>
+    <BotaoWhats mensagem={site.mensagens.reestruturacao}>Quero reduzir custos com IA</BotaoWhats>
+  </div>
+</section>
+
+<style>
+  .sub { margin-top: 3.5rem; }
+  .etapas {
+    list-style: none;
+    counter-reset: etapa;
+    padding: 0;
+    margin: 1.5rem 0 1.5rem;
+    max-width: 52rem;
+  }
+  .etapas li {
+    counter-increment: etapa;
+    position: relative;
+    padding: 0 0 1.25rem 3.5rem;
+    min-height: 2.5rem;
+  }
+  .etapas li::before {
+    content: counter(etapa);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    background: var(--marinho);
+    color: var(--branco);
+    font-weight: 700;
+  }
+  .formulas { margin: 1.5rem 0; max-width: 52rem; }
+  .formulas > div {
+    background: var(--branco);
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--marinho);
+    margin-bottom: 0.75rem;
+  }
+  .formulas dt { font-weight: 700; color: var(--marinho); }
+  .formulas dd { margin: 0.25rem 0 0; }
+  .ganhos > div { background: var(--branco); padding: 1.25rem 1.5rem; }
+  .ganhos p { margin: 0; }
+  .exemplo {
+    margin-top: 3.5rem;
+    background: var(--branco);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 6px solid var(--marinho);
+  }
+  .exemplo .aviso { background: var(--pendente); border-left-color: var(--marinho); }
+  .exemplo .tabela { font-size: 0.9rem; }
+  .exemplo .tabela-moldura { margin-bottom: 2rem; }
+  .origem { margin-top: 2.5rem; }
+</style>

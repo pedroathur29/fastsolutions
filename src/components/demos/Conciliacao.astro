@@ -1,0 +1,21 @@
+---
+import Demo from './Demo.astro';
+
+const linhas = [
+  ['PIX recebido · Cliente A', 'R$ 12.400', 'ok', 'Bate com a nota'],
+  ['Boleto pago · Fornecedor B', 'R$ 3.180', 'ok', 'Bate com o pedido'],
+  ['Débito automático', 'R$ 890', 'alerta', 'Sem documento'],
+  ['Boleto pago · Fornecedor C', 'R$ 2.650', 'alerta', 'Possível duplicidade'],
+];
+---
+<Demo titulo="Conciliação do banco" rodape="Só as exceções chegam à sua equipe, com o motivo.">
+  <ul class="eventos">
+    {linhas.map(([nome, valor, estado, motivo], i) => (
+      <li style={`--ordem: ${i}`}>
+        <i class={`selo selo--${estado}`}>{estado === 'ok' ? '✓' : '!'}</i>
+        <span>{nome}<small>{motivo}</small></span>
+        <b>{valor}</b>
+      </li>
+    ))}
+  </ul>
+</Demo>

@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site.ts';
+import { linkWhats } from '../lib/whatsapp.ts';
+import Pendente from './Pendente.astro';
+---
+<footer class="rodape">
+  <div class="rodape__dentro">
+    <div class="rodape__marca">
+      <img src="/logo-escuro.svg" alt="Fast Solutions" width="220" height="31" />
+      <p class="rodape__frase">{site.frase}</p>
+    </div>
+    <p class="rodape__linha">
+      Fast Solutions · CFO sob demanda com IA para pequenas e médias empresas ·
+      <Pendente texto="[e-mail]" /> · WhatsApp
+      <a href={linkWhats(site.mensagens.final)} target="_blank" rel="noopener">{site.numeroFormatado}</a> ·
+      <Pendente texto="[LinkedIn da empresa] · [Política de Privacidade]" />
+    </p>
+    <p class="rodape__legal">
+      <Pendente texto={`${site.razaoSocial} · CNPJ [CNPJ] · [endereço].`} />
+      A Fast Solutions não faz recomendação de investimentos e não garante resultado financeiro. Os resultados
+      citados vêm da trajetória do sócio-fundador, nas empresas em que atuou, e não são resultados de clientes nem
+      promessa para a sua empresa.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,13 @@
+---
+// Moldura das telas de demonstração. São ilustrações: nada dentro delas é clicável.
+interface Props { titulo: string; rodape?: string }
+const { titulo, rodape } = Astro.props;
+---
+<figure class="demo" data-animar>
+  <div class="demo__topo">
+    <span class="demo__titulo">{titulo}</span>
+    <span class="demo__aviso">Dados fictícios</span>
+  </div>
+  <div class="demo__corpo"><slot /></div>
+  {rodape && <figcaption class="demo__rodape">{rodape}</figcaption>}
+</figure>

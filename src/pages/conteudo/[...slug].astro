@@ -1,0 +1,68 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BotaoWhats from '../../components/BotaoWhats.astro';
+import { artigosPublicados, dataPorExtenso } from '../../lib/artigos.ts';
+import { site } from '../../data/site.ts';
+
+// Gera a lista (/conteudo/) e uma página por artigo, só se houver artigo publicado.
+export async function getStaticPaths() {
+  const artigos = await artigosPublicados();
+  if (artigos.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { artigos, artigo: null } },
+    ...artigos.map((a) => ({ params: { slug: a.id }, props: { artigos, artigo: a } })),
+  ];
+}
+
+const { artigos, artigo } = Astro.props;
+const Conteudo = artigo ? (await render(artigo)).Content : null;
+---
+{artigo && Conteudo ? (
+  <Base titulo={`${artigo.data.titulo} | Fast Solutions`} descricao={artigo.data.resumo}>
+    <article class="secao artigo">
+      <div class="dentro">
+        <a class="voltar" href="/conteudo/">Todos os artigos</a>
+        <h1>{artigo.data.titulo}</h1>
+        <p class="artigo__data"><time datetime={artigo.data.data.toISOString().slice(0, 10)}>{dataPorExtenso(artigo.data.data)}</time></p>
+        <div class="artigo__corpo"><Conteudo /></div>
+        <div class="artigo__fim">
+          <p>Quer conversar sobre isso na sua empresa?</p>
+          <BotaoWhats mensagem={site.mensagens.hero}>Falar no WhatsApp</BotaoWhats>
+        </div>
+      </div>
+    </article>
+  </Base>
+) : (
+  <Base titulo="Conteúdo | Fast Solutions" descricao="Artigos da Fast Solutions sobre finanças, custos e IA para pequenas e médias empresas.">
+    <section class="secao">
+      <div class="dentro">
+        <h1 class="titulo-secao">Conteúdo</h1>
+        <ul class="lista-artigos">
+          {artigos.map((a) => (
+            <li>
+              <time datetime={a.data.data.toISOString().slice(0, 10)}>{dataPorExtenso(a.data.data)}</time>
+              <h2><a href={`/conteudo/${a.id}/`}>{a.data.titulo}</a></h2>
+              <p>{a.data.resumo}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </Base>
+)}
+
+<style>
+  .lista-artigos { list-style: none; padding: 0; margin: 2rem 0 0; max-width: 48rem; }
+  .lista-artigos li { padding: 1.5rem 0; border-bottom: 1px solid var(--linha); }
+  .lista-artigos time, .artigo__data { font-size: 0.9rem; color: #5b6777; }
+  .lista-artigos h2 { font-size: 1.4rem; margin: 0.3rem 0 0.5rem; }
+  .lista-artigos h2 a { color: var(--marinho); text-decoration: none; }
+  .lista-artigos h2 a:hover { color: var(--azul); text-decoration: underline; }
+  .artigo .dentro { max-width: 44rem; }
+  .artigo h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-top: 1.5rem; }
+  .voltar { font-weight: 600; font-size: 0.95rem; }
+  .artigo__corpo { font-size: 1.1rem; line-height: 1.75; }
+  .artigo__corpo :global(h2) { font-size: 1.6rem; margin-top: 2.5rem; }
+  .artigo__fim { margin-top: 3rem; padding-top: 2rem; border-top: 4px solid var(--marinho); }
+</style>

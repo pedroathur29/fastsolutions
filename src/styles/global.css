@@ -1,0 +1,362 @@
+/* Fast Solutions: estilo do site.
+   Motivo visual: o do logo, uma caixa azul-marinho ao lado de um texto entre duas linhas. */
+
+:root {
+  --marinho: #0f1e36;
+  --aco: #3d4a5c;
+  --nevoa: #e9edf2;
+  --azul: #2d5be3;
+  --azul-escuro: #1f47c0;
+  --branco: #ffffff;
+  --linha: #c9d1dc;
+  --pendente: #fff1b8;
+
+  --largura: 72rem;
+  --texto: 40rem;
+  --topo-altura: 4.5rem;
+  --espaco-secao: clamp(4rem, 9vw, 7.5rem);
+  --raio: 4px;
+
+  --fonte: 'Montserrat', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--aco);
+  background: var(--branco);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  color: var(--marinho);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.75em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); letter-spacing: -0.015em; }
+h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); }
+h4 { font-size: 1rem; }
+
+p, ul, ol { margin: 0 0 1em; }
+p { max-width: var(--texto); }
+strong { color: var(--marinho); font-weight: 600; }
+a { color: var(--azul); text-underline-offset: 0.18em; }
+a:hover { color: var(--azul-escuro); }
+img, svg { display: block; max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--marinho);
+  color: var(--branco);
+}
+.pular:focus { top: 1rem; }
+
+/* Dados que o fundador ainda vai passar */
+mark.pendente {
+  background: var(--pendente);
+  color: var(--marinho);
+  padding: 0 0.2em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---------- Estrutura ---------- */
+
+.dentro {
+  width: min(100% - 2.5rem, var(--largura));
+  margin-inline: auto;
+}
+
+.secao {
+  padding-block: var(--espaco-secao);
+  scroll-margin-top: var(--topo-altura);
+}
+.secao--nevoa { background: var(--nevoa); }
+.secao--escura { background: var(--marinho); color: #c9d3e1; }
+.secao--escura :is(h2, h3, h4, strong) { color: var(--branco); }
+
+/* O título de seção repete o "SOLUTIONS" do logo: entre duas linhas grossas. */
+.titulo-secao {
+  display: inline-block;
+  border-block: 4px solid var(--marinho);
+  padding-block: 0.35em 0.4em;
+  margin-bottom: 1rem;
+}
+.secao--escura .titulo-secao { border-color: var(--branco); }
+
+.chapeu {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--azul);
+  margin-bottom: 1rem;
+}
+.secao--escura .chapeu { color: #8fb0ff; }
+
+.abertura { font-size: 1.15rem; max-width: 44rem; }
+
+.nota {
+  font-size: 0.875rem;
+  color: #5b6777;
+  font-style: italic;
+}
+.secao--escura .nota { color: #9aa7ba; }
+
+.aviso {
+  border-left: 4px solid var(--azul);
+  background: var(--branco);
+  padding: 1rem 1.25rem;
+  max-width: 48rem;
+  margin: 0 0 1.5rem;
+}
+.secao--nevoa .aviso { background: var(--branco); }
+
+.lista { padding-left: 1.2rem; max-width: 46rem; }
+.lista li { margin-bottom: 0.45em; }
+.lista li::marker { color: var(--azul); }
+
+.grade-2 {
+  display: grid;
+  gap: 2.5rem 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.grade-3 {
+  display: grid;
+  gap: 2rem 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+/* ---------- Botões ---------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--raio);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.botao--principal { background: var(--azul); color: var(--branco); }
+.botao--principal:hover { background: var(--azul-escuro); color: var(--branco); }
+.botao--secundario { border-color: currentColor; color: var(--marinho); background: transparent; }
+.botao--secundario:hover { background: var(--marinho); color: var(--branco); border-color: var(--marinho); }
+.secao--escura .botao--secundario, .hero .botao--secundario { color: var(--branco); }
+.secao--escura .botao--secundario:hover, .hero .botao--secundario:hover { background: var(--branco); color: var(--marinho); border-color: var(--branco); }
+.botao--texto {
+  align-self: flex-start;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: var(--azul);
+  text-decoration: underline;
+  font-weight: 600;
+}
+.botoes { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin: 1.75rem 0 1rem; }
+
+/* ---------- Topo ---------- */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--branco);
+  border-bottom: 1px solid var(--linha);
+}
+.topo__dentro {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+  min-height: var(--topo-altura);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.topo__logo { flex: none; }
+.topo__logo img { width: 170px; }
+.topo__menu { margin-left: auto; }
+.topo ul { list-style: none; margin: 0; padding: 0; }
+.topo__menu ul { display: flex; gap: 0.25rem 1.1rem; flex-wrap: wrap; justify-content: flex-end; }
+.topo__menu a, .topo__celular a {
+  color: var(--marinho);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.topo__menu a:hover { color: var(--azul); }
+.topo__botao { flex: none; min-height: 2.6rem; padding: 0.5rem 1rem; font-size: 0.9rem; }
+
+.topo__celular { display: none; margin-left: auto; }
+.topo__celular summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--marinho);
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--marinho);
+  border-radius: var(--raio);
+}
+.topo__celular summary::-webkit-details-marker { display: none; }
+.topo__celular[open] summary { background: var(--marinho); color: var(--branco); }
+.topo__celular nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--branco);
+  border-bottom: 4px solid var(--marinho);
+  padding: 0.5rem 1.25rem 1rem;
+}
+.topo__celular li a { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--nevoa); font-size: 1rem; }
+
+@media (max-width: 1180px) {
+  .topo__menu { display: none; }
+  .topo__celular { display: block; }
+  .topo__botao { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .topo__botao { display: none; }
+  .topo__logo img { width: 150px; }
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  background: var(--marinho);
+  color: #aab6c8;
+  padding: 3.5rem 0 6.5rem;
+  font-size: 0.875rem;
+}
+.rodape__dentro { width: min(100% - 2.5rem, var(--largura)); margin-inline: auto; }
+.rodape__marca img { width: 220px; }
+.rodape__frase {
+  margin: 0.9rem 0 2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #c9d3e1;
+}
+.rodape__linha { max-width: none; color: #d6dde8; }
+.rodape__legal { max-width: 52rem; font-size: 0.8rem; }
+.rodape a { color: var(--branco); }
+
+/* ---------- WhatsApp fixo ---------- */
+
+.whats-fixo {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.85rem;
+  background: #18773f;
+  color: var(--branco);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(15, 30, 54, 0.28);
+}
+.whats-fixo:hover { background: #12602f; color: var(--branco); }
+@media (max-width: 560px) {
+  .whats-fixo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .whats-fixo { padding: 0.8rem; }
+}
+
+/* ---------- Tabelas (viram cartões no celular) ---------- */
+
+.tabela-moldura { overflow-x: auto; margin: 1.5rem 0 1rem; }
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: var(--branco);
+}
+.tabela th, .tabela td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--linha);
+}
+.tabela thead th {
+  background: var(--marinho);
+  color: var(--branco);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.tabela tbody th { color: var(--marinho); font-weight: 600; }
+.secao--escura .tabela { color: var(--aco); }
+
+@media (max-width: 700px) {
+  .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabela, .tabela tbody, .tabela tr, .tabela th, .tabela td { display: block; width: 100%; }
+  .tabela tr { border: 1px solid var(--linha); border-top: 4px solid var(--marinho); margin-bottom: 1rem; }
+  .tabela th, .tabela td { border-bottom: 0; padding: 0.55rem 1rem; }
+  .tabela td[data-rotulo]::before {
+    content: attr(data-rotulo);
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--marinho);
+  }
+}
+
+/* ---------- Detalhes que abrem ao tocar ---------- */
+
+.abre {
+  border-top: 1px solid var(--linha);
+}
+.abre:last-of-type { border-bottom: 1px solid var(--linha); }
+.abre summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  font-weight: 600;
+  color: var(--marinho);
+}
+.abre summary::-webkit-details-marker { display: none; }
+.abre summary::after {
+  content: '+';
+  flex: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--azul);
+}
+.abre[open] summary::after { content: '−'; }
+.abre__corpo { padding-bottom: 1.25rem; }

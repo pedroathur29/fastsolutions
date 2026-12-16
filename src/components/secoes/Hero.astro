@@ -1,0 +1,79 @@
+---
+import BotaoWhats from '../BotaoWhats.astro';
+import Pendente from '../Pendente.astro';
+import PainelCaixa from '../demos/PainelCaixa.astro';
+import { site } from '../../data/site.ts';
+
+const selos = [
+  'Executivo de finanças com mais de 20 anos',
+  'Mais de R$ 3 milhões por ano de economia com renegociação de contratos*',
+  'Ferramentas de finanças construídas com IA*',
+  'A IA confere e alerta. Uma pessoa aprova.',
+];
+---
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="hero__caixa">
+    <div class="hero__texto">
+      <span class="chapeu">CFO as a Service · Pequenas e médias empresas de qualquer setor</span>
+      <h1 id="hero-titulo">Um CFO para a sua empresa, com IA para reduzir custos.</h1>
+      <p class="hero__sub">
+        Um executivo de finanças com mais de 20 anos lidera o caixa, o planejamento, o fechamento e as decisões, sem
+        você contratar um diretor financeiro em tempo integral. Com IA, reestruturamos processos e sistemas para a
+        operação custar menos e medimos a economia em reais. O primeiro passo é um diagnóstico de preço fixo.
+      </p>
+      <div class="botoes">
+        <BotaoWhats mensagem={site.mensagens.hero}>Falar no WhatsApp</BotaoWhats>
+        <a class="botao botao--secundario" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <p class="hero__apoio">
+        <Pendente texto="Primeira conversa de [duração da conversa] com o sócio-fundador, sem custo, por WhatsApp ou vídeo." />
+        Você sai sabendo se o diagnóstico faz sentido para a sua empresa e o que ele entrega.
+      </p>
+    </div>
+    <div class="hero__painel"><PainelCaixa /></div>
+  </div>
+  <div class="hero__selos">
+    <ul>
+      {selos.map((s) => <li>{s}</li>)}
+    </ul>
+    <p class="nota">
+      *Na trajetória do sócio-fundador, nas empresas em que atuou. Não são resultados de clientes da Fast Solutions.
+    </p>
+  </div>
+</section>
+
+<style>
+  /* Bloco azul-marinho com o texto à esquerda e a tela do caixa à direita; selos entre duas linhas abaixo. */
+  .hero__caixa {
+    background: var(--marinho);
+    color: #c9d3e1;
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) minmax(0, 27rem);
+    justify-content: center;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3rem);
+  }
+  .hero h1 { color: var(--branco); font-size: clamp(2.2rem, 4.4vw, 3.5rem); }
+  .hero .chapeu { color: #8fb0ff; }
+  .hero__sub { font-size: clamp(1.05rem, 1.3vw, 1.15rem); color: #dbe2ec; }
+  .hero__apoio { font-size: 0.92rem; color: #aab6c8; max-width: 34rem; }
+  .hero__apoio :global(mark.pendente) { color: var(--marinho); }
+
+  .hero__selos { width: min(100% - 2.5rem, var(--largura)); margin: 2.5rem auto 0; }
+  .hero__selos ul {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border-block: 6px solid var(--marinho);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    column-gap: 1.5rem;
+  }
+  .hero__selos li { padding: 1.1rem 0; font-weight: 600; color: var(--marinho); line-height: 1.4; }
+  .hero__selos .nota { max-width: none; font-size: 0.8rem; }
+
+  @media (max-width: 900px) {
+    .hero__caixa { grid-template-columns: minmax(0, 40rem); }
+  }
+</style>
