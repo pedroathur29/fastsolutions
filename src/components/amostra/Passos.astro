@@ -1,0 +1,141 @@
+---
+// Três cartões grandes que se empilham conforme a rolagem, cada um com um desenho animado.
+import BotaoWhats from '../BotaoWhats.astro';
+import Pendente from '../Pendente.astro';
+import { site } from '../../data/site.ts';
+import { caminho } from '../../lib/caminho.ts';
+---
+<section class="bloco passos" id="passos" aria-labelledby="a-passos">
+  <header class="centro">
+    <h2 id="a-passos">Comece pelo diagnóstico. Depois, decida o ritmo.</h2>
+  </header>
+
+  <ol class="pilha">
+    <li class="cartao cartao--claro" style="--ordem:0" data-animar>
+      <div>
+        <span class="num">Passo 1</span>
+        <h3>Diagnóstico de custos e processos</h3>
+        <p class="grande">Você sabe onde a empresa perde dinheiro e o que atacar primeiro.</p>
+        <p class="preco"><Pendente texto="Preço fixo de [preço do diagnóstico] · [prazo do diagnóstico]" /></p>
+        <BotaoWhats mensagem={site.mensagens.diagnostico}>Quero o diagnóstico</BotaoWhats>
+      </div>
+      <div class="desenho lupa" aria-hidden="true">
+        <span class="conta">Folha e encargos</span>
+        <span class="conta conta--vaza">Multas e juros</span>
+        <span class="conta">Fornecedores</span>
+        <span class="conta conta--vaza">Licença sem uso</span>
+        <span class="conta">Impostos</span>
+        <span class="conta conta--vaza">Retrabalho</span>
+        <i class="vidro"></i>
+      </div>
+    </li>
+
+    <li class="cartao cartao--azul" style="--ordem:1" data-animar>
+      <div>
+        <span class="num">Passo 2</span>
+        <h3>CFO as a Service</h3>
+        <p class="grande">Um executivo de finanças responde pelos números da sua empresa todo mês.</p>
+        <p class="preco"><Pendente texto="A partir de [preço mensal do CFO as a Service]" /></p>
+      </div>
+      <div class="desenho ciclo" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle class="trilho" cx="100" cy="100" r="74" />
+          <circle class="arco" cx="100" cy="100" r="74" pathLength="100" />
+        </svg>
+        <b>todo mês</b>
+        <span style="--a:0">Caixa</span>
+        <span style="--a:1">Planejamento</span>
+        <span style="--a:2">Fechamento</span>
+        <span style="--a:3">Decisões</span>
+      </div>
+    </li>
+
+    <li class="cartao cartao--escuro" style="--ordem:2" data-animar>
+      <div>
+        <span class="num">Passo 3</span>
+        <h3>Reestruturação de processos e sistemas com IA</h3>
+        <p class="grande">Menos horas manuais, menos erros, menos licença paga à toa.</p>
+        <p class="preco">Escopo e preço fechados depois do diagnóstico.</p>
+        <a class="botao botao--secundario" href={caminho('/#como-funciona')}>Ver o que cada passo inclui</a>
+      </div>
+      <div class="desenho fluxo" aria-hidden="true">
+        {['Pedido', 'Nota fiscal', 'Pagamento', 'Relatório'].map((n, i) => (
+          <span class="no" style={`--i:${i}`}>{n}</span>
+        ))}
+        <i class="pulso"></i>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<style>
+  .passos { background: var(--branco); }
+  .pilha { list-style: none; margin: 0 auto; padding: 0 1.25rem 3rem; max-width: var(--largura); }
+  .cartao {
+    position: sticky; top: calc(var(--topo-altura) + 1rem + var(--ordem) * 1.25rem);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: center;
+    min-height: 26rem; margin-bottom: 3rem; padding: clamp(1.5rem, 4vw, 3.5rem);
+    border-radius: 24px; box-shadow: 0 -10px 40px rgba(15, 30, 54, 0.18);
+  }
+  .cartao--claro { background: var(--nevoa); color: var(--marinho); }
+  .cartao--azul { background: var(--azul-escuro); color: var(--branco); }
+  .cartao--escuro { background: var(--marinho); color: var(--branco); }
+  .cartao h3 { color: inherit; font-size: clamp(1.4rem, 2.6vw, 2.1rem); margin: 0.5rem 0; }
+  .num { font-weight: 700; font-size: 0.85rem; opacity: 0.75; }
+  .grande { font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+  .preco { font-size: 0.9rem; opacity: 0.9; }
+  .cartao :global(mark.pendente) { color: var(--marinho); }
+  .desenho { position: relative; justify-self: center; width: min(100%, 22rem); height: 18rem; }
+
+  /* Lupa passando pelas contas */
+  .lupa { display: flex; flex-direction: column; justify-content: center; gap: 0.45rem; }
+  .conta { background: var(--branco); border-radius: 8px; padding: 0.55rem 0.9rem; font-weight: 600; font-size: 0.9rem; }
+  .conta--vaza { background: #ffe1d6; color: #9a2f10; }
+  .vidro {
+    position: absolute; right: 8%; top: 8%; width: 6.5rem; height: 6.5rem; border-radius: 50%;
+    border: 7px solid var(--marinho); background: rgba(255, 255, 255, 0.28);
+  }
+  .vidro::after { content: ''; position: absolute; width: 3.5rem; height: 10px; background: var(--marinho); border-radius: 6px; right: -2.4rem; bottom: -0.6rem; transform: rotate(42deg); }
+
+  /* Ciclo do mês */
+  .ciclo svg { width: 100%; height: 100%; }
+  .ciclo circle { fill: none; stroke-width: 14; }
+  .ciclo .trilho { stroke: rgba(255, 255, 255, 0.18); }
+  .ciclo .arco { stroke: var(--branco); stroke-linecap: round; stroke-dasharray: 25 75; transform-origin: center; }
+  .ciclo b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 1.3rem; white-space: nowrap; }
+  .ciclo span {
+    position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+    background: var(--branco); color: var(--marinho); border-radius: 999px; padding: 0.35rem 0.8rem; font-weight: 700; font-size: 0.82rem;
+  }
+  .ciclo span[style*='--a:0'] { left: 50%; top: 9%; }
+  .ciclo span[style*='--a:1'] { left: 87%; top: 50%; }
+  .ciclo span[style*='--a:2'] { left: 50%; top: 91%; }
+  .ciclo span[style*='--a:3'] { left: 13%; top: 50%; }
+
+  /* Fluxo com um ponto correndo */
+  .fluxo { display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 0.5rem 0; }
+  .fluxo::before { content: ''; position: absolute; top: 1rem; bottom: 1rem; left: 50%; width: 3px; margin-left: -1.5px; background: #3b5a8c; }
+  .no { position: relative; width: 11rem; text-align: center; background: var(--branco); color: var(--marinho); border-radius: 10px; padding: 0.7rem; font-weight: 700; z-index: 1; }
+  .pulso { position: absolute; left: 50%; top: 1rem; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #6f93ff; box-shadow: 0 0 0 6px rgba(111, 147, 255, 0.3); z-index: 2; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vidro { animation: varrer 6s ease-in-out infinite; }
+    .arco { animation: girar 6s linear infinite; }
+    .pulso { animation: descer 3.2s linear infinite; }
+    .no { animation: acender 3.2s ease-out infinite; animation-delay: calc(var(--i) * 0.8s); }
+    :global(.js) .conta, :global(.js) .no { transition: transform 0.6s ease-out; }
+    :global(.js) .cartao:not(:global(.visto)) .conta { transform: translateX(-24px); }
+  }
+  @keyframes varrer { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-7rem, 6rem); } 66% { transform: translate(-1rem, 9rem); } }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @keyframes descer { to { top: calc(100% - 2rem); } }
+  @keyframes acender { 0%, 30%, 100% { box-shadow: 0 0 0 0 rgba(111, 147, 255, 0); } 10% { box-shadow: 0 0 0 8px rgba(111, 147, 255, 0.55); } }
+
+  @media (max-width: 760px) {
+    .cartao { position: static; grid-template-columns: minmax(0, 1fr); margin-bottom: 1.25rem; }
+    .desenho { height: 15rem; width: min(100%, 17rem); }
+    .vidro { width: 5rem; height: 5rem; }
+    .ciclo span { font-size: 0.7rem; padding: 0.3rem 0.55rem; }
+    .ciclo b { font-size: 0.9rem; }
+  }
+</style>

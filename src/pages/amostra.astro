@@ -1,8 +1,14 @@
 ---
-// AMOSTRA para aprovação: só o começo da página. Não está no menu nem substitui a home.
+// AMOSTRA do novo visual. Não está no menu nem substitui a home, que guarda o texto completo.
 // A cena: documentos soltos do financeiro viram um painel organizado conforme a pessoa rola.
 import Base from '../layouts/Base.astro';
 import BotaoWhats from '../components/BotaoWhats.astro';
+import Sinais from '../components/amostra/Sinais.astro';
+import Passos from '../components/amostra/Passos.astro';
+import Horas from '../components/amostra/Horas.astro';
+import Aprovacao from '../components/amostra/Aprovacao.astro';
+import Numeros from '../components/amostra/Numeros.astro';
+import Conversa from '../components/amostra/Conversa.astro';
 import { site } from '../data/site.ts';
 
 // xa/ya: posição solta no computador; xm/ym: no celular (em % do palco, a partir do centro).
@@ -75,7 +81,12 @@ const itens = [
     </div>
   </section>
 
-  <p class="fim">Fim da amostra. Se o caminho for este, o resto da página segue o mesmo jeito.</p>
+  <Sinais />
+  <Passos />
+  <Horas />
+  <Aprovacao />
+  <Numeros />
+  <Conversa />
 
   <script is:inline>
     (function () {
@@ -111,18 +122,49 @@ const itens = [
       window.addEventListener('scroll', pedir, { passive: true });
       window.addEventListener('resize', pedir);
       desenhar();
+
+      // O botão fixo só aparece depois da cena de abertura, para não cobrir o painel.
+      // O botão vem depois deste script na página, por isso é procurado na hora de usar.
+      new IntersectionObserver(function (itens) {
+        var fixo = document.querySelector('.whats-fixo');
+        if (fixo) fixo.classList.toggle('escondido', itens[0].isIntersecting);
+      }).observe(cena);
+
+      // As fileiras de frases correm com a rolagem, até a pessoa arrastar.
+      var fileiras = document.querySelectorAll('.fileira');
+      fileiras.forEach(function (f) {
+        ['pointerdown', 'wheel', 'focusin'].forEach(function (ev) {
+          f.addEventListener(ev, function () { f.dataset.solta = '1'; }, { passive: true });
+        });
+      });
+      function correr() {
+        fileiras.forEach(function (f) {
+          if (f.dataset.solta || window.innerWidth <= 700) return;
+          var caixa = f.getBoundingClientRect();
+          var p = faixa((window.innerHeight - caixa.top) / (window.innerHeight + caixa.height), 0, 1);
+          var max = f.scrollWidth - f.clientWidth;
+          f.scrollLeft = max * (f.dataset.sentido === '1' ? p : 1 - p);
+        });
+      }
+      window.addEventListener('scroll', correr, { passive: true });
+      correr();
     })();
   </script>
 </Base>
 
 <style>
-  :global(.whats-fixo) { display: none; }
+  :global(.whats-fixo.escondido) { display: none; }
+
+  /* Títulos das cenas depois da abertura. Sem as réguas do tema principal. */
+  :global(.bloco h2) { font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.12; letter-spacing: -0.02em; }
+  :global(.bloco .centro) { max-width: 46rem; margin: 0 auto; padding: 5rem 1.25rem 2.5rem; text-align: center; }
+  :global(.bloco .centro p) { margin-inline: auto; }
 
   /* ---------- Sem JavaScript ou sem animações: tudo pronto, em sequência ---------- */
   .cena { background: radial-gradient(120% 90% at 70% 20%, #1c3560 0%, var(--marinho) 60%); color: #c9d3e1; }
   .palco { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
-  h1 { color: var(--branco); font-size: clamp(2.3rem, 5.2vw, 4.4rem); line-height: 1.08; letter-spacing: -0.02em; }
-  h2 { color: var(--branco); font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1.12; margin: 0 0 0.75rem; }
+  .cena h1 { color: var(--branco); font-size: clamp(2.3rem, 5.2vw, 4.4rem); line-height: 1.08; letter-spacing: -0.02em; }
+  .cena h2 { color: var(--branco); font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1.12; margin: 0 0 0.75rem; }
   .fala { margin-top: 2rem; }
   .fala p { font-size: clamp(1rem, 1.4vw, 1.2rem); max-width: 28rem; }
   .role { display: none; }
@@ -237,8 +279,6 @@ const itens = [
   .par { display: flex; justify-content: space-between; border-bottom: 1px solid var(--nevoa); }
   .par em { font-style: normal; font-weight: 600; }
   .item--recado .folha { background: #d6f2df; border-radius: 14px 14px 14px 3px; width: 13.5rem; font-weight: 600; font-size: 0.85rem; }
-
-  .fim { margin: 0 auto; padding: 3rem 1.25rem; max-width: 40rem; text-align: center; font-weight: 600; color: var(--marinho); }
 
   @media (max-width: 800px) {
     .viva .abertura { width: 90cqw; }

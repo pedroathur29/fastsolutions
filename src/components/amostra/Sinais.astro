@@ -1,0 +1,52 @@
+---
+// Duas fileiras de balões de conversa que correm em sentidos opostos com a rolagem.
+import { sinais } from '../../data/sinais.ts';
+import { linkWhats } from '../../lib/whatsapp.ts';
+
+const fileiras = [sinais.slice(0, 5), sinais.slice(5)];
+---
+<section class="bloco sinais" id="sinais" aria-labelledby="a-sinais">
+  <header class="centro">
+    <h2 id="a-sinais">Alguma destas frases é sua?</h2>
+    <p>Toque na que for a sua e a conversa já começa no WhatsApp.</p>
+  </header>
+  {fileiras.map((fileira, f) => (
+    <ul class="fileira" data-sentido={f === 0 ? '1' : '-1'}>
+      {fileira.map(([tema, frase, mensagem], n) => (
+        <li>
+          <a class={`balao balao--${(n + f) % 3}`} href={linkWhats(mensagem)} target="_blank" rel="noopener">
+            <span class="tema">{tema}</span>
+            <q>{frase}</q>
+            <span class="acao">Isso acontece aqui</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ))}
+</section>
+
+<style>
+  .sinais { background: var(--nevoa); padding-bottom: 4rem; }
+  .fileira { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0.75rem 1.25rem 1.25rem; overflow-x: auto; scrollbar-width: none; }
+  .fileira li { flex: none; width: min(22rem, 78vw); display: flex; }
+  .balao {
+    display: flex; flex-direction: column; gap: 0.75rem; width: 100%;
+    padding: 1.5rem; text-decoration: none;
+    background: var(--branco); color: var(--marinho);
+    border-radius: 22px 22px 22px 4px;
+    box-shadow: 0 14px 30px rgba(15, 30, 54, 0.1);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .balao:hover, .balao:focus-visible { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(15, 30, 54, 0.18); }
+  .balao--1 { background: #d6f2df; }
+  .balao--2 { background: var(--marinho); color: var(--branco); }
+  .tema { font-size: 0.8rem; font-weight: 700; opacity: 0.7; }
+  q { font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+  .acao { margin-top: auto; font-size: 0.85rem; font-weight: 700; text-decoration: underline; }
+
+  /* No celular um balão inteiro por vez, arrastando com o dedo. */
+  @media (max-width: 700px) {
+    .fileira { scroll-snap-type: x mandatory; }
+    .fileira li { width: 82vw; scroll-snap-align: center; }
+  }
+</style>

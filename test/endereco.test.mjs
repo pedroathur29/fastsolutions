@@ -7,7 +7,7 @@ const semColecao = fileURLToPath(new URL('../src/content/artigos', import.meta.u
 
 test('numa subpasta (GitHub Pages), todo endereço interno leva o prefixo e os arquivos existem', () => {
   const { ler, existe } = construir({ BASE_PATH: '/fastsolutions/', ARTIGOS_DIR: semColecao });
-  const html = ler('index.html');
+  const html = ler('index.html') + ler('amostra/index.html');
   const internos = [...html.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1]);
   assert.ok(internos.length > 8);
   for (const e of internos) assert.ok(e.startsWith('/fastsolutions/'), `sem prefixo: ${e}`);

@@ -1,0 +1,43 @@
+---
+import { caminho } from '../../lib/caminho.ts';
+
+const numeros: [string, number, string, string, number][] = [
+  ['Mais de ', 20, ' anos', 'em finanças corporativas', 70],
+  ['Mais de R$ ', 50, ' milhões', 'em crédito viabilizado', 100],
+  ['Mais de R$ ', 20, ' milhões', 'em financiamentos renegociados', 80],
+  ['Mais de R$ ', 3, ' milhões por ano', 'de economia em despesas operacionais com renegociação de contratos', 55],
+];
+---
+<section class="bloco numeros" id="numeros" aria-labelledby="a-numeros">
+  <header class="centro">
+    <h2 id="a-numeros">O que o sócio-fundador já entregou como executivo</h2>
+    <p>
+      Números da trajetória do sócio-fundador, nas empresas em que atuou. Não são resultados de clientes da Fast
+      Solutions nem promessa para a sua empresa. As empresas não são identificadas por confidencialidade.
+    </p>
+  </header>
+  <ul data-animar>
+    {numeros.map(([antes, valor, depois, rotulo, largura]) => (
+      <li style={`--largura:${largura}%`}>
+        <strong>{antes}<span data-contar={valor}>{valor}</span>{depois}</strong>
+        <span class="rotulo">{rotulo}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="mais"><a href={caminho('/#trajetoria')}>Ver a trajetória e as ferramentas que ele construiu com IA</a></p>
+</section>
+
+<style>
+  .numeros { background: var(--branco); padding-bottom: 5rem; }
+  ul { list-style: none; margin: 0 auto; padding: 0 1.25rem; max-width: 56rem; }
+  li { position: relative; padding: 1.5rem 0 1.75rem; }
+  li::after { content: ''; position: absolute; left: 0; bottom: 0; height: 8px; width: var(--largura); border-radius: 8px; background: linear-gradient(90deg, var(--marinho), var(--azul)); transform-origin: left; }
+  strong { display: block; color: var(--marinho); font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .rotulo { font-size: 1.05rem; }
+  .mais { max-width: none; text-align: center; margin-top: 2rem; font-weight: 700; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) li::after { transition: transform 1.1s ease-out; }
+    :global(.js) [data-animar]:not(:global(.visto)) li::after { transform: scaleX(0); }
+  }
+</style>

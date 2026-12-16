@@ -1,0 +1,104 @@
+---
+// Demonstração que a pessoa usa: aprovar ou segurar um pagamento e ver o registro.
+import BotaoWhats from '../BotaoWhats.astro';
+import { site } from '../../data/site.ts';
+import { caminho } from '../../lib/caminho.ts';
+
+const pagamentos = [
+  ['Fornecedor A · embalagens', 'R$ 3.180', 'Bate com o pedido', 'ok'],
+  ['Fornecedor B · manutenção', 'R$ 6.200', 'Veio 8% acima do contrato', 'alerta'],
+  ['Fornecedor C · frete', 'R$ 2.650', 'Possível duplicidade', 'alerta'],
+];
+---
+<section class="bloco aprovacao" id="aprovacao" aria-labelledby="a-aprovacao">
+  <div class="colunas">
+    <div>
+      <h2 id="a-aprovacao">A IA confere e alerta. Uma pessoa aprova.</h2>
+      <p class="grande">Experimente: decida os três pagamentos ao lado.</p>
+      <ul class="regras">
+        <li>Nenhum pagamento sai sem uma pessoa</li>
+        <li>Todo número tem fonte</li>
+        <li>O sistema oficial é a referência</li>
+        <li>Tudo fica registrado</li>
+        <li>A IA não improvisa</li>
+      </ul>
+      <p><a class="mais" href={caminho('/#ia')}>Como a IA entra e o que acontece com seus dados</a></p>
+      <BotaoWhats mensagem={site.mensagens.ia}>Tirar dúvidas sobre IA e dados</BotaoWhats>
+    </div>
+
+    <div class="aparelho">
+      <p class="topo-aparelho"><span>Pagamentos de hoje</span><span class="ficticio">Dados fictícios</span></p>
+      <ul class="fila">
+        {pagamentos.map(([nome, valor, motivo, estado]) => (
+          <li data-nome={nome.split(' · ')[0]} data-valor={valor}>
+            <p class="quem">{nome}<b>{valor}</b></p>
+            <p class={`motivo motivo--${estado}`}>{motivo}</p>
+            <p class="decidir" hidden>
+              <button type="button" data-acao="aprovou">Aprovar</button>
+              <button type="button" data-acao="segurou">Segurar</button>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <div class="trilha">
+        <p>Registro</p>
+        <ul aria-live="polite"><li>A IA conferiu 3 pagamentos</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var secao = document.getElementById('aprovacao');
+    var registro = secao.querySelector('.trilha ul');
+    secao.querySelectorAll('.fila li').forEach(function (item) {
+      var botoes = item.querySelector('.decidir');
+      botoes.hidden = false;
+      botoes.addEventListener('click', function (ev) {
+        var acao = ev.target.getAttribute('data-acao');
+        if (!acao) return;
+        item.classList.add('decidido', acao);
+        botoes.textContent = acao === 'aprovou' ? 'Aprovado por você' : 'Segurado para revisão';
+        var linha = document.createElement('li');
+        linha.textContent = 'Você ' + acao + ' ' + item.dataset.valor + ' · ' + item.dataset.nome + ' · agora';
+        registro.appendChild(linha);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .aprovacao { background: var(--nevoa); padding: 6rem 1.25rem; }
+  .colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; max-width: var(--largura); margin: 0 auto; align-items: center; }
+  .grande { font-size: 1.2rem; font-weight: 600; color: var(--marinho); }
+  .regras { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .regras li { background: var(--branco); color: var(--marinho); border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.85rem; font-weight: 600; }
+  .mais { font-weight: 700; }
+
+  .aparelho { justify-self: center; width: min(100%, 25rem); background: var(--branco); border: 10px solid var(--marinho); border-radius: 36px; padding: 1.25rem; box-shadow: 0 30px 60px rgba(15, 30, 54, 0.25); }
+  .aparelho p { margin: 0; max-width: none; }
+  .topo-aparelho { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--marinho); padding-bottom: 0.75rem; }
+  .ficticio { background: var(--pendente); font-size: 0.7rem; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+  .fila, .trilha ul { list-style: none; margin: 0; padding: 0; }
+  .fila li { border: 2px solid var(--nevoa); border-radius: 16px; padding: 0.8rem 0.9rem; margin-bottom: 0.6rem; transition: background-color 0.25s, border-color 0.25s; }
+  .fila li:global(.aprovou) { background: #e3f5ea; border-color: #9fd6b4; }
+  .fila li:global(.segurou) { background: #fff4d9; border-color: #efcf7f; }
+  .quem { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--marinho); }
+  .quem b { white-space: nowrap; }
+  .motivo { font-size: 0.8rem; }
+  .motivo--ok { color: #11603a; }
+  .motivo--alerta { color: #7a4a00; }
+  .decidir { margin-top: 0.6rem !important; font-size: 0.85rem; font-weight: 700; color: var(--marinho); }
+  .decidir:not([hidden]) { display: flex; gap: 0.5rem; }
+  .decidir button { flex: 1; font: inherit; cursor: pointer; border-radius: 10px; padding: 0.55rem; border: 2px solid var(--azul); background: var(--branco); color: var(--azul-escuro); }
+  .decidir button:first-child { background: var(--azul); color: var(--branco); }
+  .trilha { margin-top: 0.75rem; font-size: 0.78rem; border-top: 2px solid var(--nevoa); padding-top: 0.6rem; }
+  .trilha p { font-weight: 700; color: var(--marinho); }
+  .trilha li::before { content: '• '; color: var(--azul); }
+
+  @media (max-width: 800px) {
+    .colunas { grid-template-columns: minmax(0, 1fr); }
+    .aprovacao { padding: 4rem 1.25rem; }
+  }
+</style>
