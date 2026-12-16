@@ -1,0 +1,260 @@
+---
+// AMOSTRA para aprovação: só o começo da página. Não está no menu nem substitui a home.
+// A cena: documentos soltos do financeiro viram um painel organizado conforme a pessoa rola.
+import Base from '../layouts/Base.astro';
+import BotaoWhats from '../components/BotaoWhats.astro';
+import { site } from '../data/site.ts';
+
+// xa/ya: posição solta no computador; xm/ym: no celular (em % do palco, a partir do centro).
+const itens = [
+  { tipo: 'boleto', xa: -37, ya: -30, xm: -24, ym: -37, giro: -8, estado: 'ok', linha: 'Boleto conferido', valor: 'R$ 4.820' },
+  { tipo: 'extrato', xa: 36, ya: -29, xm: 24, ym: -41, giro: 6, estado: 'ok', linha: '4 contas somadas', valor: '3 bancos' },
+  { tipo: 'nota', xa: -38, ya: 27, xm: -26, ym: 36, giro: 5, estado: 'ok', linha: 'Nota bate com o pedido', valor: 'R$ 3.180' },
+  { tipo: 'planilha', xa: 37, ya: 25, xm: 24, ym: 40, giro: -5, estado: 'ok', linha: 'Projeção de caixa atualizada', valor: 'hoje' },
+  { tipo: 'contrato', xa: 17, ya: 38, xm: -10, ym: 45, giro: 4, estado: 'alerta', linha: 'Contrato vai renovar', valor: 'revisar' },
+  { tipo: 'recado', xa: -13, ya: -40, xm: 6, ym: -29, giro: -3, estado: 'alerta', linha: 'Cliente atrasado', valor: 'cobrar' },
+];
+---
+<Base titulo="Amostra do novo visual | Fast Solutions">
+  <section class="cena" aria-labelledby="cena-titulo">
+    <div class="palco">
+      <div class="abertura">
+        <h1 id="cena-titulo">Um CFO para a sua empresa, com IA para reduzir custos.</h1>
+        <div class="botoes">
+          <BotaoWhats mensagem={site.mensagens.hero}>Falar no WhatsApp</BotaoWhats>
+        </div>
+        <p class="role" aria-hidden="true">Role para organizar <span>↓</span></p>
+      </div>
+
+      <div class="falas">
+        <div class="fala fala--1">
+          <h2>A IA lê e confere.</h2>
+          <p>Boletos, notas e extratos entram num lugar só. O que não bate é separado para revisão.</p>
+        </div>
+        <div class="fala fala--2">
+          <h2>Uma pessoa decide.</h2>
+          <p>Um executivo de finanças com mais de 20 anos lidera o caixa e as decisões com você.</p>
+          <div class="botoes">
+            <BotaoWhats mensagem={site.mensagens.hero}>Falar no WhatsApp</BotaoWhats>
+          </div>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="painel__topo">
+          <span>Caixa hoje</span>
+          <span class="ficticio">Dados fictícios</span>
+        </div>
+        <p class="painel__saldo">R$ <span class="numero">184.300</span></p>
+        <svg class="painel__linha" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 26 L14 22 L28 24 L42 17 L56 19 L70 11 L84 12 L100 3" />
+        </svg>
+      </div>
+
+      <ul class="itens" aria-label="Exemplo fictício de documentos conferidos">
+        {itens.map((i, n) => (
+          <li class={`item item--${i.tipo}`} style={`--xa:${i.xa}; --ya:${i.ya}; --xm:${i.xm}; --ym:${i.ym}; --giro:${i.giro}deg; --n:${n}`}>
+            <div class="papel" aria-hidden="true">
+              <div class="folha">
+                {i.tipo === 'boleto' && (<><b>Boleto · Energia</b><strong>R$ 4.820</strong><i class="barras-codigo" /><small>vence amanhã</small></>)}
+                {i.tipo === 'extrato' && (<><b>Extrato bancário</b><span class="par">PIX <em>+12.400</em></span><span class="par">Tarifa <em>−89</em></span><span class="par">TED <em>−2.650</em></span></>)}
+                {i.tipo === 'nota' && (<><b>Nota fiscal 1842</b><i class="riscos" /><strong>R$ 3.180</strong></>)}
+                {i.tipo === 'planilha' && (<><b>caixa_final_v7.xlsx</b><i class="grade" /><small>quem atualizou?</small></>)}
+                {i.tipo === 'contrato' && (<><b>Contrato</b><i class="riscos" /><small>renovação automática</small></>)}
+                {i.tipo === 'recado' && (<span>“Tem cliente atrasado e ninguém cobra até eu perguntar.”</span>)}
+              </div>
+            </div>
+            <div class="linha">
+              <i class={`sinal sinal--${i.estado}`}>{i.estado === 'ok' ? '✓' : '!'}</i>
+              <span>{i.linha}</span>
+              <b>{i.valor}</b>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <p class="fim">Fim da amostra. Se o caminho for este, o resto da página segue o mesmo jeito.</p>
+
+  <script is:inline>
+    (function () {
+      var cena = document.querySelector('.cena');
+      if (!cena || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      cena.classList.add('viva');
+      var palco = cena.querySelector('.palco');
+      var itens = cena.querySelectorAll('.item');
+      var numero = cena.querySelector('.numero');
+      var pedido = false;
+
+      function faixa(v, de, ate) { return Math.min(Math.max((v - de) / (ate - de), 0), 1); }
+      function suave(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+      function desenhar() {
+        pedido = false;
+        var caixa = cena.getBoundingClientRect();
+        var curso = caixa.height - palco.offsetHeight;
+        var p = faixa((palco.getBoundingClientRect().top - caixa.top) / curso, 0, 1);
+        palco.style.setProperty('--saida', faixa(p, 0.03, 0.2));
+        palco.style.setProperty('--painel', suave(faixa(p, 0.18, 0.42)));
+        palco.style.setProperty('--traco', faixa(p, 0.62, 0.9));
+        itens.forEach(function (item, n) {
+          var e = suave(faixa(p, 0.1 + n * 0.055, 0.42 + n * 0.055));
+          item.style.setProperty('--e', e);
+        });
+        numero.textContent = Math.round(184300 * suave(faixa(p, 0.45, 0.85))).toLocaleString('pt-BR');
+        palco.dataset.fala = p < 0.2 ? '0' : p < 0.62 ? '1' : '2';
+      }
+      function pedir() {
+        if (!pedido) { pedido = true; requestAnimationFrame(desenhar); }
+      }
+      window.addEventListener('scroll', pedir, { passive: true });
+      window.addEventListener('resize', pedir);
+      desenhar();
+    })();
+  </script>
+</Base>
+
+<style>
+  :global(.whats-fixo) { display: none; }
+
+  /* ---------- Sem JavaScript ou sem animações: tudo pronto, em sequência ---------- */
+  .cena { background: radial-gradient(120% 90% at 70% 20%, #1c3560 0%, var(--marinho) 60%); color: #c9d3e1; }
+  .palco { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  h1 { color: var(--branco); font-size: clamp(2.3rem, 5.2vw, 4.4rem); line-height: 1.08; letter-spacing: -0.02em; }
+  h2 { color: var(--branco); font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1.12; margin: 0 0 0.75rem; }
+  .fala { margin-top: 2rem; }
+  .fala p { font-size: clamp(1rem, 1.4vw, 1.2rem); max-width: 28rem; }
+  .role { display: none; }
+
+  .painel { margin-top: 2rem; background: var(--branco); color: var(--marinho); border-radius: 14px; padding: 1.1rem 1.25rem; }
+  .painel__topo { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.9rem; }
+  .ficticio { background: var(--pendente); font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; }
+  .painel__saldo { margin: 0.3rem 0; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .painel__linha { width: 100%; height: 3.5rem; fill: none; stroke: var(--azul); stroke-width: 2.5; }
+  .painel__linha path { vector-effect: non-scaling-stroke; }
+
+  .itens { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+  .item { margin-bottom: 0.4rem; }
+  .papel { display: none; }
+  .linha {
+    display: flex; align-items: center; gap: 0.7rem;
+    background: var(--branco); color: var(--aco);
+    border: 1px solid var(--linha); border-radius: 8px;
+    padding: 0.45rem 0.8rem; font-size: 0.85rem; line-height: 1.3;
+  }
+  .linha span { flex: 1; min-width: 0; }
+  .linha b { color: var(--marinho); white-space: nowrap; }
+  .sinal { flex: none; width: 1.35rem; height: 1.35rem; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-weight: 700; font-size: 0.75rem; }
+  .sinal--ok { background: #d8f1e2; color: #11603a; }
+  .sinal--alerta { background: #ffe7b8; color: #7a4a00; }
+
+  /* ---------- A cena animada ---------- */
+  .cena.viva { height: 340vh; }
+  .viva .palco {
+    position: sticky; top: var(--topo-altura);
+    height: calc(100svh - var(--topo-altura));
+    max-width: none; margin: 0; padding: 0;
+    overflow: hidden; container-type: size;
+    --saida: 0; --painel: 0; --traco: 0;
+  }
+  .viva .abertura {
+    position: absolute; left: 50%; top: 50%; z-index: 3;
+    width: min(46rem, 62cqw); text-align: center;
+    transform: translate(-50%, -50%) translateY(calc(var(--saida) * -10cqh));
+    opacity: calc(1 - var(--saida));
+  }
+  .viva .abertura .botoes { justify-content: center; }
+  .viva .palco:not([data-fala='0']) .abertura { visibility: hidden; }
+  .viva .role { display: block; margin: 1.5rem auto 0; font-weight: 600; font-size: 0.9rem; }
+  .viva .role span { display: inline-block; animation: descer 1.4s ease-in-out infinite; }
+  @keyframes descer { 50% { transform: translateY(6px); } }
+
+  .viva .fala {
+    position: absolute; left: 7cqw; top: 50%; width: 34cqw; margin: 0;
+    opacity: 0; visibility: hidden;
+    transform: translateY(calc(-50% + 24px));
+    transition: opacity 0.35s, transform 0.35s, visibility 0.35s;
+  }
+  .viva .palco[data-fala='1'] .fala--1,
+  .viva .palco[data-fala='2'] .fala--2 { opacity: 1; visibility: visible; transform: translateY(-50%); }
+
+  .viva .painel {
+    position: absolute; margin: 0; box-sizing: border-box;
+    left: calc(50cqw + 2cqw); width: 42cqw; top: 6cqh; height: 88cqh;
+    box-shadow: 0 30px 80px rgba(3, 8, 20, 0.5);
+    opacity: var(--painel);
+    transform: scale(calc(0.9 + var(--painel) * 0.1));
+  }
+  .viva .painel__linha { height: 11cqh; }
+  .viva .painel__linha { clip-path: inset(0 calc((1 - var(--traco)) * 100%) 0 0); }
+
+  .viva .itens { margin: 0; }
+  .viva .item {
+    --e: 0;
+    --x0: var(--xa); --y0: var(--ya);
+    --x1: 23; --y1: calc(-5 + var(--n) * 8.4);
+    position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: 0; z-index: 2;
+    transform: translate(
+      calc((var(--x0) + (var(--x1) - var(--x0)) * var(--e)) * 1cqw),
+      calc((var(--y0) + (var(--y1) - var(--y0)) * var(--e)) * 1cqh)
+    );
+  }
+  .viva .papel, .viva .linha { position: absolute; left: 0; top: 0; }
+  .viva .papel {
+    display: block;
+    transform: translate(-50%, -50%) rotate(calc(var(--giro) * (1 - var(--e)))) scale(calc(1 - var(--e) * 0.45));
+    opacity: calc(1 - var(--e) * 1.35);
+  }
+  .viva .folha { animation: boiar 5s ease-in-out infinite; animation-delay: calc(var(--n) * -0.8s); }
+  @keyframes boiar { 50% { transform: translateY(-12px) rotate(1.5deg); } }
+  .viva .linha {
+    width: 38cqw; box-sizing: border-box; height: 7.2cqh; padding-block: 0;
+    transform: translate(-50%, -50%) scale(calc(0.7 + var(--e) * 0.3));
+    opacity: calc(var(--e) * 2.5 - 1.5);
+  }
+
+  /* ---------- Os documentos soltos ---------- */
+  .folha {
+    display: flex; flex-direction: column; gap: 0.35rem;
+    width: 12rem; padding: 0.9rem 1rem; box-sizing: border-box;
+    background: #fdfdfb; color: var(--marinho);
+    border-radius: 6px; box-shadow: 0 18px 40px rgba(3, 8, 20, 0.45);
+    font-size: 0.78rem; line-height: 1.35;
+  }
+  .folha strong { font-size: 1.35rem; }
+  .folha small { color: #b3401f; font-weight: 600; }
+  .folha i { display: block; font-style: normal; }
+  .barras-codigo { height: 1.8rem; background: repeating-linear-gradient(90deg, #14233d 0 2px, transparent 2px 4px, #14233d 4px 7px, transparent 7px 9px); }
+  .riscos { height: 2.6rem; background: repeating-linear-gradient(180deg, #c9d1dc 0 4px, transparent 4px 11px); }
+  .grade {
+    height: 3.4rem; border: 1px solid #9fc3ad;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 2.4rem, #9fc3ad 2.4rem calc(2.4rem + 1px)),
+      repeating-linear-gradient(180deg, transparent 0 0.8rem, #9fc3ad 0.8rem calc(0.8rem + 1px)),
+      #edf7f0;
+  }
+  .par { display: flex; justify-content: space-between; border-bottom: 1px solid var(--nevoa); }
+  .par em { font-style: normal; font-weight: 600; }
+  .item--recado .folha { background: #d6f2df; border-radius: 14px 14px 14px 3px; width: 13.5rem; font-weight: 600; font-size: 0.85rem; }
+
+  .fim { margin: 0 auto; padding: 3rem 1.25rem; max-width: 40rem; text-align: center; font-weight: 600; color: var(--marinho); }
+
+  @media (max-width: 800px) {
+    .viva .abertura { width: 90cqw; }
+    .viva h1 { font-size: clamp(1.9rem, 9cqw, 3rem); }
+    .viva .fala { left: 6cqw; width: 88cqw; top: 3cqh; transform: translateY(16px); }
+    .viva .palco[data-fala='1'] .fala--1,
+    .viva .palco[data-fala='2'] .fala--2 { transform: none; }
+    .viva h2 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .viva .fala p { font-size: 0.92rem; margin-bottom: 0.6rem; }
+    .viva .painel { left: 4cqw; width: 92cqw; top: 36cqh; height: 62cqh; padding: 0.6rem 0.9rem; }
+    .viva .painel__saldo { font-size: 1.5rem; margin: 0; }
+    .viva .painel__linha { height: 5cqh; }
+    .viva .item { --x0: var(--xm); --y0: var(--ym); --x1: 0; --y1: calc(10 + var(--n) * 6.6); }
+    .viva .linha { width: 85cqw; height: 5.8cqh; font-size: 0.75rem; }
+    .viva .folha { width: 8.2rem; padding: 0.55rem 0.65rem; font-size: 0.62rem; }
+    .viva .folha strong { font-size: 0.95rem; }
+    .viva .item--recado .folha { width: 9.5rem; font-size: 0.66rem; }
+  }
+</style>
