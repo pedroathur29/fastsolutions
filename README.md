@@ -59,4 +59,5 @@ O site pronto fica na pasta `dist/`.
 - Ferramentas de IA, local dos dados e cláusula de confidencialidade.
 - CNPJ, endereço, e-mail, LinkedIn e política de privacidade.
 - Frase definitiva do logo (hoje: "CFO sob demanda com IA", provisória).
-- Domínio e hospedagem.
+- Domínio próprio.
+- Liberar os buscadores: apagar a linha `noindex` em `src/layouts/Base.astro`.

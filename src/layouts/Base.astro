@@ -27,6 +27,8 @@ const extrasMenu = (await artigosPublicados()).length > 0 ? [{ rotulo: 'Conteúd
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
+    <!-- Em avaliação: fora dos buscadores. Apagar a linha abaixo para lançar o site. -->
+    <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0F1E36" />
   </head>

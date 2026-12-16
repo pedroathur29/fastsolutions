@@ -48,3 +48,7 @@ test('no celular a linha do tempo fica na vertical, sem quebrar palavras', () =>
   assert.match(css, /@media \(max-width: 560px\) \{\s*\.linha-tempo \{ grid-template-columns: 1fr;/);
   assert.doesNotMatch(css, /overflow-wrap: anywhere/);
 });
+
+test('enquanto está em avaliação, o site pede para não aparecer nos buscadores', () => {
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+});
