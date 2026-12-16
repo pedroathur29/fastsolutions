@@ -1,4 +1,5 @@
 ---
+import { caminho } from '../lib/caminho.ts';
 import { menu, site } from '../data/site.ts';
 import BotaoWhats from './BotaoWhats.astro';
 interface Props { extras?: { rotulo: string; href: string }[] }
@@ -6,12 +7,12 @@ const itens = [...menu, ...(Astro.props.extras ?? [])];
 ---
 <header class="topo">
   <div class="topo__dentro">
-    <a class="topo__logo" href="/" aria-label="Fast Solutions, início">
-      <img src="/logo.svg" alt="Fast Solutions" width="190" height="27" />
+    <a class="topo__logo" href={caminho('/')} aria-label="Fast Solutions, início">
+      <img src={caminho('/logo.svg')} alt="Fast Solutions" width="190" height="27" />
     </a>
     <nav class="topo__menu" aria-label="Seções">
       <ul>
-        {itens.map((i) => <li><a href={i.href}>{i.rotulo}</a></li>)}
+        {itens.map((i) => <li><a href={caminho(i.href)}>{i.rotulo}</a></li>)}
       </ul>
     </nav>
     <BotaoWhats mensagem={site.mensagens.hero} class="topo__botao">Falar no WhatsApp</BotaoWhats>
@@ -19,7 +20,7 @@ const itens = [...menu, ...(Astro.props.extras ?? [])];
       <summary>Menu</summary>
       <nav aria-label="Seções no celular">
         <ul>
-          {itens.map((i) => <li><a href={i.href}>{i.rotulo}</a></li>)}
+          {itens.map((i) => <li><a href={caminho(i.href)}>{i.rotulo}</a></li>)}
         </ul>
       </nav>
     </details>

@@ -1,4 +1,5 @@
 ---
+import { caminho } from '../lib/caminho.ts';
 import '@fontsource/montserrat/300.css';
 import '@fontsource/montserrat/400.css';
 import '@fontsource/montserrat/600.css';
@@ -29,7 +30,7 @@ const extrasMenu = (await artigosPublicados()).length > 0 ? [{ rotulo: 'Conteúd
     <meta name="description" content={descricao} />
     <!-- Em avaliação: fora dos buscadores. Apagar a linha abaixo para lançar o site. -->
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={caminho('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#0F1E36" />
   </head>
   <body>
