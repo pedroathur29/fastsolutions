@@ -1,10 +1,12 @@
 ---
+import Reuniao from '../ilustracoes/Reuniao.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import Pendente from '../Pendente.astro';
 import { site } from '../../data/site.ts';
 import { caminho } from '../../lib/caminho.ts';
 ---
 <section class="bloco conversa" id="conversa" aria-labelledby="a-conversa">
+  <Reuniao />
   <h2 id="a-conversa">Sua empresa precisa de um CFO? Comece por uma conversa.</h2>
   <p><Pendente texto="Em [duração da conversa], sem custo, você conta como estão o caixa e os custos." /></p>
   <BotaoWhats mensagem={site.mensagens.final}>Falar no WhatsApp</BotaoWhats>

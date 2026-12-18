@@ -1,10 +1,12 @@
 ---
+import Reuniao from '../ilustracoes/Reuniao.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import Pendente from '../Pendente.astro';
 import { site } from '../../data/site.ts';
 ---
 <section class="secao secao--escura final" id="contato" aria-labelledby="final-titulo">
   <div class="dentro">
+    <Reuniao />
     <h2 class="titulo-secao" id="final-titulo">Sua empresa precisa de um CFO? Comece por uma conversa.</h2>
     <p class="abertura">
       <Pendente texto="Em [duração da conversa], sem custo, você conta como estão o caixa e os custos." />

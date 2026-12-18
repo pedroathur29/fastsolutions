@@ -9,6 +9,8 @@ import Horas from '../components/amostra/Horas.astro';
 import Aprovacao from '../components/amostra/Aprovacao.astro';
 import Numeros from '../components/amostra/Numeros.astro';
 import Conversa from '../components/amostra/Conversa.astro';
+import Setores from '../components/ilustracoes/Setores.astro';
+import Vazamento from '../components/ilustracoes/Vazamento.astro';
 import { site } from '../data/site.ts';
 
 // xa/ya: posição solta no computador; xm/ym: no celular (em % do palco, a partir do centro).
@@ -82,10 +84,18 @@ const itens = [
   </section>
 
   <Sinais />
+  <section class="bloco intervalo" aria-labelledby="a-vaza">
+    <header class="centro"><h2 id="a-vaza">O custo que não aparece com esse nome</h2></header>
+    <Vazamento />
+  </section>
   <Passos />
   <Horas />
   <Aprovacao />
   <Numeros />
+  <section class="bloco intervalo intervalo--nevoa" aria-labelledby="a-setores">
+    <header class="centro"><h2 id="a-setores">Para pequenas e médias empresas de qualquer setor</h2></header>
+    <Setores />
+  </section>
   <Conversa />
 
   <script is:inline>
@@ -154,6 +164,8 @@ const itens = [
 
 <style>
   :global(.whats-fixo.escondido) { display: none; }
+  .intervalo { padding: 0 1.25rem 4rem; }
+  .intervalo--nevoa { background: var(--nevoa); }
 
   /* Títulos das cenas depois da abertura. Sem as réguas do tema principal. */
   :global(.bloco h2) { font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.12; letter-spacing: -0.02em; }

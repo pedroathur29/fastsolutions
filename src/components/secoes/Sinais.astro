@@ -1,4 +1,5 @@
 ---
+import Vazamento from '../ilustracoes/Vazamento.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import { sinais } from '../../data/sinais.ts';
 
@@ -11,9 +12,9 @@ import { sinais } from '../../data/sinais.ts';
       números todo mês, e sobra trabalho manual em sistemas que não conversam entre si.
     </p>
 
-    <ul class="sinais">
-      {sinais.map(([tema, frase, mensagem]) => (
-        <li class="sinal">
+    <ul class="sinais" data-animar>
+      {sinais.map(([tema, frase, mensagem], n) => (
+        <li class="sinal" style={`--i:${n}`}>
           <span class="sinal__tema">{tema}</span>
           <q class="sinal__frase">{frase}</q>
           <BotaoWhats mensagem={mensagem} variante="texto">Isso acontece aqui</BotaoWhats>
@@ -23,6 +24,7 @@ import { sinais } from '../../data/sinais.ts';
 
     <div class="custo">
       <h3>O custo que não aparece com esse nome</h3>
+      <Vazamento />
       <p>
         Horas de retrabalho. Multas e juros. Licenças sem uso. Decisões tomadas tarde. Esse custo fica espalhado pela
         operação e quase nunca vira uma linha própria no DRE (o demonstrativo de resultado da empresa). O diagnóstico
@@ -65,4 +67,9 @@ import { sinais } from '../../data/sinais.ts';
     padding: clamp(1.5rem, 4vw, 2.5rem);
   }
   .custo p { max-width: 46rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .sinais .sinal { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.4), opacity 0.35s; transition-delay: calc(var(--i) * 0.09s); }
+    :global(.js) .sinais:not(:global(.visto)) .sinal { transform: scale(0.7); opacity: 0; }
+  }
 </style>

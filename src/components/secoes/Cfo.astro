@@ -1,4 +1,5 @@
 ---
+import Ritmo from '../ilustracoes/Ritmo.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import Pendente from '../Pendente.astro';
 import { site } from '../../data/site.ts';
@@ -109,6 +110,7 @@ const linhas: [string, string[]][] = [
     <BotaoWhats mensagem={site.mensagens.nivel}>Qual nível faz sentido para mim?</BotaoWhats>
 
     <h3 class="sub">Como funciona mês a mês</h3>
+    <Ritmo />
     <div class="mes">
       <details class="abre" open>
         <summary>Entrada <span class="nota"><Pendente texto="(primeiras entregas em [prazo de implantação])" /></span></summary>

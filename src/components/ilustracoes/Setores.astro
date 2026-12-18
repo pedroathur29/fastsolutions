@@ -1,0 +1,74 @@
+---
+// Rua com empresas de setores diferentes. Desenho próprio; o caminhão anda e a fábrica solta fumaça.
+const setores = ['Comércio', 'Indústria', 'Distribuição', 'Saúde', 'Serviços'];
+---
+<figure class="ilustracao ilustracao--setores" data-animar>
+  <div role="img" aria-label="Desenho de uma rua com loja, fábrica, galpão de distribuição, clínica e prédio de escritórios">
+    <svg viewBox="0 0 1000 260" aria-hidden="true">
+      <g class="predio" style="--i:0">
+        <rect x="30" y="120" width="150" height="100" rx="4" fill="#fff" stroke="#0f1e36" stroke-width="4" />
+        <path d="M22 122 L44 84 H166 L188 122 Z" fill="#2d5be3" />
+        <path d="M22 122 q14 22 28 0 q14 22 28 0 q14 22 28 0 q14 22 28 0 q14 22 28 0 q13 22 26 0" fill="#2d5be3" />
+        <rect x="48" y="158" width="62" height="42" fill="#ffd98a" />
+        <rect x="128" y="158" width="34" height="62" fill="#0f1e36" />
+      </g>
+      <g class="predio" style="--i:1">
+        <circle class="fumaca" style="--f:0" cx="368" cy="60" r="12" fill="#c9d1dc" />
+        <circle class="fumaca" style="--f:1" cx="368" cy="60" r="16" fill="#c9d1dc" />
+        <circle class="fumaca" style="--f:2" cx="368" cy="60" r="10" fill="#c9d1dc" />
+        <rect x="355" y="70" width="28" height="80" fill="#0f1e36" />
+        <path d="M225 220 V140 L268 112 V140 L311 112 V140 L354 112 V140 H395 V220 Z" fill="#3d4a5c" />
+        <g fill="#ffd98a"><rect x="245" y="162" width="28" height="22" /><rect x="291" y="162" width="28" height="22" /><rect x="337" y="162" width="28" height="22" /></g>
+      </g>
+      <g class="predio" style="--i:2">
+        <path d="M430 220 V130 L525 92 L620 130 V220 Z" fill="#fff" stroke="#0f1e36" stroke-width="4" />
+        <rect x="475" y="150" width="100" height="70" fill="#0f1e36" />
+        <path d="M475 164 H575 M475 178 H575 M475 192 H575" stroke="#3d4a5c" stroke-width="4" />
+      </g>
+      <g class="predio" style="--i:3">
+        <rect x="660" y="108" width="126" height="112" rx="4" fill="#fff" stroke="#0f1e36" stroke-width="4" />
+        <rect x="702" y="70" width="42" height="42" rx="8" fill="#e5533d" />
+        <path d="M723 78 V104 M710 91 H736" stroke="#fff" stroke-width="9" />
+        <g fill="#b9c6e8"><rect x="678" y="130" width="30" height="26" /><rect x="738" y="130" width="30" height="26" /></g>
+        <rect x="706" y="174" width="34" height="46" fill="#2d5be3" />
+      </g>
+      <g class="predio" style="--i:4">
+        <rect x="830" y="50" width="130" height="170" rx="4" fill="#0f1e36" />
+        {[0, 1, 2, 3].map((l) => [0, 1, 2].map((c) => (
+          <rect class="janela" style={`--j:${(l * 5 + c * 3) % 7}`} x={846 + c * 36} y={66 + l * 34} width="24" height="20" fill="#ffd98a" />
+        )))}
+        <rect x="878" y="202" width="34" height="18" fill="#fff" />
+      </g>
+      <rect x="0" y="220" width="1000" height="34" fill="#0f1e36" />
+      <path d="M0 238 H1000" stroke="#fff" stroke-width="3" stroke-dasharray="28 22" />
+      <g class="caminhao">
+        <rect x="0" y="194" width="86" height="38" rx="3" fill="#2d5be3" />
+        <path d="M90 206 H114 L126 220 V232 H90 Z" fill="#2d5be3" />
+        <rect x="96" y="210" width="17" height="11" fill="#fff" />
+        <g fill="#0f1e36" stroke="#fff" stroke-width="3"><circle cx="22" cy="236" r="10" /><circle cx="106" cy="236" r="10" /></g>
+      </g>
+    </svg>
+  </div>
+  <figcaption>
+    <ul>{setores.map((s) => <li>{s}</li>)}</ul>
+  </figcaption>
+</figure>
+
+<style>
+  figure { margin: 0 auto 2.5rem; max-width: 62rem; }
+  svg { display: block; width: 100%; height: auto; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 0.25rem 1rem; margin: 0.75rem 0 0; padding: 0; font-weight: 700; font-size: 0.85rem; color: var(--marinho); }
+  .caminhao { transform: translateX(440px); }
+  @media (max-width: 500px) { ul { justify-content: center; font-size: 0.78rem; gap: 0.25rem 0.8rem; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .caminhao { animation: andar 14s linear infinite; }
+    .fumaca { animation: subir 3.6s ease-out infinite; animation-delay: calc(var(--f) * 1.2s); transform-box: fill-box; transform-origin: center; }
+    .janela { animation: piscar 5s ease-in-out infinite; animation-delay: calc(var(--j) * -0.7s); }
+    :global(.js) .predio { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1.2); transition-delay: calc(var(--i) * 0.15s); transform-box: fill-box; transform-origin: bottom; }
+    :global(.js) [data-animar]:not(:global(.visto)) .predio { transform: scaleY(0); }
+  }
+  @keyframes andar { from { transform: translateX(-160px); } to { transform: translateX(1040px); } }
+  @keyframes subir { 0% { transform: translate(0, 0) scale(0.6); opacity: 0.9; } 100% { transform: translate(34px, -56px) scale(1.8); opacity: 0; } }
+  @keyframes piscar { 50% { opacity: 0.25; } }
+</style>

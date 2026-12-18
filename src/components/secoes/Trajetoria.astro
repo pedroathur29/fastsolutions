@@ -1,9 +1,10 @@
 ---
-const numeros = [
-  ['Mais de 20 anos', 'em finanças corporativas'],
-  ['Mais de R$ 50 milhões', 'em crédito viabilizado'],
-  ['Mais de R$ 20 milhões', 'em financiamentos renegociados'],
-  ['Mais de R$ 3 milhões por ano', 'de economia em despesas operacionais com renegociação de contratos'],
+// [antes, número, depois, rótulo]
+const numeros: [string, number, string, string][] = [
+  ['Mais de ', 20, ' anos', 'em finanças corporativas'],
+  ['Mais de R$ ', 50, ' milhões', 'em crédito viabilizado'],
+  ['Mais de R$ ', 20, ' milhões', 'em financiamentos renegociados'],
+  ['Mais de R$ ', 3, ' milhões por ano', 'de economia em despesas operacionais com renegociação de contratos'],
 ];
 
 const grupos = [
@@ -48,9 +49,9 @@ const ferramentas = [
       Solutions nem promessa para a sua empresa. As empresas não são identificadas por confidencialidade.
     </p>
 
-    <ul class="numeros" aria-label="Em números">
-      {numeros.map(([valor, rotulo]) => (
-        <li><strong>{valor}</strong> <span>{rotulo}</span></li>
+    <ul class="numeros" aria-label="Em números" data-animar>
+      {numeros.map(([antes, valor, depois, rotulo]) => (
+        <li><strong>{antes}<b data-contar={valor}>{valor}</b>{depois}</strong> <span>{rotulo}</span></li>
       ))}
     </ul>
 
@@ -106,6 +107,7 @@ const ferramentas = [
     margin-bottom: 0.35rem;
   }
   .numeros span { font-size: 0.92rem; }
+  .numeros b { color: var(--azul); font-variant-numeric: tabular-nums; }
   @media (max-width: 1000px) {
     .numeros li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--linha); }
   }

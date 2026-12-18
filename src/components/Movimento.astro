@@ -29,5 +29,41 @@
     }, { threshold: 0.25 });
 
     document.querySelectorAll('[data-animar]').forEach(function (el) { olho.observe(el); });
+
+    // Textos: surgem de leve quando entram na tela. Ficam de fora os que já têm animação própria.
+    var textos = 'main h2, main h3, main h4, main p, main li, main blockquote, main details.abre, main .tabela-moldura';
+    var proprios = '.cena, .sinais, .fileira, .aparelho, .ilustracao, [data-animar], details, .tabela-moldura, .demo, figure';
+    var fila = new IntersectionObserver(function (itens) {
+      var vez = 0;
+      itens.forEach(function (item) {
+        if (!item.isIntersecting) return;
+        var el = item.target;
+        el.style.transitionDelay = Math.min(vez++, 5) * 90 + 'ms';
+        el.classList.add('surgiu');
+        fila.unobserve(el);
+        // Depois de aparecer, o elemento volta ao estilo original.
+        el.addEventListener('transitionend', function fim(e) {
+          if (e.target !== el) return;
+          el.removeEventListener('transitionend', fim);
+          el.classList.remove('surgir', 'surgiu');
+          el.style.transitionDelay = '';
+        });
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    // Este script vem depois do <main>, então os textos já existem.
+    document.querySelectorAll(textos).forEach(function (el) {
+      // O próprio bloco expansível e a tabela podem surgir; o que está dentro deles, não.
+      if (el.parentElement.closest(proprios) || el.matches('.sinais, .demo')) return;
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('surgir');
+      fila.observe(el);
+    });
   })();
 </script>
+
+<style is:global>
+  .surgir { opacity: 0; translate: 0 1.25rem; transition: opacity 0.55s ease-out, translate 0.55s ease-out; }
+  .surgir.surgiu { opacity: 1; translate: 0 0; }
+  @media print { .surgir { opacity: 1; translate: none; } }
+</style>
