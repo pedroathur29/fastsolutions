@@ -18,8 +18,10 @@ interface Props {
   descricao?: string;
   // Endereço da página que tem as seções do menu.
   secoesEm?: string;
+  // Itens do menu, quando a página não tem todas as seções.
+  itensMenu?: { rotulo: string; href: string }[];
 }
-const { titulo = site.titulo, descricao = site.descricao, secoesEm = '/' } = Astro.props;
+const { titulo = site.titulo, descricao = site.descricao, secoesEm = '/', itensMenu } = Astro.props;
 // "Conteúdo" só entra no menu quando existir ao menos um artigo publicado.
 const extrasMenu = (await artigosPublicados()).length > 0 ? [{ rotulo: 'Conteúdo', href: '/conteudo/' }] : [];
 ---
@@ -37,7 +39,7 @@ const extrasMenu = (await artigosPublicados()).length > 0 ? [{ rotulo: 'Conteúd
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <Topo extras={extrasMenu} secoesEm={secoesEm} />
+    <Topo extras={extrasMenu} secoesEm={secoesEm} itens={itensMenu} />
     <main id="conteudo">
       <slot />
     </main>

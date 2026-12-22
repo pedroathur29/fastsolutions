@@ -1,0 +1,51 @@
+---
+// TESTE de direção visual, inspirada no ritmo do loopsii.com: títulos grandes, blocos de cor e pouco texto.
+// Versão curta para avaliação. Não aparece no menu da página principal.
+import Base from '../layouts/Base.astro';
+import BotaoWhats from '../components/BotaoWhats.astro';
+import Mosaico from '../components/teste/Mosaico.astro';
+import Frases from '../components/teste/Frases.astro';
+import Cartoes from '../components/teste/Cartoes.astro';
+import ChamadaFinal from '../components/secoes/ChamadaFinal.astro';
+import { site } from '../data/site.ts';
+
+const menu = [
+  { rotulo: 'Sinais', href: '/#sinais' },
+  { rotulo: 'Como funciona', href: '/#como-funciona' },
+  { rotulo: 'Contato', href: '/#contato' },
+];
+---
+<Base titulo="Teste de visual | Fast Solutions" secoesEm="/teste/" itensMenu={menu}>
+  <section class="abre-pagina" aria-labelledby="hero-titulo">
+    <div class="abre-pagina__texto">
+      <h1 id="hero-titulo">Um CFO para a sua empresa, com IA para reduzir custos.</h1>
+      <div>
+        <p>
+          Um executivo de finanças com mais de 20 anos lidera o caixa, o planejamento, o fechamento e as decisões, sem
+          você contratar um diretor financeiro em tempo integral. O primeiro passo é um diagnóstico de preço fixo.
+        </p>
+        <BotaoWhats mensagem={site.mensagens.hero}>Falar no WhatsApp</BotaoWhats>
+      </div>
+    </div>
+    <Mosaico />
+  </section>
+  <Frases />
+  <Cartoes />
+  <ChamadaFinal />
+</Base>
+
+<style>
+  .abre-pagina { background: var(--nevoa); }
+  .abre-pagina__texto {
+    width: min(100% - 2.5rem, 80rem);
+    margin-inline: auto;
+    padding-block: clamp(2rem, 4.5vw, 3.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  h1 { font-size: clamp(2.3rem, 5.6vw, 4.7rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; margin: 0; }
+  p { font-size: 1.05rem; margin-bottom: 1.25rem; }
+  @media (max-width: 860px) { .abre-pagina__texto { grid-template-columns: minmax(0, 1fr); } }
+</style>

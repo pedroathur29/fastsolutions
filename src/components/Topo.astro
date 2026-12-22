@@ -2,9 +2,9 @@
 import { caminho } from '../lib/caminho.ts';
 import { menu, site } from '../data/site.ts';
 import BotaoWhats from './BotaoWhats.astro';
-interface Props { extras?: { rotulo: string; href: string }[]; secoesEm?: string }
-const { extras = [], secoesEm = '/' } = Astro.props;
-const itens = [...menu, ...extras].map((i) => ({ ...i, href: i.href.replace(/^\/#/, `${secoesEm}#`) }));
+interface Props { extras?: { rotulo: string; href: string }[]; secoesEm?: string; itens?: { rotulo: string; href: string }[] }
+const { extras = [], secoesEm = '/', itens: base = menu } = Astro.props;
+const itens = [...base, ...extras].map((i) => ({ ...i, href: i.href.replace(/^\/#/, `${secoesEm}#`) }));
 ---
 <header class="topo">
   <div class="topo__dentro">
