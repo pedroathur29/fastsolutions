@@ -1,9 +1,12 @@
 ---
+import Aparelho from '../ilustracoes/Aparelho.astro';
 import Pendente from '../Pendente.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import { site } from '../../data/site.ts';
 import Conciliacao from '../demos/Conciliacao.astro';
-import Aviso from '../demos/Aviso.astro';
+
+interface Props { aparelho?: boolean }
+const { aparelho = false } = Astro.props;
 
 const tarefas = [
   ['Caixa e conciliação', 'Junta os saldos de todas as contas, cruza cada movimento do banco com o sistema e devolve só as exceções, com o motivo', 'O financeiro resolve as exceções. Nenhum valor muda sem essa pessoa'],
@@ -25,9 +28,10 @@ const tarefas = [
       como ler um boleto e preencher o lançamento. Ela trabalha dentro de limites que você aprova.
     </p>
 
-    <div class="grade-2 telas">
+    {aparelho && <Aparelho />}
+
+    <div class="telas">
       <Conciliacao />
-      <Aviso />
     </div>
 
     <h3 class="sub">O que a IA faz e o que uma pessoa faz</h3>
@@ -80,7 +84,7 @@ const tarefas = [
 </section>
 
 <style>
-  .telas { margin-top: 2.5rem; align-items: start; }
+  .telas { margin-top: 2rem; max-width: 34rem; }
   .sub { margin-top: 3rem; }
   .divisao td, .divisao th { font-size: 0.92rem; }
   .divisao__pessoa { background: #f3f6fa; color: var(--marinho); font-weight: 600; }

@@ -1,31 +1,12 @@
 ---
 // Demonstração que a pessoa usa: aprovar ou segurar um pagamento e ver o registro.
-import BotaoWhats from '../BotaoWhats.astro';
-import { site } from '../../data/site.ts';
-import { caminho } from '../../lib/caminho.ts';
-
 const pagamentos = [
   ['Fornecedor A · embalagens', 'R$ 3.180', 'Bate com o pedido', 'ok'],
   ['Fornecedor B · manutenção', 'R$ 6.200', 'Veio 8% acima do contrato', 'alerta'],
   ['Fornecedor C · frete', 'R$ 2.650', 'Possível duplicidade', 'alerta'],
 ];
 ---
-<section class="bloco aprovacao" id="aprovacao" aria-labelledby="a-aprovacao">
-  <div class="colunas">
-    <div>
-      <h2 id="a-aprovacao">A IA confere e alerta. Uma pessoa aprova.</h2>
-      <p class="grande">Experimente: decida os três pagamentos ao lado.</p>
-      <ul class="regras">
-        <li>Nenhum pagamento sai sem uma pessoa</li>
-        <li>Todo número tem fonte</li>
-        <li>O sistema oficial é a referência</li>
-        <li>Tudo fica registrado</li>
-        <li>A IA não improvisa</li>
-      </ul>
-      <p><a class="mais" href={caminho('/#ia')}>Como a IA entra e o que acontece com seus dados</a></p>
-      <BotaoWhats mensagem={site.mensagens.ia}>Tirar dúvidas sobre IA e dados</BotaoWhats>
-    </div>
-
+<div id="aprovacao">
     <div class="aparelho">
       <p class="topo-aparelho"><span>Pagamentos de hoje</span><span class="ficticio">Dados fictícios</span></p>
       <ul class="fila">
@@ -45,8 +26,7 @@ const pagamentos = [
         <ul aria-live="polite"><li>A IA conferiu 3 pagamentos</li></ul>
       </div>
     </div>
-  </div>
-</section>
+</div>
 
 <script is:inline>
   (function () {
@@ -69,14 +49,7 @@ const pagamentos = [
 </script>
 
 <style>
-  .aprovacao { background: var(--nevoa); padding: 6rem 1.25rem; }
-  .colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; max-width: var(--largura); margin: 0 auto; align-items: center; }
-  .grande { font-size: 1.2rem; font-weight: 600; color: var(--marinho); }
-  .regras { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .regras li { background: var(--branco); color: var(--marinho); border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.85rem; font-weight: 600; }
-  .mais { font-weight: 700; }
-
-  .aparelho { justify-self: center; width: min(100%, 25rem); background: var(--branco); border: 10px solid var(--marinho); border-radius: 36px; padding: 1.25rem; box-shadow: 0 30px 60px rgba(15, 30, 54, 0.25); }
+  .aparelho { margin: 2.5rem auto 0; width: min(100%, 25rem); color: var(--aco); line-height: 1.5; background: var(--branco); border: 10px solid var(--marinho); border-radius: 36px; padding: 1.25rem; box-shadow: 0 30px 60px rgba(15, 30, 54, 0.25); }
   .aparelho p { margin: 0; max-width: none; }
   .topo-aparelho { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--marinho); padding-bottom: 0.75rem; }
   .ficticio { background: var(--pendente); font-size: 0.7rem; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
@@ -97,8 +70,4 @@ const pagamentos = [
   .trilha p { font-weight: 700; color: var(--marinho); }
   .trilha li::before { content: '• '; color: var(--azul); }
 
-  @media (max-width: 800px) {
-    .colunas { grid-template-columns: minmax(0, 1fr); }
-    .aprovacao { padding: 4rem 1.25rem; }
-  }
 </style>

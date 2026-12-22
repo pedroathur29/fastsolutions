@@ -12,7 +12,7 @@ const secao = (id) => html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</
 const demos = () => [...html.matchAll(/<figure[^>]*class="demo[\s"][\s\S]*?<\/figure>/g)].map((m) => m[0]);
 
 test('há telas de demonstração e todas dizem "Dados fictícios"', () => {
-  assert.ok(demos().length >= 3, `só ${demos().length}`);
+  assert.ok(demos().length >= 2, `só ${demos().length}`);
   for (const d of demos()) assert.ok(textoVisivel(d).includes('Dados fictícios'));
 });
 

@@ -16,8 +16,10 @@ import { artigosPublicados } from '../lib/artigos.ts';
 interface Props {
   titulo?: string;
   descricao?: string;
+  // Endereço da página que tem as seções do menu.
+  secoesEm?: string;
 }
-const { titulo = site.titulo, descricao = site.descricao } = Astro.props;
+const { titulo = site.titulo, descricao = site.descricao, secoesEm = '/' } = Astro.props;
 // "Conteúdo" só entra no menu quando existir ao menos um artigo publicado.
 const extrasMenu = (await artigosPublicados()).length > 0 ? [{ rotulo: 'Conteúdo', href: '/conteudo/' }] : [];
 ---
@@ -35,7 +37,7 @@ const extrasMenu = (await artigosPublicados()).length > 0 ? [{ rotulo: 'Conteúd
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <Topo extras={extrasMenu} />
+    <Topo extras={extrasMenu} secoesEm={secoesEm} />
     <main id="conteudo">
       <slot />
     </main>

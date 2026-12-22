@@ -2,6 +2,9 @@
 import BotaoWhats from '../BotaoWhats.astro';
 import Pendente from '../Pendente.astro';
 import { site } from '../../data/site.ts';
+import DesenhoPasso from '../ilustracoes/DesenhoPasso.astro';
+interface Props { desenhos?: boolean }
+const { desenhos = false } = Astro.props;
 ---
 <section class="secao secao--nevoa" id="como-funciona" aria-labelledby="oferta-titulo">
   <div class="dentro">
@@ -19,6 +22,7 @@ import { site } from '../../data/site.ts';
 
     <ol class="passos">
       <li class="passo passo--destaque">
+        {desenhos && <DesenhoPasso n={1} />}
         <span class="passo__num">Passo 1</span>
         <h3>Diagnóstico de custos e processos</h3>
         <p>
@@ -47,6 +51,7 @@ import { site } from '../../data/site.ts';
       </li>
 
       <li class="passo">
+        {desenhos && <DesenhoPasso n={2} />}
         <span class="passo__num">Passo 2</span>
         <h3>CFO as a Service</h3>
         <p>
@@ -64,6 +69,7 @@ import { site } from '../../data/site.ts';
       </li>
 
       <li class="passo">
+        {desenhos && <DesenhoPasso n={3} />}
         <span class="passo__num">Passo 3</span>
         <h3>Reestruturação de processos e sistemas com IA</h3>
         <p>

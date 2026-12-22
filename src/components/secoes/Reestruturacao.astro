@@ -1,4 +1,5 @@
 ---
+import MuralHoras from '../ilustracoes/MuralHoras.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import { site } from '../../data/site.ts';
 
@@ -9,6 +10,9 @@ const horas: [string, number, number][] = [
   ['Compras', 24, 8],
   ['Fechamento e relatório', 40, 16],
 ];
+
+interface Props { mural?: boolean }
+const { mural = false } = Astro.props;
 
 const exemplo = [
   ['Conciliação bancária', '60 h por mês, 2 pessoas conferindo linha por linha', '8 h por mês, 1 pessoa revisa só as exceções', 'Registro de horas, 2 meses antes e 2 meses depois'],
@@ -80,12 +84,15 @@ const exemplo = [
     <p>No CFO as a Service, você vê todo mês a economia realizada contra a projetada. <strong>Não prometemos número. Medimos.</strong></p>
 
     <div class="exemplo">
-      <h3>Exemplo fictício de antes e depois</h3>
+      <details class="abre">
+      <summary>Exemplo fictício de antes e depois</summary>
+      <div class="abre__corpo">
       <p class="aviso">
         <strong>Exemplo fictício.</strong> Empresa e números inventados, só para mostrar o formato do relatório. Não é
         caso de cliente nem promessa de resultado.
       </p>
       <p><strong>Empresa do exemplo:</strong> distribuidora fictícia com 40 funcionários. Custo-hora completo usado na conta: R$ 50.</p>
+      {mural ? <MuralHoras /> : (
       <div class="barras" data-animar>
         {horas.map(([nome, antes, depois]) => (
           <div class="barras__item">
@@ -101,6 +108,7 @@ const exemplo = [
           </div>
         ))}
       </div>
+      )}
       <details class="abre">
       <summary>Ver a tabela completa, com sistemas e como medimos</summary>
       <div class="tabela-moldura">
@@ -130,6 +138,8 @@ const exemplo = [
         <li><strong>Economia mensal líquida: R$ 8.150</strong> (R$ 6.350 de capacidade + R$ 1.800 de caixa).</li>
       </ul>
       <p>Com o investimento do projeto na mesa, a mesma conta mostra o payback de duas formas: só com o efeito no caixa (R$ 1.800 por mês) e com a capacidade liberada (R$ 8.150 por mês).</p>
+      </div>
+      </details>
     </div>
 
     <p class="origem">
@@ -181,9 +191,9 @@ const exemplo = [
   .ganhos > div { background: var(--branco); padding: 1.25rem 1.5rem; }
   .ganhos p { margin: 0; }
   .exemplo {
-    margin-top: 3.5rem;
+    margin-top: 2.5rem;
     background: var(--branco);
-    padding: clamp(1.5rem, 3vw, 2.5rem);
+    padding: 0.25rem clamp(1.25rem, 3vw, 2rem);
     border-top: 6px solid var(--marinho);
   }
   .exemplo .aviso { background: var(--pendente); border-left-color: var(--marinho); }

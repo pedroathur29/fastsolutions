@@ -5,12 +5,7 @@ import { linkWhats } from '../../lib/whatsapp.ts';
 
 const fileiras = [sinais.slice(0, 5), sinais.slice(5)];
 ---
-<section class="bloco sinais" id="sinais" aria-labelledby="a-sinais">
-  <header class="centro">
-    <h2 id="a-sinais">Alguma destas frases é sua?</h2>
-    <p>Toque na que for a sua e a conversa já começa no WhatsApp.</p>
-  </header>
-  {fileiras.map((fileira, f) => (
+{fileiras.map((fileira, f) => (
     <ul class="fileira" data-sentido={f === 0 ? '1' : '-1'}>
       {fileira.map(([tema, frase, mensagem], n) => (
         <li>
@@ -23,10 +18,8 @@ const fileiras = [sinais.slice(0, 5), sinais.slice(5)];
       ))}
     </ul>
   ))}
-</section>
 
 <style>
-  .sinais { background: var(--nevoa); padding-bottom: 4rem; }
   .fileira { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0.75rem 1.25rem 1.25rem; overflow-x: auto; scrollbar-width: none; }
   .fileira li { flex: none; width: min(22rem, 78vw); display: flex; }
   .balao {

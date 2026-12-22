@@ -191,22 +191,22 @@
   .js [data-animar] .eventos li,
   .js [data-animar] .balao {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
     transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-    transition-delay: calc(0.5s + var(--ordem) * 0.45s);
+    transition-delay: calc(0.2s + var(--ordem) * 0.18s);
   }
   .js [data-animar] .grafico span {
     transform: scaleY(0);
-    transition: transform 0.6s ease-out;
-    transition-delay: calc(var(--ordem) * 0.08s);
+    transition: transform 0.5s ease-out;
+    transition-delay: calc(var(--ordem) * 0.05s);
   }
   .js [data-animar] .barra,
   .js [data-animar].linha-tempo li::before {
     transform: scaleX(0);
-    transition: transform 0.8s ease-out;
+    transition: transform 0.6s ease-out;
   }
-  .js [data-animar].linha-tempo li:nth-child(2)::before { transition-delay: 0.5s; }
-  .js [data-animar].linha-tempo li:nth-child(3)::before { transition-delay: 1s; }
+  .js [data-animar].linha-tempo li:nth-child(2)::before { transition-delay: 0.3s; }
+  .js [data-animar].linha-tempo li:nth-child(3)::before { transition-delay: 0.6s; }
 
   @media (max-width: 560px) {
     .js [data-animar].linha-tempo li::before { transform: scaleY(0); }

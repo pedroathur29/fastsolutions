@@ -4,6 +4,10 @@ import Pendente from '../Pendente.astro';
 import PainelCaixa from '../demos/PainelCaixa.astro';
 import { site } from '../../data/site.ts';
 
+// continuacao: usada quando o título e a imagem já apareceram na cena de abertura.
+interface Props { continuacao?: boolean }
+const { continuacao = false } = Astro.props;
+
 const selos = [
   'Executivo de finanças com mais de 20 anos',
   'Mais de R$ 3 milhões por ano de economia com renegociação de contratos*',
@@ -11,11 +15,11 @@ const selos = [
   'A IA confere e alerta. Uma pessoa aprova.',
 ];
 ---
-<section class="hero" aria-labelledby="hero-titulo">
+<section class={continuacao ? 'hero hero--continuacao' : 'hero'} aria-labelledby={continuacao ? undefined : 'hero-titulo'}>
   <div class="hero__caixa">
     <div class="hero__texto">
       <span class="chapeu">CFO as a Service · Pequenas e médias empresas de qualquer setor</span>
-      <h1 id="hero-titulo">Um CFO para a sua empresa, com IA para reduzir custos.</h1>
+      {!continuacao && <h1 id="hero-titulo">Um CFO para a sua empresa, com IA para reduzir custos.</h1>}
       <p class="hero__sub">
         Um executivo de finanças com mais de 20 anos lidera o caixa, o planejamento, o fechamento e as decisões, sem
         você contratar um diretor financeiro em tempo integral. Com IA, reestruturamos processos e sistemas para a
@@ -30,7 +34,7 @@ const selos = [
         Você sai sabendo se o diagnóstico faz sentido para a sua empresa e o que ele entrega.
       </p>
     </div>
-    <div class="hero__painel"><PainelCaixa /></div>
+    {!continuacao && <div class="hero__painel"><PainelCaixa /></div>}
   </div>
   <div class="hero__selos">
     <ul>
@@ -52,11 +56,11 @@ const selos = [
     justify-content: center;
     align-items: center;
     gap: clamp(2rem, 5vw, 5rem);
-    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3rem);
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
   }
-  .hero h1 { color: var(--branco); font-size: clamp(2.2rem, 4.4vw, 3.5rem); }
+  .hero h1 { color: var(--branco); font-size: clamp(1.9rem, 3.8vw, 2.8rem); }
   .hero .chapeu { color: #8fb0ff; }
-  .hero__sub { font-size: clamp(1.05rem, 1.3vw, 1.15rem); color: #dbe2ec; }
+  .hero__sub { font-size: clamp(1rem, 1.2vw, 1.05rem); color: #dbe2ec; }
   .hero__apoio { font-size: 0.92rem; color: #aab6c8; max-width: 34rem; }
   .hero__apoio :global(mark.pendente) { color: var(--marinho); }
 
@@ -72,6 +76,8 @@ const selos = [
   }
   .hero__selos li { padding: 1.1rem 0; font-weight: 600; color: var(--marinho); line-height: 1.4; }
   .hero__selos .nota { max-width: none; font-size: 0.8rem; }
+
+  .hero--continuacao .hero__caixa { grid-template-columns: minmax(0, 46rem); }
 
   @media (max-width: 900px) {
     .hero__caixa { grid-template-columns: minmax(0, 40rem); }

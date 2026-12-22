@@ -1,16 +1,19 @@
 ---
-// AMOSTRA do novo visual. Não está no menu nem substitui a home, que guarda o texto completo.
+// AMOSTRA do novo visual. Mesmas seções e textos da home, com cena de abertura e mais desenhos.
 // A cena: documentos soltos do financeiro viram um painel organizado conforme a pessoa rola.
 import Base from '../layouts/Base.astro';
 import BotaoWhats from '../components/BotaoWhats.astro';
-import Sinais from '../components/amostra/Sinais.astro';
-import Passos from '../components/amostra/Passos.astro';
-import Horas from '../components/amostra/Horas.astro';
-import Aprovacao from '../components/amostra/Aprovacao.astro';
-import Numeros from '../components/amostra/Numeros.astro';
-import Conversa from '../components/amostra/Conversa.astro';
-import Setores from '../components/ilustracoes/Setores.astro';
-import Vazamento from '../components/ilustracoes/Vazamento.astro';
+import Hero from '../components/secoes/Hero.astro';
+import Sinais from '../components/secoes/Sinais.astro';
+import Oferta from '../components/secoes/Oferta.astro';
+import Cfo from '../components/secoes/Cfo.astro';
+import Reestruturacao from '../components/secoes/Reestruturacao.astro';
+import ComoIA from '../components/secoes/ComoIA.astro';
+import Trajetoria from '../components/secoes/Trajetoria.astro';
+import QuemConduz from '../components/secoes/QuemConduz.astro';
+import ParaQuem from '../components/secoes/ParaQuem.astro';
+import Perguntas from '../components/secoes/Perguntas.astro';
+import ChamadaFinal from '../components/secoes/ChamadaFinal.astro';
 import { site } from '../data/site.ts';
 
 // xa/ya: posição solta no computador; xm/ym: no celular (em % do palco, a partir do centro).
@@ -23,7 +26,7 @@ const itens = [
   { tipo: 'recado', xa: -13, ya: -40, xm: 6, ym: -29, giro: -3, estado: 'alerta', linha: 'Cliente atrasado', valor: 'cobrar' },
 ];
 ---
-<Base titulo="Amostra do novo visual | Fast Solutions">
+<Base titulo="Amostra do novo visual | Fast Solutions" secoesEm="/amostra/">
   <section class="cena" aria-labelledby="cena-titulo">
     <div class="palco">
       <div class="abertura">
@@ -36,12 +39,12 @@ const itens = [
 
       <div class="falas">
         <div class="fala fala--1">
-          <h2>A IA lê e confere.</h2>
-          <p>Boletos, notas e extratos entram num lugar só. O que não bate é separado para revisão.</p>
+          <h2>A IA concilia, confere e alerta.</h2>
+          <p>Nenhum pagamento sai sem aprovação de uma pessoa da sua empresa.</p>
         </div>
         <div class="fala fala--2">
-          <h2>Uma pessoa decide.</h2>
-          <p>Um executivo de finanças com mais de 20 anos lidera o caixa e as decisões com você.</p>
+          <h2>Uma pessoa aprova.</h2>
+          <p>Todo número tem fonte.</p>
           <div class="botoes">
             <BotaoWhats mensagem={site.mensagens.hero}>Falar no WhatsApp</BotaoWhats>
           </div>
@@ -83,20 +86,17 @@ const itens = [
     </div>
   </section>
 
-  <Sinais />
-  <section class="bloco intervalo" aria-labelledby="a-vaza">
-    <header class="centro"><h2 id="a-vaza">O custo que não aparece com esse nome</h2></header>
-    <Vazamento />
-  </section>
-  <Passos />
-  <Horas />
-  <Aprovacao />
-  <Numeros />
-  <section class="bloco intervalo intervalo--nevoa" aria-labelledby="a-setores">
-    <header class="centro"><h2 id="a-setores">Para pequenas e médias empresas de qualquer setor</h2></header>
-    <Setores />
-  </section>
-  <Conversa />
+  <Hero continuacao />
+  <Sinais baloes />
+  <Oferta desenhos />
+  <Cfo />
+  <Reestruturacao mural />
+  <ComoIA aparelho />
+  <Trajetoria />
+  <QuemConduz />
+  <ParaQuem />
+  <Perguntas />
+  <ChamadaFinal />
 
   <script is:inline>
     (function () {
@@ -164,14 +164,6 @@ const itens = [
 
 <style>
   :global(.whats-fixo.escondido) { display: none; }
-  .intervalo { padding: 0 1.25rem 4rem; }
-  .intervalo--nevoa { background: var(--nevoa); }
-
-  /* Títulos das cenas depois da abertura. Sem as réguas do tema principal. */
-  :global(.bloco h2) { font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.12; letter-spacing: -0.02em; }
-  :global(.bloco .centro) { max-width: 46rem; margin: 0 auto; padding: 5rem 1.25rem 2.5rem; text-align: center; }
-  :global(.bloco .centro p) { margin-inline: auto; }
-
   /* ---------- Sem JavaScript ou sem animações: tudo pronto, em sequência ---------- */
   .cena { background: radial-gradient(120% 90% at 70% 20%, #1c3560 0%, var(--marinho) 60%); color: #c9d3e1; }
   .palco { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }

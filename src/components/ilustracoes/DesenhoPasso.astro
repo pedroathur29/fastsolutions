@@ -1,24 +1,11 @@
 ---
-// Três cartões grandes que se empilham conforme a rolagem, cada um com um desenho animado.
-import BotaoWhats from '../BotaoWhats.astro';
-import Pendente from '../Pendente.astro';
-import { site } from '../../data/site.ts';
-import { caminho } from '../../lib/caminho.ts';
+// Desenho animado de cada passo da oferta. Só imagem: o texto fica na seção.
+interface Props { n: 1 | 2 | 3 }
+const { n } = Astro.props;
+const fundo = ['claro', 'azul', 'escuro'][n - 1];
 ---
-<section class="bloco passos" id="passos" aria-labelledby="a-passos">
-  <header class="centro">
-    <h2 id="a-passos">Comece pelo diagnóstico. Depois, decida o ritmo.</h2>
-  </header>
-
-  <ol class="pilha">
-    <li class="cartao cartao--claro" style="--ordem:0" data-animar>
-      <div>
-        <span class="num">Passo 1</span>
-        <h3>Diagnóstico de custos e processos</h3>
-        <p class="grande">Você sabe onde a empresa perde dinheiro e o que atacar primeiro.</p>
-        <p class="preco"><Pendente texto="Preço fixo de [preço do diagnóstico] · [prazo do diagnóstico]" /></p>
-        <BotaoWhats mensagem={site.mensagens.diagnostico}>Quero o diagnóstico</BotaoWhats>
-      </div>
+<div class={`quadro quadro--${fundo}`} data-animar>
+  {n === 1 && (
       <div class="desenho lupa" aria-hidden="true">
         <span class="conta">Folha e encargos</span>
         <span class="conta conta--vaza">Multas e juros</span>
@@ -28,15 +15,8 @@ import { caminho } from '../../lib/caminho.ts';
         <span class="conta conta--vaza">Retrabalho</span>
         <i class="vidro"></i>
       </div>
-    </li>
-
-    <li class="cartao cartao--azul" style="--ordem:1" data-animar>
-      <div>
-        <span class="num">Passo 2</span>
-        <h3>CFO as a Service</h3>
-        <p class="grande">Um executivo de finanças responde pelos números da sua empresa todo mês.</p>
-        <p class="preco"><Pendente texto="A partir de [preço mensal do CFO as a Service]" /></p>
-      </div>
+  )}
+  {n === 2 && (
       <div class="desenho ciclo" aria-hidden="true">
         <svg viewBox="0 0 200 200">
           <circle class="trilho" cx="100" cy="100" r="74" />
@@ -48,43 +28,22 @@ import { caminho } from '../../lib/caminho.ts';
         <span style="--a:2">Fechamento</span>
         <span style="--a:3">Decisões</span>
       </div>
-    </li>
-
-    <li class="cartao cartao--escuro" style="--ordem:2" data-animar>
-      <div>
-        <span class="num">Passo 3</span>
-        <h3>Reestruturação de processos e sistemas com IA</h3>
-        <p class="grande">Menos horas manuais, menos erros, menos licença paga à toa.</p>
-        <p class="preco">Escopo e preço fechados depois do diagnóstico.</p>
-        <a class="botao botao--secundario" href={caminho('/#como-funciona')}>Ver o que cada passo inclui</a>
-      </div>
+  )}
+  {n === 3 && (
       <div class="desenho fluxo" aria-hidden="true">
         {['Pedido', 'Nota fiscal', 'Pagamento', 'Relatório'].map((n, i) => (
           <span class="no" style={`--i:${i}`}>{n}</span>
         ))}
         <i class="pulso"></i>
       </div>
-    </li>
-  </ol>
-</section>
+  )}
+</div>
 
 <style>
-  .passos { background: var(--branco); }
-  .pilha { list-style: none; margin: 0 auto; padding: 0 1.25rem 3rem; max-width: var(--largura); }
-  .cartao {
-    position: sticky; top: calc(var(--topo-altura) + 1rem + var(--ordem) * 1.25rem);
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: center;
-    min-height: 26rem; margin-bottom: 3rem; padding: clamp(1.5rem, 4vw, 3.5rem);
-    border-radius: 24px; box-shadow: 0 -10px 40px rgba(15, 30, 54, 0.18);
-  }
-  .cartao--claro { background: var(--nevoa); color: var(--marinho); }
-  .cartao--azul { background: var(--azul-escuro); color: var(--branco); }
-  .cartao--escuro { background: var(--marinho); color: var(--branco); }
-  .cartao h3 { color: inherit; font-size: clamp(1.4rem, 2.6vw, 2.1rem); margin: 0.5rem 0; }
-  .num { font-weight: 700; font-size: 0.85rem; opacity: 0.75; }
-  .grande { font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
-  .preco { font-size: 0.9rem; opacity: 0.9; }
-  .cartao :global(mark.pendente) { color: var(--marinho); }
+  .quadro { display: flex; justify-content: center; border-radius: 18px; padding: 1.25rem; margin-bottom: 1.25rem; }
+  .quadro--claro { background: var(--nevoa); color: var(--marinho); }
+  .quadro--azul { background: var(--azul-escuro); color: var(--branco); }
+  .quadro--escuro { background: var(--marinho); color: var(--branco); }
   .desenho { position: relative; justify-self: center; width: min(100%, 22rem); height: 18rem; }
 
   /* Lupa passando pelas contas */
@@ -124,7 +83,7 @@ import { caminho } from '../../lib/caminho.ts';
     .pulso { animation: descer 3.2s linear infinite; }
     .no { animation: acender 3.2s ease-out infinite; animation-delay: calc(var(--i) * 0.8s); }
     :global(.js) .conta, :global(.js) .no { transition: transform 0.6s ease-out; }
-    :global(.js) .cartao:not(:global(.visto)) .conta { transform: translateX(-24px); }
+    :global(.js) .quadro:not(:global(.visto)) .conta { transform: translateX(-24px); }
   }
   @keyframes varrer { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(-7rem, 6rem); } 66% { transform: translate(-1rem, 9rem); } }
   @keyframes girar { to { transform: rotate(360deg); } }
@@ -132,8 +91,7 @@ import { caminho } from '../../lib/caminho.ts';
   @keyframes acender { 0%, 30%, 100% { box-shadow: 0 0 0 0 rgba(111, 147, 255, 0); } 10% { box-shadow: 0 0 0 8px rgba(111, 147, 255, 0.55); } }
 
   @media (max-width: 760px) {
-    .cartao { position: static; grid-template-columns: minmax(0, 1fr); margin-bottom: 1.25rem; }
-    .desenho { height: 15rem; width: min(100%, 17rem); }
+        .desenho { height: 15rem; width: min(100%, 17rem); }
     .vidro { width: 5rem; height: 5rem; }
     .ciclo span { font-size: 0.7rem; padding: 0.3rem 0.55rem; }
     .ciclo b { font-size: 0.9rem; }

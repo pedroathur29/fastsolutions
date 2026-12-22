@@ -1,6 +1,5 @@
 ---
 // O exemplo fictício do fundador desenhado hora por hora: cada quadrado é 1 hora por mês.
-import { caminho } from '../../lib/caminho.ts';
 
 const processos: [string, number, number][] = [
   ['Conciliação bancária', 60, 8],
@@ -9,15 +8,6 @@ const processos: [string, number, number][] = [
   ['Fechamento e relatório', 40, 16],
 ];
 ---
-<section class="bloco horas" id="horas" aria-labelledby="a-horas">
-  <header class="centro">
-    <h2 id="a-horas">Menos trabalho manual. Economia medida em reais.</h2>
-    <p class="aviso-ficticio">
-      <strong>Exemplo fictício.</strong> Empresa e números inventados, só para mostrar o formato do relatório. Não é caso
-      de cliente nem promessa de resultado.
-    </p>
-  </header>
-
   <div class="mural" data-animar>
     <p class="placar">
       <span class="antes">174 horas por mês</span>
@@ -37,19 +27,10 @@ const processos: [string, number, number][] = [
     </div>
     <p class="legenda"><i class="chave"></i> hora que continua <i class="chave chave--vazia"></i> hora liberada</p>
 
-    <div class="dinheiro">
-      <p><b>R$ <span data-contar="6350">6.350</span></b>por mês de capacidade liberada</p>
-      <p><b>R$ <span data-contar="8150">8.150</span></b>de economia mensal líquida, somando R$ 1.800 de caixa</p>
-    </div>
-    <p class="mais"><a href={caminho('/#reestruturacao')}>Ver a conta completa e como medimos</a></p>
   </div>
-</section>
 
 <style>
-  .horas { background: var(--marinho); color: #c9d3e1; }
-  .horas :global(h2) { color: var(--branco); }
-  .aviso-ficticio { background: var(--pendente); color: var(--marinho); border-radius: 10px; padding: 0.7rem 1rem; font-size: 0.9rem; text-align: left; }
-  .mural { max-width: var(--largura); margin: 0 auto; padding: 0 1.25rem 5rem; text-align: center; }
+  .mural { margin: 1.5rem 0 2rem; padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 18px; background: var(--marinho); color: #c9d3e1; text-align: center; }
   .placar { max-width: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; font-size: clamp(1.4rem, 3.5vw, 2.6rem); font-weight: 700; margin: 0 0 2rem; }
   .antes { color: #7d8da8; text-decoration: line-through; }
   .depois { color: var(--branco); }
@@ -62,12 +43,6 @@ const processos: [string, number, number][] = [
   figcaption strong { color: var(--branco); }
   .legenda { max-width: none; font-size: 0.85rem; margin: 1.5rem 0 0; }
   .chave { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 3px; background: var(--branco); vertical-align: -0.1rem; margin: 0 0.3rem 0 1rem; box-sizing: border-box; }
-  .dinheiro { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 3rem; }
-  .dinheiro p { flex: 1 1 18rem; max-width: 24rem; margin: 0; padding: 1.5rem; border-radius: 18px; background: #182c4e; }
-  .dinheiro b { display: block; color: var(--branco); font-size: clamp(2.2rem, 5vw, 3.6rem); font-variant-numeric: tabular-nums; }
-  .mais { max-width: none; margin-top: 2rem; }
-  .mais a { color: #a9c0ff; font-weight: 700; }
-
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .hora--liberada { transition: background-color 0.3s, transform 0.3s; transition-delay: calc(0.6s + var(--d) * 28ms); }
     :global(.js) [data-animar]:not(:global(.visto)) .hora--liberada { background: var(--branco); }

@@ -1,8 +1,10 @@
 ---
 import Vazamento from '../ilustracoes/Vazamento.astro';
+import Baloes from '../ilustracoes/Baloes.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import { sinais } from '../../data/sinais.ts';
-
+interface Props { baloes?: boolean }
+const { baloes = false } = Astro.props;
 ---
 <section class="secao" id="sinais" aria-labelledby="sinais-titulo">
   <div class="dentro">
@@ -12,6 +14,7 @@ import { sinais } from '../../data/sinais.ts';
       números todo mês, e sobra trabalho manual em sistemas que não conversam entre si.
     </p>
 
+    {baloes ? <Baloes /> : (
     <ul class="sinais" data-animar>
       {sinais.map(([tema, frase, mensagem], n) => (
         <li class="sinal" style={`--i:${n}`}>
@@ -21,6 +24,7 @@ import { sinais } from '../../data/sinais.ts';
         </li>
       ))}
     </ul>
+    )}
 
     <div class="custo">
       <h3>O custo que não aparece com esse nome</h3>
@@ -69,7 +73,7 @@ import { sinais } from '../../data/sinais.ts';
   .custo p { max-width: 46rem; }
 
   @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .sinais .sinal { transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.4), opacity 0.35s; transition-delay: calc(var(--i) * 0.09s); }
-    :global(.js) .sinais:not(:global(.visto)) .sinal { transform: scale(0.7); opacity: 0; }
+    :global(.js) .sinais .sinal { transition: opacity 0.5s ease-out; transition-delay: calc(var(--i) * 0.06s); }
+    :global(.js) .sinais:not(:global(.visto)) .sinal { opacity: 0; }
   }
 </style>

@@ -1,0 +1,55 @@
+---
+// Três cartões do trabalho mensal: caixa, fechamento e decisão. Sem números e sem pessoas.
+---
+<figure class="ilustracao ilustracao--painel" data-animar>
+  <div role="img" aria-label="Desenho de três cartões: o caixa acompanhado, o fechamento conferido e a decisão aprovada por uma pessoa">
+    <svg viewBox="0 0 720 190" aria-hidden="true">
+      <g class="cartao" style="--i:0">
+        <rect x="1" y="1" width="228" height="188" rx="10" />
+        <text x="22" y="38">Caixa</text>
+        <path d="M22 150H208" class="base" />
+        <polyline class="linha" pathLength="1" points="22,136 62,126 100,131 140,104 178,110 208,78" />
+      </g>
+      <g class="cartao" style="--i:1">
+        <rect x="245" y="1" width="228" height="188" rx="10" />
+        <text x="266" y="38">Fechamento</text>
+        {[0, 1, 2].map((n) => (
+          <g>
+            <circle cx="278" cy={76 + n * 38} r="10" class="anel" />
+            <path d={`M273 ${76 + n * 38} l4 4 l7 -8`} class="visto-marca" />
+            <rect x="302" y={72 + n * 38} width={n === 1 ? 110 : 140} height="8" rx="4" class="traco" />
+          </g>
+        ))}
+      </g>
+      <g class="cartao" style="--i:2">
+        <rect x="489" y="1" width="228" height="188" rx="10" />
+        <text x="510" y="38">Decisão</text>
+        <rect x="510" y="62" width="110" height="8" rx="4" class="traco" />
+        <rect x="510" y="82" width="80" height="8" rx="4" class="traco" />
+        <rect x="510" y="112" width="160" height="34" rx="17" class="pilula" />
+        <text x="590" y="134" text-anchor="middle" class="pilula-texto">Uma pessoa aprova</text>
+      </g>
+    </svg>
+  </div>
+</figure>
+
+<style>
+  figure { margin: 0 0 2rem; max-width: 46rem; }
+  svg { display: block; width: 100%; height: auto; }
+  .cartao rect:first-child { fill: #16294a; stroke: #2c4571; stroke-width: 1.5; }
+  text { font-family: var(--fonte); font-size: 15px; font-weight: 700; fill: #c9d3e1; }
+  .base { stroke: #2c4571; stroke-width: 2; }
+  .linha { fill: none; stroke: #6f93ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .anel { fill: none; stroke: #6f93ff; stroke-width: 2; }
+  .visto-marca { fill: none; stroke: #6f93ff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .traco { fill: #2c4571; }
+  .pilula { fill: #2d5be3; }
+  .pilula-texto { fill: #fff; font-size: 12.5px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .cartao { transition: opacity 0.6s ease-out; transition-delay: calc(var(--i) * 0.15s); }
+    :global(.js) .linha { stroke-dasharray: 1; transition: stroke-dashoffset 1.2s ease-out 0.4s; }
+    :global(.js) [data-animar]:not(:global(.visto)) .cartao { opacity: 0; }
+    :global(.js) [data-animar]:not(:global(.visto)) .linha { stroke-dashoffset: 1; }
+  }
+</style>
