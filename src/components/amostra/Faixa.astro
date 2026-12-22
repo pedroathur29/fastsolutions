@@ -1,0 +1,37 @@
+---
+// Letras gigantes que andam de lado com a rolagem. Só enfeite: os mesmos temas estão escritos na roda do CFO.
+import { cobre } from '../../data/conteudo.ts';
+const formas = [
+  'M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z',
+  'M0 100V0A100 100 0 0 1 100 100Z',
+  'M50 0L100 50L50 100L0 50Z',
+];
+---
+<div class="faixa" aria-hidden="true">
+  <div class="fita">
+    {cobre.map(([tema], i) => (
+      <Fragment>
+        <span>{tema}</span>
+        <svg viewBox="0 0 100 100" class={`f${i % 3}`}><path d={formas[i % 3]} /></svg>
+      </Fragment>
+    ))}
+  </div>
+</div>
+
+<style>
+  .faixa { background: var(--marinho); color: var(--branco); overflow: clip; padding-block: clamp(2rem, 5vw, 4rem); view-timeline: --faixa block; }
+  .fita { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.75rem); width: max-content; padding-left: 1.25rem; }
+  span { font-size: clamp(4rem, 12vw, 11rem); font-weight: 700; letter-spacing: -0.055em; line-height: 1.05; white-space: nowrap; }
+  svg { width: clamp(2.6rem, 7.5vw, 7rem); flex: none; }
+  .f0 { fill: var(--azul); }
+  .f1 { fill: #8fb0ff; }
+  .f2 { fill: #c7d6fb; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .fita { animation: andar linear both; animation-timeline: --faixa; }
+      svg { animation: girar linear both; animation-timeline: --faixa; }
+    }
+  }
+  @keyframes andar { from { transform: translateX(8vw); } to { transform: translateX(-55%); } }
+  @keyframes girar { to { transform: rotate(270deg); } }
+</style>

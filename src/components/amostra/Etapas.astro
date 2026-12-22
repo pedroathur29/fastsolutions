@@ -1,0 +1,45 @@
+---
+// As cinco etapas da reestruturação. Em tela grande, os cartões passam de lado conforme a pessoa rola.
+import { etapas } from '../../data/conteudo.ts';
+---
+<div class="desfile">
+  <div class="palco">
+    <h3>Como funciona</h3>
+    <ol class="trilho" data-animar>
+      {etapas.map(([titulo, texto], i) => (
+        <li class="etapa" style={`--i:${i}`}>
+          <span class={`numero numero--${i}`} aria-hidden="true">{i + 1}</span>
+          <div><strong>{titulo}</strong> {texto}</div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<style>
+  .palco { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
+  h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 1.5rem; }
+  .trilho { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .etapa { background: var(--branco); border-radius: 1.5rem; overflow: hidden; display: flex; flex-direction: column; }
+  .etapa div { padding: 1.5rem 1.6rem 1.8rem; }
+  .etapa strong { display: block; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 0.6rem; }
+  .numero {
+    display: block; height: 11rem; overflow: hidden; padding-left: 1.2rem;
+    font-size: 17rem; font-weight: 700; line-height: 0.86; letter-spacing: -0.06em;
+  }
+  .numero--0, .numero--4 { background: var(--azul); color: var(--branco); }
+  .numero--1 { background: var(--marinho); color: #8fb0ff; }
+  .numero--2 { background: #8fb0ff; color: var(--marinho); }
+  .numero--3 { background: #c7d6fb; color: var(--azul); }
+
+  :global(.cena) .desfile .palco {
+    position: sticky; top: 0; height: 100vh; width: auto; margin: 0; overflow: hidden;
+    padding-top: var(--topo-altura);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  :global(.cena) .desfile h3 { margin-inline: max(1.25rem, calc((100vw - 80rem) / 2)); }
+  :global(.cena) .trilho { display: flex; width: max-content; padding-inline: max(1.25rem, calc((100vw - 80rem) / 2)); will-change: transform; }
+  :global(.cena) .etapa { width: 25rem; flex: none; }
+
+  @media (max-width: 560px) { .numero { height: 7rem; font-size: 11rem; } }
+</style>

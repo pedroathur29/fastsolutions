@@ -14,7 +14,7 @@ const ilustracoes = (html) =>
 
 test('as duas páginas têm ilustrações', () => {
   assert.deepEqual(ilustracoes(principal).sort(), ['painel', 'setores']);
-  assert.deepEqual(ilustracoes(amostra).sort(), ['painel', 'setores']);
+  assert.deepEqual(ilustracoes(amostra), ['setores']);
 });
 
 test('cada desenho tem uma descrição para quem usa leitor de tela', () => {

@@ -1,0 +1,71 @@
+---
+// O círculo do mosaico desce e vira o centro desta cena; as áreas saem dele e formam a roda.
+import { cobre } from '../../data/conteudo.ts';
+const formas = ['quadro', 'circulo', 'folha', 'quadro', 'circulo', 'folha'];
+---
+<section class="orbita" id="cfo" aria-labelledby="cfo-titulo">
+  <div class="palco">
+    <div class="texto">
+      <h2 id="cfo-titulo">Liderança financeira sênior, por mês, na dedicação que a sua empresa precisa</h2>
+      <p>
+        CFO é o diretor financeiro: o executivo que responde pelo caixa, pelo resultado e pelas decisões financeiras. No
+        CFO as a Service, você contrata essa função por mês, sem vínculo de emprego e sem processo seletivo. A dedicação
+        acompanha o momento da empresa.
+      </p>
+    </div>
+    <div class="roda">
+      <div class="disco" aria-hidden="true"><span>CFO</span></div>
+      <ul>
+        {cobre.map(([tema], i) => <li class={`area area--${formas[i]} area--c${i}`} style={`--a:${i * 60 - 90}deg`}>{tema}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .orbita { background: var(--nevoa); position: relative; z-index: 1; scroll-margin-top: 0; }
+  .palco {
+    width: min(100% - 2.5rem, 80rem); margin-inline: auto;
+    padding-block: clamp(4rem, 9vw, 7rem);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: center;
+  }
+  h2 { font-size: clamp(1.8rem, 3.7vw, 3rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; }
+  p { font-size: 1.05rem; margin: 0; }
+  .roda { --R: 12.75rem; --lado: 8.2rem; position: relative; height: 35rem; }
+  .disco {
+    position: absolute; left: 50%; top: 50%; width: 11rem; height: 11rem; margin: -5.5rem 0 0 -5.5rem;
+    display: grid; place-items: center; border-radius: 50%;
+    background: var(--azul); color: var(--branco);
+    font-size: 2.4rem; font-weight: 700; letter-spacing: -0.03em;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .area {
+    --p: 1;
+    --giro: calc(var(--a) - (1 - var(--p)) * 70deg);
+    position: absolute; left: 50%; top: 50%; width: var(--lado); height: var(--lado);
+    margin: calc(var(--lado) / -2) 0 0 calc(var(--lado) / -2);
+    display: grid; place-items: center; padding: 0.6rem; text-align: center;
+    font-weight: 600; font-size: 0.95rem; line-height: 1.2;
+    transform: translate(calc(cos(var(--giro)) * var(--R) * var(--p)), calc(sin(var(--giro)) * var(--R) * var(--p))) scale(calc(0.4 + 0.6 * var(--p)));
+    opacity: min(1, calc(var(--p) * 2));
+  }
+  .area--circulo { border-radius: 50%; }
+  .area--folha { border-radius: 0 50% 0 50%; }
+  .area--c0, .area--c3 { background: var(--marinho); color: var(--branco); }
+  .area--c1, .area--c4 { background: #c7d6fb; color: var(--marinho); }
+  .area--c2, .area--c5 { background: #8fb0ff; color: var(--marinho); }
+
+  /* Cena presa na tela: só em tela grande e com os efeitos ligados. */
+  :global(.cena) .orbita { height: 270vh; }
+  :global(.cena) .palco { position: sticky; top: 0; height: 100vh; padding-block: var(--topo-altura) 0; }
+  :global(.cena) .disco { will-change: transform; z-index: 1; }
+
+  @media (max-width: 999px) {
+    .palco { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .roda { --R: 8.1rem; --lado: 5.7rem; height: 23rem; }
+    .disco { width: 7.6rem; height: 7.6rem; margin: -3.8rem 0 0 -3.8rem; font-size: 1.7rem; }
+    .area { font-size: 0.74rem; padding: 0.3rem; }
+  }
+</style>

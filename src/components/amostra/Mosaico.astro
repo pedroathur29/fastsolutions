@@ -1,0 +1,71 @@
+---
+// Blocos geométricos que sobem da esquerda para a direita, como um gráfico de colunas.
+// Cada coluna vai de baixo para cima: [forma, cor, giro em graus].
+interface Props { escuro?: boolean }
+const { escuro = false } = Astro.props;
+const colunas = [
+  [['quarto', 'claro', 0]],
+  [['bloco', 'azul', 0]],
+  [['bloco', 'marinho', 0], ['circulo', 'claro', 0]],
+  [['quarto', 'aco', 90]],
+  [['bloco', 'palido', 0], ['triangulo', 'azul', 0]],
+  [['circulo', 'azul', 0], ['quarto', 'marinho', 0]],
+  [['bloco', 'aco', 0], ['bloco', 'claro', 0], ['arco', 'marinho', 0]],
+  [['quarto', 'marinho', 270], ['losango', 'azul', 0]],
+  [['bloco', 'azul', 0], ['quarto', 'palido', 180], ['triangulo', 'aco', 0]],
+  [['bloco', 'claro', 0], ['bloco', 'marinho', 0], ['quarto', 'azul', 0]],
+  [['quarto', 'aco', 180], ['circulo', 'claro', 0], ['bloco', 'azul', 0], ['arco', 'palido', 0]],
+  [['bloco', 'marinho', 0], ['quarto', 'azul', 90], ['losango', 'marinho', 0]],
+  [['bloco', 'palido', 0], ['bloco', 'azul', 0], ['quarto', 'claro', 270], ['triangulo', 'marinho', 0]],
+  [['bloco', 'azul', 0], ['arco', 'aco', 180], ['bloco', 'marinho', 0], ['circulo', 'azul', 0]],
+] as const;
+const formas = {
+  bloco: 'M0 0H100V100H0Z',
+  circulo: 'M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z',
+  quarto: 'M0 100V0A100 100 0 0 1 100 100Z',
+  triangulo: 'M0 100L100 0V100Z',
+  losango: 'M50 0L100 50L50 100L0 50Z',
+  arco: 'M0 100V50A50 50 0 0 1 100 50V100Z',
+};
+---
+<div class:list={['mosaico', { 'mosaico--escuro': escuro }]} data-animar={escuro ? '' : undefined} role="img" aria-label="Mosaico de blocos geométricos que sobem da esquerda para a direita, como um gráfico de colunas em crescimento">
+  <svg viewBox="0 0 1400 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    {colunas.map((coluna, x) => coluna.map(([forma, cor, giro], y) => (
+      <g transform={`translate(${x * 100} ${300 - y * 100})`}>
+        <g class={`peca peca--${cor}${!escuro && x === 13 && y === 3 ? ' peca--guia' : ''}`} style={`--d:${x + y * 2}`}>
+          <path d={formas[forma]} transform={`rotate(${giro} 50 50)`} />
+        </g>
+      </g>
+    )))}
+  </svg>
+</div>
+
+<style>
+  .mosaico { border-bottom: 1px solid var(--marinho); }
+  svg { width: 100%; height: clamp(11rem, 28.5vw, 25rem); }
+  .peca--marinho { fill: var(--marinho); }
+  .peca--azul { fill: var(--azul); }
+  .peca--aco { fill: var(--aco); }
+  .peca--claro { fill: #8fb0ff; }
+  .peca--palido { fill: #c7d6fb; }
+
+  .mosaico--escuro { border-color: var(--aco); }
+  .mosaico--escuro .peca--marinho { fill: var(--branco); }
+  .mosaico--escuro .peca--aco { fill: #c9d3e1; }
+
+  /* Monta uma vez, ao abrir a página. */
+  @media (prefers-reduced-motion: no-preference) {
+    .peca {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: rotate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      animation: encaixar 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(0.1s + var(--d) * 0.045s);
+    }
+    /* O do fim da página espera aparecer na tela. */
+    :global(.js) .mosaico--escuro:not(:global(.visto)) .peca { animation-play-state: paused; }
+  }
+  @keyframes encaixar {
+    from { opacity: 0; transform: translateY(-35%) scale(0.8); }
+  }
+</style>
