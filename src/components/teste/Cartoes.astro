@@ -11,6 +11,11 @@ const meses = [72, 58, 84, 66, 92, 78, 60, 88, 70, 96, 82, 104];
 <section class="servicos" id="como-funciona" aria-labelledby="oferta-titulo">
   <div class="dentro">
     <h2 id="oferta-titulo">Comece pelo diagnóstico. Depois, decida o ritmo.</h2>
+    <p class="abertura">
+      <strong>Antes de tudo:</strong>
+      <Pendente texto="uma conversa de [duração da conversa], sem custo." />
+      Você conta o que acontece hoje. O sócio-fundador diz se faz sentido seguir e por onde começar.
+    </p>
     <ol class="cartoes" data-animar>
       <li class="cartao" style="--n:0">
         <div class="cartao__texto">
@@ -21,6 +26,10 @@ const meses = [72, 58, 84, 66, 92, 78, 60, 88, 70, 96, 82, 104];
             <Pendente texto="em [prazo do diagnóstico], você sabe onde a empresa perde dinheiro, quais processos vale automatizar primeiro e qual a faixa de economia esperada." />
             A faixa é uma estimativa. O número real sai da medição.
           </p>
+        <p class="formato">
+          <strong>Formato e preço:</strong>
+          <Pendente texto="preço fixo de [preço do diagnóstico] · [prazo do diagnóstico] · [remoto ou presencial] · [condição a decidir: valor abatido se você contratar o passo 2 ou o passo 3]" />
+        </p>
           <BotaoWhats mensagem={site.mensagens.diagnostico}>Quero o diagnóstico</BotaoWhats>
         </div>
         <div class="cartao__arte cartao__arte--azul">
@@ -43,6 +52,14 @@ const meses = [72, 58, 84, 66, 92, 78, 60, 88, 70, 96, 82, 104];
             <strong>Resultado:</strong> um executivo de finanças responde pelos números da sua empresa todo mês. Você
             decide com informação confiável e, se houver reestruturação, acompanha a economia no caixa e no resultado.
           </p>
+          <p>
+            <strong>O que inclui:</strong> caixa, planejamento, fechamento, apoio às decisões e prestação de contas a
+            sócios, conselho e bancos.
+          </p>
+        <p class="formato">
+          <strong>Formato e preço:</strong>
+          <Pendente texto="mensalidade em 3 níveis de dedicação · a partir de [preço mensal do CFO as a Service]" />
+        </p>
         </div>
         <div class="cartao__arte cartao__arte--marinho">
           <svg viewBox="0 0 360 260" role="img" aria-label="Doze colunas, uma para cada mês do ano, com o mês atual em destaque">
@@ -61,6 +78,15 @@ const meses = [72, 58, 84, 66, 92, 78, 60, 88, 70, 96, 82, 104];
             <strong>Objetivo:</strong> uma operação que custe menos: menos horas manuais, menos erros, menos multas e
             menos licenças pagas à toa. A economia é medida em reais contra o ponto de partida. Não prometemos número.
           </p>
+          <p>
+            <strong>O que inclui:</strong> mapear e medir o processo atual, redesenhar, ajustar sistemas ou ajudar você
+            a escolher um novo, automatizar com IA, treinar a equipe e medir a economia. Vale para a empresa inteira, não
+            só para o financeiro.
+          </p>
+        <p class="formato">
+          <strong>Formato e preço:</strong>
+          <Pendente texto="projeto com escopo e preço fechados depois do diagnóstico · começa por um piloto em um processo, em até [prazo do piloto] · [forma de pagamento a decidir, por exemplo por etapa entregue]" />
+        </p>
         </div>
         <div class="cartao__arte cartao__arte--palido">
           <svg viewBox="0 0 360 260" role="img" aria-label="Cinco etapas soltas à esquerda viram um único bloco organizado à direita">
@@ -89,19 +115,34 @@ const meses = [72, 58, 84, 66, 92, 78, 60, 88, 70, 96, 82, 104];
         <li><strong>Reunião de devolutiva</strong> com o dono ou o CEO.</li>
       </ul>
     </details>
+    <div class="porque">
+      <h3>Por que um CFO que também reestrutura</h3>
+      <p>
+        No mercado, essas duas coisas costumam vir separadas. Em geral, quem organiza os números mostra onde está o
+        custo, mas não mexe no processo. E quem instala automação mexe no processo, mas não responde pelo resultado no
+        caixa. Na Fast Solutions, quem responde pelos números também redesenha o processo, recomenda o sistema e mede a
+        economia. A automação nasce de uma conta financeira e, com o CFO as a Service, quem fez a conta acompanha a
+        economia todo mês.
+      </p>
+    </div>
   </div>
 </section>
 
 <style>
   .servicos { background: var(--nevoa); padding-block: clamp(4rem, 9vw, 7.5rem); scroll-margin-top: var(--topo-altura); }
   .dentro { width: min(100% - 2.5rem, 80rem); }
-  h2 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; max-width: 13em; margin: 0 0 clamp(2rem, 5vw, 3.5rem); }
+  h2 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; max-width: 13em; margin: 0 0 1.25rem; }
+  .abertura { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .cartao .formato { font-size: 0.875rem; border-top: 1px solid var(--linha); padding-top: 0.9rem; }
+  .porque { margin-top: clamp(2.5rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem 3rem; }
+  .porque h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; letter-spacing: -0.025em; }
+  @media (max-width: 860px) { .porque { grid-template-columns: minmax(0, 1fr); } }
   .cartoes { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 1.5rem; }
   .cartao { display: grid; grid-template-columns: 1fr 1fr; min-height: 25rem; border-radius: 1.5rem; overflow: hidden; background: var(--branco); }
   .cartao__texto { padding: clamp(1.5rem, 3.5vw, 3rem); display: flex; flex-direction: column; align-items: flex-start; }
   .cartao__num { font-weight: 600; color: var(--azul); margin-bottom: 0.6rem; }
   .cartao h3 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; }
-  .cartao p { font-size: 1.05rem; margin-bottom: 1.75rem; }
+  .cartao p { font-size: 1rem; margin-bottom: 1rem; }
   .cartao__texto :global(.botao) { margin-top: auto; }
   .cartao__arte { display: grid; place-items: center; padding: 2rem; }
   .cartao__arte svg { width: min(100%, 25rem); }

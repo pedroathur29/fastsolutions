@@ -1,22 +1,12 @@
 ---
+import RegrasDados from '../partes/RegrasDados.astro';
+import { tarefas } from '../../data/conteudo.ts';
 import Aparelho from '../ilustracoes/Aparelho.astro';
-import Pendente from '../Pendente.astro';
-import BotaoWhats from '../BotaoWhats.astro';
-import { site } from '../../data/site.ts';
 import Conciliacao from '../demos/Conciliacao.astro';
 
 interface Props { aparelho?: boolean }
 const { aparelho = false } = Astro.props;
 
-const tarefas = [
-  ['Caixa e conciliação', 'Junta os saldos de todas as contas, cruza cada movimento do banco com o sistema e devolve só as exceções, com o motivo', 'O financeiro resolve as exceções. Nenhum valor muda sem essa pessoa'],
-  ['Contas a pagar', 'Lê boletos e notas recebidos por e-mail ou WhatsApp, preenche o lançamento, confere com o pedido ou o contrato e aponta duplicidades', 'Quem tem alçada aprova o lote. Acima do limite, duas pessoas aprovam'],
-  ['Cobrança', 'Envia os lembretes da régua de cobrança que você aprovou (quando lembrar, por qual canal e com qual mensagem) e separa quem pagou, quem prometeu pagar e quem precisa de contato', 'Negociação, desconto e protesto ficam com uma pessoa'],
-  ['Contratos', 'Extrai prazo, reajuste, multa e aviso prévio, avisa antes da renovação e compara o contratado com o cobrado', 'Você decide renovar, renegociar ou encerrar'],
-  ['Compras', 'Organiza as requisições, junta as cotações e avisa quem precisa aprovar', 'Quem tem alçada escolhe o fornecedor e aprova'],
-  ['Fechamento', 'Compara o mês com o orçamento e aponta as variações, cada uma ligada ao lançamento de origem', 'O executivo de finanças revisa, explica e leva as decisões para você'],
-  ['Software e nuvem', 'Atualiza o painel de custos todo dia e aponta desvios', 'O gestor decide o que cortar'],
-];
 ---
 <section class="secao secao--escura" id="ia" aria-labelledby="ia-titulo">
   <div class="dentro">
@@ -53,33 +43,7 @@ const tarefas = [
     </div>
     <p class="nota">Exemplos ilustrativos. As tarefas de cada empresa saem do diagnóstico.</p>
 
-    <div class="grade-2 regras-dados">
-      <div>
-        <h3>Cinco regras em todo trabalho</h3>
-        <ol class="regras">
-          <li><strong>Nenhum pagamento sai sem aprovação de uma pessoa da sua empresa.</strong> Acima da alçada, duas aprovações.</li>
-          <li><strong>Todo número tem fonte.</strong> Cada valor leva ao extrato, ao documento ou ao lançamento de origem.</li>
-          <li><strong>O sistema oficial é a referência.</strong> A IA lê, cruza e aponta. Ela não cria um segundo número.</li>
-          <li><strong>Tudo fica registrado.</strong> Quem fez, o que fez, quando e com base em quê. É a trilha de auditoria.</li>
-          <li><strong>O que foge da regra vai para uma pessoa.</strong> A IA não improvisa.</li>
-        </ol>
-        <p class="fecho">A decisão fica com quem responde por ela.</p>
-      </div>
-      <div>
-        <h3>Seus dados, em linguagem simples</h3>
-        <ul class="lista">
-          <li><strong>Só o que você autorizar.</strong> A IA acessa apenas os dados que cada tarefa exige, com autorização por escrito e, sempre que possível, só para leitura.</li>
-          <li><strong>Em nome da sua empresa.</strong> Acessos, automações e documentação ficam com você, e você pode retirar qualquer acesso quando quiser.</li>
-          <li><strong>LGPD.</strong> Dados pessoais de clientes, fornecedores e colaboradores são tratados conforme a Lei Geral de Proteção de Dados: só para a finalidade combinada e pelo tempo necessário.</li>
-          <li><strong>Confidencialidade em contrato.</strong> <Pendente texto="[Texto da cláusula: a confirmar.]" /></li>
-          <li><strong>Ferramentas e local dos dados.</strong> <Pendente texto="[Quais ferramentas de IA usamos, onde os dados são processados e se podem ser usados para treinar modelos de terceiros: a confirmar antes de publicar.]" /></li>
-          <li><strong>Na saída, nada fica preso.</strong> Automações, painéis e documentação continuam com a sua empresa. <Pendente texto="[Procedimento de devolução e exclusão de dados no fim do contrato: a confirmar.]" /></li>
-        </ul>
-      </div>
-    </div>
-    <div class="botoes">
-      <BotaoWhats mensagem={site.mensagens.ia}>Tirar dúvidas sobre IA e dados</BotaoWhats>
-    </div>
+    <RegrasDados />
   </div>
 </section>
 
@@ -88,17 +52,4 @@ const tarefas = [
   .sub { margin-top: 3rem; }
   .divisao td, .divisao th { font-size: 0.92rem; }
   .divisao__pessoa { background: #f3f6fa; color: var(--marinho); font-weight: 600; }
-  .regras-dados { margin-top: 3.5rem; }
-  .regras { padding-left: 1.4rem; }
-  .regras li { margin-bottom: 0.7rem; }
-  .regras li::marker { color: #8fb0ff; font-weight: 700; }
-  .fecho {
-    display: inline-block;
-    border-block: 3px solid var(--branco);
-    padding: 0.5rem 0;
-    color: var(--branco);
-    font-weight: 700;
-    font-size: 1.15rem;
-  }
-  .lista li::marker { color: #8fb0ff; }
 </style>

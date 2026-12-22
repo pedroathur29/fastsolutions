@@ -1,0 +1,32 @@
+---
+import Mosaico from './Mosaico.astro';
+import BotaoWhats from '../BotaoWhats.astro';
+import Pendente from '../Pendente.astro';
+import { site } from '../../data/site.ts';
+---
+<section class="fim" id="contato" aria-labelledby="final-titulo">
+  <div class="caixa">
+    <h2 id="final-titulo">Sua empresa precisa de um CFO? Comece por uma conversa.</h2>
+    <div>
+      <p>
+        <Pendente texto="Em [duração da conversa], sem custo, você conta como estão o caixa e os custos." />
+        Você sai sabendo se o diagnóstico faz sentido e o que ele vai entregar.
+      </p>
+      <BotaoWhats mensagem={site.mensagens.final}>Falar no WhatsApp</BotaoWhats>
+      <p class="numero">WhatsApp {site.numeroFormatado}</p>
+    </div>
+  </div>
+  <Mosaico escuro />
+</section>
+
+<style>
+  .fim { background: var(--marinho); color: #c9d3e1; scroll-margin-top: 0; }
+  .caixa {
+    width: min(100% - 2.5rem, 80rem); margin-inline: auto; padding-block: clamp(5rem, 9vw, 7.5rem) clamp(2rem, 5vw, 4rem);
+    display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end;
+  }
+  h2 { color: var(--branco); font-size: clamp(2.2rem, 5.2vw, 4.3rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; margin: 0; }
+  p { font-size: 1.05rem; margin-bottom: 1.25rem; }
+  .numero { font-weight: 600; color: var(--branco); margin: 1rem 0 0; }
+  @media (max-width: 860px) { .caixa { grid-template-columns: minmax(0, 1fr); } }
+</style>

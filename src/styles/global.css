@@ -359,5 +359,5 @@ mark.pendente {
   line-height: 1;
   color: var(--azul);
 }
-.abre[open] summary::after { content: '−'; }
+.abre[open] > summary::after { content: '−'; }
 .abre__corpo { padding-bottom: 1.25rem; }

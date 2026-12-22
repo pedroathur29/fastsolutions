@@ -1,0 +1,49 @@
+---
+// Regras do trabalho com IA e cuidado com os dados. Usado na página principal e na de teste.
+import Pendente from '../Pendente.astro';
+import BotaoWhats from '../BotaoWhats.astro';
+import { site } from '../../data/site.ts';
+---
+    <div class="grade-2 regras-dados">
+      <div>
+        <h3>Cinco regras em todo trabalho</h3>
+        <ol class="regras">
+          <li><strong>Nenhum pagamento sai sem aprovação de uma pessoa da sua empresa.</strong> Acima da alçada, duas aprovações.</li>
+          <li><strong>Todo número tem fonte.</strong> Cada valor leva ao extrato, ao documento ou ao lançamento de origem.</li>
+          <li><strong>O sistema oficial é a referência.</strong> A IA lê, cruza e aponta. Ela não cria um segundo número.</li>
+          <li><strong>Tudo fica registrado.</strong> Quem fez, o que fez, quando e com base em quê. É a trilha de auditoria.</li>
+          <li><strong>O que foge da regra vai para uma pessoa.</strong> A IA não improvisa.</li>
+        </ol>
+        <p class="fecho">A decisão fica com quem responde por ela.</p>
+      </div>
+      <div>
+        <h3>Seus dados, em linguagem simples</h3>
+        <ul class="lista">
+          <li><strong>Só o que você autorizar.</strong> A IA acessa apenas os dados que cada tarefa exige, com autorização por escrito e, sempre que possível, só para leitura.</li>
+          <li><strong>Em nome da sua empresa.</strong> Acessos, automações e documentação ficam com você, e você pode retirar qualquer acesso quando quiser.</li>
+          <li><strong>LGPD.</strong> Dados pessoais de clientes, fornecedores e colaboradores são tratados conforme a Lei Geral de Proteção de Dados: só para a finalidade combinada e pelo tempo necessário.</li>
+          <li><strong>Confidencialidade em contrato.</strong> <Pendente texto="[Texto da cláusula: a confirmar.]" /></li>
+          <li><strong>Ferramentas e local dos dados.</strong> <Pendente texto="[Quais ferramentas de IA usamos, onde os dados são processados e se podem ser usados para treinar modelos de terceiros: a confirmar antes de publicar.]" /></li>
+          <li><strong>Na saída, nada fica preso.</strong> Automações, painéis e documentação continuam com a sua empresa. <Pendente texto="[Procedimento de devolução e exclusão de dados no fim do contrato: a confirmar.]" /></li>
+        </ul>
+      </div>
+    </div>
+    <div class="botoes">
+      <BotaoWhats mensagem={site.mensagens.ia}>Tirar dúvidas sobre IA e dados</BotaoWhats>
+    </div>
+
+<style>
+  .regras-dados { margin-top: 3.5rem; }
+  .regras { padding-left: 1.4rem; }
+  .regras li { margin-bottom: 0.7rem; }
+  .regras li::marker { color: #8fb0ff; font-weight: 700; }
+  .fecho {
+    display: inline-block;
+    border-block: 3px solid var(--branco);
+    padding: 0.5rem 0;
+    color: var(--branco);
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .lista li::marker { color: #8fb0ff; }
+</style>

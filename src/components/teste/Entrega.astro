@@ -1,0 +1,41 @@
+---
+// A IA faz, a pessoa decide: em cada tarefa, o bloco da pessoa sai de trás do bloco da IA.
+import { tarefas } from '../../data/conteudo.ts';
+---
+<h3 class="titulo">O que a IA faz e o que uma pessoa faz</h3>
+<ol class="entrega">
+  {tarefas.map(([tarefa, ia, pessoa]) => (
+    <li>
+      <div class="dupla" data-animar>
+        <h4>{tarefa}</h4>
+        <div class="ia"><span>A IA faz</span><p>{ia}</p></div>
+        <div class="pessoa"><span>Uma pessoa faz</span><p>{pessoa}</p></div>
+      </div>
+    </li>
+  ))}
+</ol>
+<p class="nota">Exemplos ilustrativos. As tarefas de cada empresa saem do diagnóstico.</p>
+
+<style>
+  .titulo { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; letter-spacing: -0.025em; margin: clamp(2.5rem, 5vw, 4rem) 0 1.5rem; }
+  .entrega { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.75rem; }
+  .dupla { display: grid; grid-template-columns: 12rem minmax(0, 1.35fr) minmax(0, 1fr); align-items: stretch; }
+  h4 { margin: 0; padding: 1.2rem 1rem 1.2rem 0; font-size: 1.15rem; border-top: 1px solid var(--aco); }
+  .ia, .pessoa { padding: 1.1rem 1.4rem 1.2rem; border-radius: 1rem; }
+  .ia { background: var(--azul); color: var(--branco); position: relative; z-index: 1; }
+  .pessoa { background: var(--branco); color: var(--marinho); }
+  span { font-size: 0.85rem; font-weight: 700; }
+  .ia span { color: #c7d6fb; }
+  .pessoa span { color: var(--azul); }
+  .dupla p { margin: 0.25rem 0 0; font-size: 0.95rem; line-height: 1.45; }
+  .pessoa p { font-weight: 600; }
+  @media (max-width: 860px) {
+    .dupla { grid-template-columns: minmax(0, 1fr); }
+    h4 { padding: 1rem 0 0.75rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .pessoa { transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s, opacity 0.3s ease-out 0.15s; }
+    :global(.js) .dupla:not(:global(.visto)) .pessoa { translate: -45% 0; opacity: 0; }
+    @media (max-width: 860px) { :global(.js) .dupla:not(:global(.visto)) .pessoa { translate: 0 -45%; } }
+  }
+</style>

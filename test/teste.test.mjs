@@ -59,3 +59,36 @@ test('só cores da marca e nenhuma animação sem fim', () => {
   const permitidas = new Set(['#8fb0ff', '#c7d6fb', '#c9d3e1']); // tons claros do azul e do cinza da marca
   assert.deepEqual([...new Set(codigo.match(/#[0-9a-f]{6}\b/gi) ?? [])].filter((c) => !permitidas.has(c)), []);
 });
+
+test('a página de teste tem todas as seções da principal', () => {
+  const ids = (h) => [...main(h).matchAll(/<section[^>]*\sid="([\w-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids(principal).filter((id) => !ids(pagina).includes(id)), []);
+});
+
+test('nenhum texto das seções da principal ficou de fora', () => {
+  const limpa = main(principal).replace(/<script[\s\S]*?<\/script>|<figure[\s\S]*?<\/figure>|<ol class="linha-tempo[\s\S]*?<\/ol>|<thead>[\s\S]*?<\/thead>|<li class="passo[^>]*>/g, '');
+  const corpo = limpa.slice(limpa.search(/<section[^>]*id="sinais"/));
+  const tudo = textoVisivel(main(pagina));
+  const blocos = [...corpo.matchAll(/<(h2|h3|h4|p|li|dt|dd|th|td|summary)\b[^>]*>([\s\S]*?)<\/\1>/g)]
+    .map((m) => textoVisivel(m[2]))
+    .filter((t) => t.length > 3 && t !== 'Tarefa' && !/Isso acontece aqui|Detalhes mais abaixo|→/.test(t));
+  assert.ok(blocos.length > 150);
+  assert.deepEqual(blocos.filter((t) => !tudo.includes(t)), []);
+});
+
+test('sem JavaScript as cenas ficam montadas: áreas e etapas já estão no HTML', () => {
+  const cfo = main(pagina).match(/<section[^>]*id="cfo"[\s\S]*?<\/section>/)[0];
+  assert.equal([...cfo.matchAll(/<li class="area[\s"]/g)].length, 6);
+  assert.equal([...pagina.matchAll(/<li class="etapa[\s"]/g)].length, 5);
+  assert.doesNotMatch(pagina, /<html[^>]*class="[^"]*(efeitos|cena)/);
+});
+
+test('os efeitos respeitam quem desligou animações', () => {
+  const js = readFileSync(new URL('../src/components/teste/Efeitos.astro', import.meta.url), 'utf8');
+  assert.match(js, /prefers-reduced-motion: reduce[\s\S]*?return;/);
+});
+
+test('ids não se repetem na página', () => {
+  const ids = [...pagina.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
+});

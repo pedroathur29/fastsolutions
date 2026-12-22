@@ -1,0 +1,33 @@
+---
+// Quadradinhos que fecham em azul-marinho e fazem a passagem para a parte escura.
+const colunas = 16, linhas = 4;
+// Ordem fixa e espalhada; quanto mais embaixo, mais cedo o quadrado aparece.
+const pecas = Array.from({ length: colunas * linhas }, (_, n) => {
+  const linha = Math.floor(n / colunas);
+  const sorte = ((n * 37 + linha * 11) % 23) / 23;
+  return { atraso: Math.round(sorte * 40 + (linhas - 1 - linha) * 5), cheia: sorte < (linha + 1) / (linhas + 0.6), azul: n % 13 === 4 };
+});
+---
+<div class="passagem" aria-hidden="true">
+  {pecas.map((p) => <i class:list={{ vazia: !p.cheia, azul: p.azul }} style={`--d:${p.atraso}`}></i>)}
+</div>
+
+<style>
+  .passagem { display: grid; grid-template-columns: repeat(16, 1fr); background: var(--nevoa); margin-bottom: -1px; overflow: clip; }
+  /* Um pouco maior que a casa, para não sobrar linha clara entre os quadrados. */
+  i { aspect-ratio: 1; background: var(--marinho); transform: scale(1.03); }
+  .azul { background: var(--azul); }
+  .vazia { opacity: 0; }
+  @media (max-width: 560px) {
+    .passagem { grid-template-columns: repeat(8, 1fr); }
+    i:nth-child(n + 33) { display: none; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .passagem { view-timeline: --passagem block; }
+      .vazia { opacity: 1; }
+      i { animation: fechar linear both; animation-timeline: --passagem; animation-range: cover calc(var(--d) * 0.7%) cover calc(14% + var(--d) * 0.7%); }
+    }
+  }
+  @keyframes fechar { from { transform: scale(0); } to { transform: scale(1.03); } }
+</style>
