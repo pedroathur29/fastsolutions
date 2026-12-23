@@ -1,0 +1,12 @@
+---
+import { caminho } from '../lib/caminho.ts';
+import { site } from '../data/site.ts';
+interface Props { ancora?: string }
+const { ancora = '' } = Astro.props;
+---
+<p class="voltar"><a href={caminho(site.inicioNovo) + ancora}>Voltar para a página inicial</a></p>
+
+<style>
+  .voltar { margin: 0 0 1.5rem; }
+  .voltar a { display: inline-block; padding-block: 0.6rem; }
+</style>

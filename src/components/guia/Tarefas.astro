@@ -1,0 +1,25 @@
+---
+import { tarefas } from '../../data/conteudo.ts';
+---
+<div class="tabela-moldura">
+  <table class="tabela divisao">
+    <thead>
+      <tr><th scope="col">Tarefa</th><th scope="col">A IA faz</th><th scope="col">Uma pessoa faz</th></tr>
+    </thead>
+    <tbody>
+      {tarefas.map(([tarefa, ia, pessoa]) => (
+        <tr>
+          <th scope="row">{tarefa}</th>
+          <td data-rotulo="A IA faz">{ia}</td>
+          <td data-rotulo="Uma pessoa faz" class="divisao__pessoa">{pessoa}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="nota">Exemplos ilustrativos. As tarefas de cada empresa saem do diagnóstico.</p>
+
+<style>
+  .divisao td, .divisao th { font-size: 0.92rem; }
+  .divisao__pessoa { background: #f3f6fa; color: var(--marinho); font-weight: 600; }
+</style>

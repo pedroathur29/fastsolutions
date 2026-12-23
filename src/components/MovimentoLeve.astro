@@ -1,0 +1,28 @@
+---
+// Movimento da versão nova: títulos, textos e desenhos sobem de leve quando entram na tela.
+// Nada fica escondido antes disso. Se o script falhar, a página aparece inteira e parada.
+---
+<script is:inline>
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var olho = new IntersectionObserver(function (itens) {
+      itens.forEach(function (item) {
+        if (!item.isIntersecting) return;
+        item.target.classList.add('chega');
+        olho.unobserve(item.target);
+      });
+    });
+    document.querySelectorAll('main h2, main h3, main p, main .figura > div, main .passo, main .sinal').forEach(function (el) {
+      if (el.parentElement.closest('.passo, .sinal, details')) return;
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      olho.observe(el);
+    });
+  })();
+</script>
+
+<style is:global>
+  @keyframes chega { from { translate: 0 var(--sobe, 0.6rem); } }
+  .chega { animation: chega 0.45s ease-out; }
+  h2.chega { --sobe: 1.2rem; animation-duration: 0.6s; }
+</style>

@@ -1,6 +1,6 @@
 ---
-import RegrasDados from '../partes/RegrasDados.astro';
-import { tarefas } from '../../data/conteudo.ts';
+import { caminho } from '../../lib/caminho.ts';
+import { site } from '../../data/site.ts';
 import Peca from '../Peca.astro';
 
 ---
@@ -14,36 +14,10 @@ import Peca from '../Peca.astro';
       como ler um boleto e preencher o lançamento. Ela trabalha dentro de limites que você aprova.
     </p>
 
-    <Peca nome="fluxo" />
+    <Peca nome="fluxo" recorte="40 20 1120 620" />
 
-    <details class="abre tarefas">
-    <summary>O que a IA faz e o que uma pessoa faz, tarefa por tarefa</summary>
-    <div class="abre__corpo">
-    <div class="tabela-moldura">
-      <table class="tabela divisao">
-        <thead>
-          <tr><th scope="col">Tarefa</th><th scope="col">A IA faz</th><th scope="col">Uma pessoa faz</th></tr>
-        </thead>
-        <tbody>
-          {tarefas.map(([tarefa, ia, pessoa]) => (
-            <tr>
-              <th scope="row">{tarefa}</th>
-              <td data-rotulo="A IA faz">{ia}</td>
-              <td data-rotulo="Uma pessoa faz" class="divisao__pessoa">{pessoa}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div class="botoes">
+      <a class="botao botao--secundario" href={caminho(`${site.inicioNovo}ia-e-seguranca/`)}>Ver as regras e como cuidamos dos seus dados</a>
     </div>
-    <p class="nota">Exemplos ilustrativos. As tarefas de cada empresa saem do diagnóstico.</p>
-    </div>
-    </details>
-
-    <RegrasDados pecas />
   </div>
 </section>
-
-<style>
-  .divisao td, .divisao th { font-size: 0.92rem; }
-  .divisao__pessoa { background: #f3f6fa; color: var(--marinho); font-weight: 600; }
-</style>

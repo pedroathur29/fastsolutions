@@ -25,20 +25,24 @@ const nao = [
 ---
 <section class="secao" id="para-quem" aria-label="Para quem é e para quem não é">
   <div class="dentro"><Peca nome="escada" recorte="60 34 1090 580" /></div>
-  <div class="dentro grade-2 para-quem">
+  <div class="dentro para-quem">
     <div class="coluna coluna--sim">
       <h2 class="titulo-secao">É para você se</h2>
       <ul>{sim.map((s) => <li><Pendente texto={s} /></li>)}</ul>
     </div>
     <div class="coluna coluna--nao">
-      <h2 class="titulo-secao">Não é para você se</h2>
-      <ul>{nao.map((n) => <li>{n}</li>)}</ul>
+      <details class="abre">
+        <summary>Não é para você se</summary>
+        <ul class="abre__corpo">{nao.map((n) => <li>{n}</li>)}</ul>
+      </details>
     </div>
   </div>
 </section>
 
 <style>
-  .para-quem { gap: 3rem 4rem; }
+  .para-quem { max-width: none; margin-top: 2.5rem; }
+  .coluna--nao { margin-top: 2rem; }
+  @media (min-width: 860px) { .coluna ul { columns: 2; column-gap: 3rem; } .coluna li { break-inside: avoid; } }
   .coluna ul { list-style: none; padding: 0; margin: 0; }
   .coluna li {
     position: relative;
@@ -55,5 +59,4 @@ const nao = [
   }
   .coluna--sim li::before { content: '✓'; color: var(--azul); }
   .coluna--nao li::before { content: '✕'; color: var(--aco); }
-  .coluna--nao .titulo-secao { border-color: var(--aco); color: var(--aco); }
 </style>

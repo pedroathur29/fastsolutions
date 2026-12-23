@@ -1,0 +1,16 @@
+---
+// Página interna da versão nova: escopo, níveis e mês a mês do CFO as a Service.
+import Base from '../../layouts/Base.astro';
+import Voltar from '../../components/Voltar.astro';
+import CfoDetalhes from '../../components/partes/CfoDetalhes.astro';
+import { site } from '../../data/site.ts';
+---
+<Base guia titulo="CFO as a Service em detalhe (teste) | Fast Solutions" secoesEm={site.inicioNovo}>
+  <section class="secao" aria-labelledby="cfo-titulo">
+    <div class="dentro">
+      <Voltar ancora="#cfo" />
+      <h1 class="titulo-secao" id="cfo-titulo">CFO as a Service em detalhe</h1>
+      <CfoDetalhes pecas />
+    </div>
+  </section>
+</Base>

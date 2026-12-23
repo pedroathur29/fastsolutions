@@ -4,6 +4,8 @@ export const site = {
   marca: 'Fast Solutions',
   // Onde o site está publicado. Trocar quando houver domínio próprio.
   endereco: 'https://pedroathur29.github.io',
+  // Página inicial da versão nova. Vira '/' quando ela for aprovada.
+  inicioNovo: '/teste/',
   razaoSocial: 'Fast Solution Assessoria Empresarial Ltda',
   numero: '5519992926588',
   numeroFormatado: '(19) 99292-6588',

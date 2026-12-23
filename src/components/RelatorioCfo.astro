@@ -6,8 +6,8 @@ import celular from '../assets/pecas/relatorio-celular.webp';
 <div class="relatorio" id="relatorio-cfo">
   <div class="relatorio__folha"><Peca nome="relatorio" /></div>
   <button class="botao botao--secundario relatorio__botao" type="button" aria-expanded="false" hidden>Ver o relatório completo</button>
-  <img class="relatorio__celular" src={celular.src} width={celular.width} height={celular.height} loading="lazy"
-    alt="Dados ilustrativos. Relatório mensal do CFO da Empresa Exemplo: caixa consolidado de R$ 1,24 milhão, receita líquida de R$ 1,80 milhão, margem de contribuição de 34,0%, ciclo de caixa de 41 dias e previsão de caixa de 13 semanas." />
+  <div class="relatorio__moldura"><img class="relatorio__celular" src={celular.src} width={celular.width} height={celular.height} loading="lazy"
+    alt="Dados ilustrativos. Relatório mensal do CFO da Empresa Exemplo: caixa consolidado de R$ 1,24 milhão, receita líquida de R$ 1,80 milhão, margem de contribuição de 34,0%, ciclo de caixa de 41 dias e previsão de caixa de 13 semanas." /></div>
 </div>
 
 <script is:inline>
@@ -27,15 +27,17 @@ import celular from '../assets/pecas/relatorio-celular.webp';
 
 <style>
   .relatorio { position: relative; margin-top: 1.5rem; background: var(--nevoa); padding: 2rem 1.5rem; text-align: center; scroll-margin-top: 6rem; }
-  .relatorio__folha { max-width: 54rem; margin-inline: auto; background: var(--branco); border: 1px solid var(--linha); position: relative; }
+  .relatorio__folha { max-width: 62rem; margin-inline: auto; background: var(--branco); border: 1px solid var(--linha); position: relative; }
   .relatorio__folha :global(.figura) { margin: 0; }
   .relatorio--curto .relatorio__folha { aspect-ratio: 1000 / 600; overflow: hidden; }
   .relatorio--curto .relatorio__folha::after { content: ''; position: absolute; inset: auto 0 0; height: 4rem; background: linear-gradient(transparent, var(--branco)); }
   .relatorio__botao { margin-top: 1.25rem; }
-  .relatorio__celular { display: none; }
-  @media (max-width: 860px) {
+  .relatorio__moldura { display: none; }
+  @media (max-width: 1000px) {
     .relatorio { padding: 0; background: none; }
     .relatorio__folha, .relatorio__botao { display: none; }
-    .relatorio__celular { display: block; width: 100%; max-width: 30rem; height: auto; margin-inline: auto; }
+    /* Sem a margem branca dos lados, a imagem fica maior e mais fácil de ler. */
+    .relatorio__moldura { display: block; max-width: 30rem; margin-inline: auto; overflow: hidden; }
+    .relatorio__celular { display: block; width: 108%; max-width: none; margin-left: -4%; height: auto; }
   }
 </style>

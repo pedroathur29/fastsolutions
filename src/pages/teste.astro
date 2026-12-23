@@ -2,19 +2,20 @@
 // Página de teste: o site com o pacote de imagens e o guia de estilo do fundador.
 // Não aparece no menu da principal. Se for aprovada, vira a página principal.
 import Base from '../layouts/Base.astro';
+import { site } from '../data/site.ts';
 import Hero from '../components/guia/Hero.astro';
 import Sinais from '../components/guia/Sinais.astro';
 import Oferta from '../components/guia/Oferta.astro';
 import Cfo from '../components/guia/Cfo.astro';
 import Reestruturacao from '../components/guia/Reestruturacao.astro';
 import ComoIA from '../components/guia/ComoIA.astro';
-import Trajetoria from '../components/secoes/Trajetoria.astro';
-import QuemConduz from '../components/secoes/QuemConduz.astro';
+import Trajetoria from '../components/guia/Trajetoria.astro';
+import QuemConduz from '../components/guia/QuemConduz.astro';
 import ParaQuem from '../components/guia/ParaQuem.astro';
 import Perguntas from '../components/secoes/Perguntas.astro';
 import ChamadaFinal from '../components/guia/ChamadaFinal.astro';
 ---
-<Base guia titulo="Teste de visual | Fast Solutions" secoesEm="/teste/">
+<Base guia titulo="Teste de visual | Fast Solutions" secoesEm={site.inicioNovo}>
   <Hero />
   <Sinais />
   <Oferta />

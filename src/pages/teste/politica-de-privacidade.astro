@@ -1,0 +1,70 @@
+---
+// RASCUNHO. Descreve só o que o site faz hoje; o resto está entre colchetes para o sócio-fundador responder.
+import Base from '../../layouts/Base.astro';
+import Voltar from '../../components/Voltar.astro';
+import Pendente from '../../components/Pendente.astro';
+import { site } from '../../data/site.ts';
+import { linkWhats } from '../../lib/whatsapp.ts';
+---
+<Base guia titulo="Política de Privacidade (rascunho) | Fast Solutions" secoesEm={site.inicioNovo}>
+  <section class="secao" aria-labelledby="priv-titulo">
+    <div class="dentro privacidade">
+      <Voltar />
+      <h1 class="titulo-secao" id="priv-titulo">Política de Privacidade</h1>
+      <p class="aviso rascunho"><strong>Rascunho: falta validação do sócio-fundador.</strong> Este texto ainda não está em vigor.</p>
+      <p><Pendente texto="Última atualização: [data]." /></p>
+
+      <h2>Quem somos</h2>
+      <p>
+        <Pendente texto={`Este site é da ${site.razaoSocial}, CNPJ [CNPJ], com endereço em [endereço]. Ela decide como são usados os dados pessoais tratados por meio deste site.`} />
+      </p>
+
+      <h2>Quais dados recebemos</h2>
+      <ul class="lista">
+        <li><strong>Neste site.</strong> Não há formulário nem cadastro. O site não usa cookies nem ferramentas que acompanham a sua navegação.</li>
+        <li><strong>No WhatsApp.</strong> Quando você toca em um botão de WhatsApp, a conversa acontece no aplicativo. Recebemos o seu número, o nome do seu perfil e o que você escrever ou enviar.</li>
+        <li><strong>Na hospedagem.</strong> O serviço que mantém o site no ar pode registrar dados técnicos do acesso, como endereço IP, data e hora.</li>
+      </ul>
+
+      <h2>Para que usamos</h2>
+      <p>
+        Usamos os dados da conversa para responder ao seu contato, entender a sua necessidade e, se você pedir, preparar
+        uma proposta. <Pendente texto="[Base legal de cada uso, conforme a LGPD: a confirmar.]" />
+      </p>
+
+      <h2>Por onde os dados passam</h2>
+      <p>
+        As mensagens passam pelo WhatsApp, que segue a própria política de privacidade.
+        <Pendente texto="[Outras empresas ou ferramentas que recebem esses dados, se houver: a confirmar.]" />
+      </p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p><Pendente texto="[Prazo de guarda das conversas e o que acontece depois dele: a confirmar.]" /></p>
+
+      <h2>Seus direitos</h2>
+      <p>
+        A Lei Geral de Proteção de Dados (LGPD) permite que você peça, entre outras coisas, a confirmação de que tratamos
+        os seus dados, o acesso a eles, a correção e, nos casos previstos em lei, a exclusão.
+      </p>
+
+      <h2>Como falar sobre os seus dados</h2>
+      <p>
+        <Pendente texto="Escreva para [e-mail] ou para o WhatsApp " />
+        <a href={linkWhats(site.mensagens.final)} target="_blank" rel="noopener">{site.numeroFormatado}</a>.
+        <Pendente texto="Responsável pelo assunto: [nome ou cargo do encarregado de dados: a confirmar]." />
+      </p>
+
+      <h2>Dados dos clientes</h2>
+      <p>
+        Os dados tratados durante um serviço contratado seguem o que estiver no contrato.
+        <Pendente texto="[Texto da cláusula: a confirmar.]" />
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .privacidade > :global(*) { max-width: 46rem; }
+  .privacidade h2 { font-size: 1.2rem; margin-top: 2.25rem; }
+  .rascunho { background: var(--pendente); border-left-color: var(--marinho); }
+</style>

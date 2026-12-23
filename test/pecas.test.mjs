@@ -3,11 +3,14 @@ import assert from 'node:assert/strict';
 import { construir, textoVisivel } from './ajuda.mjs';
 import { prepararPeca } from '../src/lib/peca.ts';
 
-let site, html, principal;
+let site, html, principal, ia, cfo, privacidade;
 before(() => {
   site = construir({ BASE_PATH: '/fastsolutions/' });
   html = site.ler('teste/index.html');
   principal = site.ler('index.html');
+  ia = site.ler('teste/ia-e-seguranca/index.html');
+  cfo = site.ler('teste/cfo-as-a-service/index.html');
+  privacidade = site.ler('teste/politica-de-privacidade/index.html');
 });
 const secao = (id) => html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
 const pecas = (h) => [...h.matchAll(/<figure[^>]*class="figura figura--([\w]+)/g)].map((m) => m[1]);
@@ -24,7 +27,8 @@ test('cada peça do pacote entra na seção indicada no guia', () => {
   assert.deepEqual(pecas(secao('como-funciona')), ['passos']);
   assert.deepEqual(pecas(secao('cfo')), ['comparativo', 'relatorio']);
   assert.deepEqual(pecas(secao('reestruturacao')), ['metodo', 'numeros', 'numeros', 'numeros', 'horas', 'cascata']);
-  assert.deepEqual(pecas(secao('ia')), ['fluxo', 'regras']);
+  assert.deepEqual(pecas(secao('ia')), ['fluxo']);
+  assert.deepEqual(pecas(ia), ['regras']);
   assert.deepEqual(pecas(secao('para-quem')), ['escada']);
 });
 
@@ -51,7 +55,7 @@ test('todo desenho tem descrição para leitor de tela', () => {
 });
 
 test('os seis temas do CFO e os três passos têm ícone', () => {
-  assert.equal([...secao('cfo').matchAll(/class="icone"/g)].length, 6);
+  assert.equal([...cfo.matchAll(/class="icone"/g)].length, 6);
   assert.equal([...secao('como-funciona').matchAll(/class="icone"/g)].length, 3);
   // As formas dos ícones mantêm as próprias medidas (sem elas, somem da tela).
   for (const [icone] of html.matchAll(/<span class="icone"[\s\S]*?<\/span>/g))
@@ -78,4 +82,35 @@ test('a página de teste tem todas as seções da principal, e o menu leva a ela
   const menu = [...html.matchAll(/href="\/fastsolutions\/teste\/#([\w-]+)"/g)].map((m) => m[1]);
   assert.ok(menu.length >= 7);
   for (const id of menu) assert.ok(ids(html).includes(id), id);
+});
+
+test('prepararPeca aumenta só as letras pequenas', () => {
+  const s = prepararPeca('<svg viewBox="0 0 9 9"><text font-size="12" letter-spacing="0.96">A</text><text style="font-size:20px;letter-spacing:0.06em">B</text></svg>', 'p', undefined, 14);
+  assert.match(s, /<text font-size="14">A/);
+  assert.match(s, /<text style="font-size:20px;letter-spacing:0.06em">B/);
+});
+
+test('na versão nova nenhum conteúdo depende de JavaScript para aparecer', () => {
+  for (const p of [html, ia, cfo, privacidade]) assert.doesNotMatch(p, /data-contar|data-animar|classList\.add\('js'\)|surgir/);
+  assert.match(textoVisivel(secao('trajetoria')), /Mais de 20 anos.*Mais de R\$ 50 milhões.*Mais de R\$ 20 milhões.*Mais de R\$ 3 milhões por ano/);
+});
+
+test('o rodapé da versão nova não traz a frase que falta aprovar e leva à política', () => {
+  for (const p of [html, ia, cfo, privacidade]) {
+    assert.doesNotMatch(p, /CFO sob demanda/i);
+    assert.match(p, /<a href="\/fastsolutions\/teste\/politica-de-privacidade\/">Política de Privacidade<\/a>/);
+    assert.match(p, /class="topo__logo" href="\/fastsolutions\/teste\/"/);
+    assert.match(p, /<meta name="robots" content="noindex, nofollow">/);
+  }
+  assert.match(textoVisivel(privacidade), /Rascunho: falta validação do sócio-fundador/);
+});
+
+test('o que saiu da página de teste está nas páginas internas, e a página leva a elas', () => {
+  assert.match(html, /href="\/fastsolutions\/teste\/ia-e-seguranca\/"/);
+  assert.match(html, /href="\/fastsolutions\/teste\/cfo-as-a-service\/"/);
+  // Um trecho de cada parte que mudou de página.
+  const vistas = { cfo: textoVisivel(cfo), ia: textoVisivel(ia) };
+  for (const trecho of ['O que não está incluído', 'Base', 'Gestão', 'Direção']) assert.ok(vistas.cfo.includes(trecho), trecho);
+  for (const trecho of ['Seus dados', 'Uma pessoa faz']) assert.ok(vistas.ia.includes(trecho), trecho);
+  for (const p of [ia, cfo, privacidade]) assert.match(p, /<a href="\/fastsolutions\/teste\/[^"]*"[^>]*>Voltar para a página inicial<\/a>/);
 });

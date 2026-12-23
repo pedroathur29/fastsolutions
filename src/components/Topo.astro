@@ -2,13 +2,13 @@
 import { caminho } from '../lib/caminho.ts';
 import { menu, site } from '../data/site.ts';
 import BotaoWhats from './BotaoWhats.astro';
-interface Props { extras?: { rotulo: string; href: string }[]; secoesEm?: string; itens?: { rotulo: string; href: string }[] }
-const { extras = [], secoesEm = '/', itens: base = menu } = Astro.props;
+interface Props { extras?: { rotulo: string; href: string }[]; secoesEm?: string; itens?: { rotulo: string; href: string }[]; inicio?: string }
+const { extras = [], secoesEm = '/', itens: base = menu, inicio = '/' } = Astro.props;
 const itens = [...base, ...extras].map((i) => ({ ...i, href: i.href.replace(/^\/#/, `${secoesEm}#`) }));
 ---
 <header class="topo">
   <div class="topo__dentro">
-    <a class="topo__logo" href={caminho('/')} aria-label="Fast Solutions, início">
+    <a class="topo__logo" href={caminho(inicio)} aria-label="Fast Solutions, início">
       <img src={caminho('/logo.svg')} alt="Fast Solutions" width="190" height="27" />
     </a>
     <nav class="topo__menu" aria-label="Seções">

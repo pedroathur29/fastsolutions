@@ -3,10 +3,9 @@
 import Pendente from '../Pendente.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import { site } from '../../data/site.ts';
-import Recolhe from '../Recolhe.astro';
 import Peca from '../Peca.astro';
 
-// pecas: as cinco regras em desenho, do pacote de imagens (só na página principal).
+// pecas: as cinco regras em desenho, do pacote de imagens (só na versão nova).
 interface Props { pecas?: boolean }
 const { pecas = false } = Astro.props;
 ---
@@ -24,8 +23,7 @@ const { pecas = false } = Astro.props;
         <p class="fecho">A decisão fica com quem responde por ela.</p>
       </div>}
       <div>
-        <Recolhe titulo="Seus dados, em linguagem simples" recolhido={pecas}>
-        <h3 slot="titulo">Seus dados, em linguagem simples</h3>
+        <h3>Seus dados, em linguagem simples</h3>
         <ul class="lista">
           <li><strong>Só o que você autorizar.</strong> A IA acessa apenas os dados que cada tarefa exige, com autorização por escrito e, sempre que possível, só para leitura.</li>
           <li><strong>Em nome da sua empresa.</strong> Acessos, automações e documentação ficam com você, e você pode retirar qualquer acesso quando quiser.</li>
@@ -34,7 +32,6 @@ const { pecas = false } = Astro.props;
           <li><strong>Ferramentas e local dos dados.</strong> <Pendente texto="[Quais ferramentas de IA usamos, onde os dados são processados e se podem ser usados para treinar modelos de terceiros: a confirmar antes de publicar.]" /></li>
           <li><strong>Na saída, nada fica preso.</strong> Automações, painéis e documentação continuam com a sua empresa. <Pendente texto="[Procedimento de devolução e exclusão de dados no fim do contrato: a confirmar.]" /></li>
         </ul>
-        </Recolhe>
       </div>
     </div>
     <div class="botoes">
@@ -42,7 +39,7 @@ const { pecas = false } = Astro.props;
     </div>
 
 <style>
-  .regras-titulo { margin-top: 3.5rem; }
+  .regras-titulo { margin-top: 0; }
   .regras-dados { margin-top: 2.5rem; }
   .regras-dados.grade-2 { margin-top: 3.5rem; }
   .regras { padding-left: 1.4rem; }

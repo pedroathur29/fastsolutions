@@ -2,6 +2,10 @@
 import Peca from '../Peca.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import { sinais } from '../../data/sinais.ts';
+
+// Quatro frases à vista, de temas diferentes; as outras abrem com um toque.
+const aVista = [0, 2, 3, 7];
+const grupos = [sinais.filter((_, i) => aVista.includes(i)), sinais.filter((_, i) => !aVista.includes(i))];
 ---
 <section class="secao" id="sinais" aria-labelledby="sinais-titulo">
   <div class="dentro">
@@ -11,15 +15,20 @@ import { sinais } from '../../data/sinais.ts';
       números todo mês, e sobra trabalho manual em sistemas que não conversam entre si.
     </p>
 
-    <ul class="sinais" data-animar>
-      {sinais.map(([tema, frase, mensagem], n) => (
-        <li class="sinal" style={`--i:${n}`}>
-          <span class="sinal__tema">{tema}</span>
-          <q class="sinal__frase">{frase}</q>
-          <BotaoWhats mensagem={mensagem} variante="texto">Isso acontece aqui</BotaoWhats>
-        </li>
-      ))}
-    </ul>
+    {grupos.map((grupo, g) => {
+      const lista = (
+        <ul class="sinais">
+          {grupo.map(([tema, frase, mensagem]) => (
+            <li class="sinal">
+              <span class="sinal__tema">{tema}</span>
+              <q class="sinal__frase">{frase}</q>
+              <BotaoWhats mensagem={mensagem} variante="texto">Isso acontece aqui</BotaoWhats>
+            </li>
+          ))}
+        </ul>
+      );
+      return g === 0 ? lista : <details class="abre"><summary>Ver mais {grupo.length} frases</summary>{lista}</details>;
+    })}
 
     <div class="custo">
       <h3>O custo que não aparece com esse nome</h3>
@@ -39,14 +48,15 @@ import { sinais } from '../../data/sinais.ts';
     padding: 0;
     margin: 2.5rem 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    column-gap: 2.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
     border-top: 1px solid var(--linha);
   }
   .sinal {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1.5rem 1.5rem 1.6rem 0;
+    gap: 0.4rem;
+    padding: 1.4rem 0 0.7rem;
     border-bottom: 1px solid var(--linha);
   }
   .sinal__tema { font-size: 0.85rem; font-weight: 600; color: var(--azul); }
@@ -58,13 +68,11 @@ import { sinais } from '../../data/sinais.ts';
     line-height: 1.45;
     quotes: '“' '”';
   }
+  .sinal :global(.botao--texto) { min-height: 44px; }
+  .abre .sinais { margin-top: 0; }
+  .abre { border-top: 0; }
   .custo {
     margin-top: 3.5rem;
   }
   .custo p { max-width: 46rem; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .sinais .sinal { transition: opacity 0.5s ease-out; transition-delay: calc(var(--i) * 0.06s); }
-    :global(.js) .sinais:not(:global(.visto)) .sinal { opacity: 0; }
-  }
 </style>

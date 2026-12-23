@@ -13,7 +13,7 @@ import Icone from '../Icone.astro';
       <Pendente texto="uma conversa de [duração da conversa], sem custo." />
       Você conta o que acontece hoje. O sócio-fundador diz se faz sentido seguir e por onde começar.
     </p>
-    <Peca nome="passos" recorte="0 50 1200 390" desenha />
+    <Peca nome="passos" recorte="40 50 1120 390" />
 
     <ol class="passos">
       <li class="passo passo--destaque">
@@ -51,10 +51,11 @@ import Icone from '../Icone.astro';
           <strong>Resultado:</strong> um executivo de finanças responde pelos números da sua empresa todo mês. Você
           decide com informação confiável e, se houver reestruturação, acompanha a economia no caixa e no resultado.
         </p>
-        <p>
-          <strong>O que inclui:</strong> caixa, planejamento, fechamento, apoio às decisões e prestação de contas a
-          sócios, conselho e bancos. <a href="#cfo">Detalhes mais abaixo.</a>
-        </p>
+        <details class="abre">
+          <summary>O que inclui</summary>
+          <p class="abre__corpo">Caixa, planejamento, fechamento, apoio às decisões e prestação de contas a sócios, conselho e bancos.</p>
+        </details>
+        <p class="passo__mais"><a href="#cfo">Detalhes mais abaixo.</a></p>
         <p class="passo__formato">
           <strong>Formato e preço:</strong>
           <Pendente texto="mensalidade em 3 níveis de dedicação · a partir de [preço mensal do CFO as a Service]" />
@@ -68,11 +69,13 @@ import Icone from '../Icone.astro';
           <strong>Objetivo:</strong> uma operação que custe menos: menos horas manuais, menos erros, menos multas e
           menos licenças pagas à toa. A economia é medida em reais contra o ponto de partida. Não prometemos número.
         </p>
-        <p>
-          <strong>O que inclui:</strong> mapear e medir o processo atual, redesenhar, ajustar sistemas ou ajudar você
+        <details class="abre">
+          <summary>O que inclui</summary>
+          <p class="abre__corpo">Mapear e medir o processo atual, redesenhar, ajustar sistemas ou ajudar você
           a escolher um novo, automatizar com IA, treinar a equipe e medir a economia. Vale para a empresa inteira, não
-          só para o financeiro. <a href="#reestruturacao">Detalhes mais abaixo.</a>
-        </p>
+          só para o financeiro.</p>
+        </details>
+        <p class="passo__mais"><a href="#reestruturacao">Detalhes mais abaixo.</a></p>
         <p class="passo__formato">
           <strong>Formato e preço:</strong>
           <Pendente texto="projeto com escopo e preço fechados depois do diagnóstico · começa por um piloto em um processo, em até [prazo do piloto] · [forma de pagamento a decidir, por exemplo por etapa entregue]" />
@@ -81,16 +84,16 @@ import Icone from '../Icone.astro';
     </ol>
     <p class="nota">Os passos 2 e 3 podem andar juntos ou separados. Você decide depois do diagnóstico.</p>
 
-    <div class="porque">
-      <h3>Por que um CFO que também reestrutura</h3>
-      <p>
+    <details class="porque abre">
+      <summary>Por que um CFO que também reestrutura</summary>
+      <p class="abre__corpo">
         No mercado, essas duas coisas costumam vir separadas. Em geral, quem organiza os números mostra onde está o
         custo, mas não mexe no processo. E quem instala automação mexe no processo, mas não responde pelo resultado no
         caixa. Na Fast Solutions, quem responde pelos números também redesenha o processo, recomenda o sistema e mede a
         economia. A automação nasce de uma conta financeira e, com o CFO as a Service, quem fez a conta acompanha a
         economia todo mês.
       </p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -100,16 +103,19 @@ import Icone from '../Icone.astro';
     padding: 0;
     margin: 2.5rem 0 1rem;
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
   }
   .passo {
     background: var(--branco);
-    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.5rem;
     border-top: 6px solid var(--marinho);
   }
-  .passo--destaque { grid-row: span 2; }
+  .passo--destaque { border-top-color: var(--azul); }
+  .passo__mais { margin: 0.6rem 0 1rem; }
+  .passo__mais a { display: inline-block; padding-block: 0.6rem; }
   .passo__topo { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.9rem; }
   .passo__num {
     display: inline-block;
@@ -120,20 +126,20 @@ import Icone from '../Icone.astro';
     padding: 0.2rem 0.6rem;
   }
   .passo__formato {
+    margin-top: auto;
     border-top: 1px solid var(--linha);
     padding-top: 1rem;
     font-size: 0.95rem;
   }
   .porque {
-    margin-top: 3rem;
+    margin-top: 2rem;
     background: var(--marinho);
     color: #dbe2ec;
-    padding: clamp(1.75rem, 4vw, 3rem);
+    padding: 0.35rem clamp(1.25rem, 3vw, 2rem);
   }
-  .porque h3 { color: var(--branco); }
+  .porque summary, .porque summary::after { color: var(--branco); }
   .porque p { max-width: 50rem; margin: 0; }
-  @media (max-width: 860px) {
+  @media (max-width: 1000px) {
     .passos { grid-template-columns: 1fr; }
-    .passo--destaque { grid-row: auto; }
   }
 </style>

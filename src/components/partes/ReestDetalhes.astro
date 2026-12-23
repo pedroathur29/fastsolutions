@@ -76,8 +76,6 @@ const exemplo = [
     </Recolhe>
     <p class:list={{ medimos: pecas }}>No CFO as a Service, você vê todo mês a economia realizada contra a projetada. <strong>Não prometemos número. Medimos.</strong></p>
 
-    {pecas && <div class="quadros">{quadros.map(([recorte, descricao]) => <Peca nome="numeros" recorte={recorte} descricao={descricao} />)}</div>}
-
     <div class="exemplo">
       <details class="abre">
       <summary>Exemplo fictício de antes e depois</summary>
@@ -87,7 +85,7 @@ const exemplo = [
         caso de cliente nem promessa de resultado.
       </p>
       <p><strong>Empresa do exemplo:</strong> distribuidora fictícia com 40 funcionários. Custo-hora completo usado na conta: R$ 50.</p>
-      {pecas ? <Fragment><Peca nome="horas" recorte="60 18 1080 690" /><Peca nome="cascata" recorte="60 18 1080 670" /></Fragment> : (
+      {pecas ? <Fragment><div class="quadros">{quadros.map(([recorte, descricao]) => <Peca nome="numeros" recorte={recorte} descricao={descricao} />)}</div><Peca nome="horas" recorte="60 18 1080 690" /><Peca nome="cascata" recorte="60 18 1080 670" /></Fragment> : (
       <div class="barras" data-animar>
         {horas.map(([nome, antes, depois]) => (
           <div class="barras__item">
@@ -137,12 +135,14 @@ const exemplo = [
       </details>
     </div>
 
-    <p class="origem">
+    {!pecas && <p class="origem">
       <strong>De onde vem esse método:</strong> na trajetória como executivo, nas empresas em que atuou, o
       sócio-fundador liderou implantações de ERP (sistema de gestão), de faturamento e CRM (gestão de clientes) e de uma
       plataforma de compras, além de uma revisão de negócio com mais de 50 iniciativas de automação de processos.
-    </p>
-    <BotaoWhats mensagem={site.mensagens.reestruturacao}>Quero reduzir custos com IA</BotaoWhats>
+    </p>}
+    {pecas
+      ? <div class="botoes"><BotaoWhats mensagem={site.mensagens.reestruturacao}>Quero reduzir custos com IA</BotaoWhats></div>
+      : <BotaoWhats mensagem={site.mensagens.reestruturacao}>Quero reduzir custos com IA</BotaoWhats>}
 
 <style>
   .sub { margin-top: 3.5rem; }
@@ -160,7 +160,7 @@ const exemplo = [
   .medimos { margin-top: 2rem; }
   .quadros { margin-top: 2.5rem; display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .quadros :global(.figura) { margin: 0; }
-  @media (max-width: 760px) { .quadros { grid-template-columns: minmax(0, 26rem); } }
+  @media (max-width: 1000px) { .quadros { grid-template-columns: minmax(0, 26rem); } }
   .exemplo {
     margin-top: 2.5rem;
     background: var(--branco);
@@ -170,5 +170,6 @@ const exemplo = [
   .exemplo .aviso { background: var(--pendente); border-left-color: var(--marinho); }
   .exemplo .tabela { font-size: 0.9rem; }
   .exemplo .tabela-moldura { margin-bottom: 2rem; }
+  @media (max-width: 1000px) { .exemplo :global(.figura--dupla) { margin-inline: calc(-1 * clamp(1.25rem, 3vw, 2rem)); } }
   .origem { margin-top: 2.5rem; }
 </style>
