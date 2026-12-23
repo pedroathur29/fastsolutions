@@ -1,6 +1,6 @@
 ---
 import { caminho } from '../../lib/caminho.ts';
-import { site } from '../../data/site.ts';
+import { inicioDe } from '../../lib/inicio.ts';
 import Peca from '../Peca.astro';
 
 ---
@@ -17,7 +17,7 @@ import Peca from '../Peca.astro';
     <Peca nome="fluxo" recorte="40 20 1120 620" />
 
     <div class="botoes">
-      <a class="botao botao--secundario" href={caminho(`${site.inicioNovo}ia-e-seguranca/`)}>Ver as regras e como cuidamos dos seus dados</a>
+      <a class="botao botao--secundario" href={caminho(`${inicioDe(Astro.url)}ia-e-seguranca/`)}>Ver as regras e como cuidamos dos seus dados</a>
     </div>
   </div>
 </section>

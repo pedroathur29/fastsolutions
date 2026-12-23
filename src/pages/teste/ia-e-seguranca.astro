@@ -4,9 +4,9 @@ import Base from '../../layouts/Base.astro';
 import Voltar from '../../components/Voltar.astro';
 import Tarefas from '../../components/guia/Tarefas.astro';
 import RegrasDados from '../../components/partes/RegrasDados.astro';
-import { site } from '../../data/site.ts';
+import { inicioDe } from '../../lib/inicio.ts';
 ---
-<Base guia titulo="IA e segurança (teste) | Fast Solutions" secoesEm={site.inicioNovo}>
+<Base guia titulo="IA e segurança (teste) | Fast Solutions" secoesEm={inicioDe(Astro.url)}>
   <section class="secao" aria-labelledby="ia-titulo">
     <div class="dentro">
       <Voltar ancora="#ia" />

@@ -1,5 +1,6 @@
 ---
 import { caminho } from '../lib/caminho.ts';
+import { inicioDe } from '../lib/inicio.ts';
 import { site } from '../data/site.ts';
 import { linkWhats } from '../lib/whatsapp.ts';
 import Pendente from './Pendente.astro';
@@ -18,7 +19,7 @@ const { guia = false } = Astro.props;
       <Pendente texto="[e-mail]" /> · WhatsApp
       <a href={linkWhats(site.mensagens.final)} target="_blank" rel="noopener">{site.numeroFormatado}</a> ·
       {guia
-        ? <Fragment><Pendente texto="[LinkedIn da empresa]" /> · <a href={caminho(`${site.inicioNovo}politica-de-privacidade/`)}>Política de Privacidade</a></Fragment>
+        ? <Fragment><Pendente texto="[LinkedIn da empresa]" /> · <a href={caminho(`${inicioDe(Astro.url)}politica-de-privacidade/`)}>Política de Privacidade</a></Fragment>
         : <Pendente texto="[LinkedIn da empresa] · [Política de Privacidade]" />}
     </p>
     <p class="rodape__legal">

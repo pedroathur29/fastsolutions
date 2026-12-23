@@ -1,0 +1,250 @@
+---
+// Camada de movimento da amostra, por cima da mesma página de teste. Não muda texto, imagem nem posição.
+// Cada desenho se monta uma vez, na ordem em que se lê. Sem JavaScript, ou com "reduzir movimento", tudo já aparece pronto.
+// O estilo vem de ImersaoEstilo.astro, no começo da página. É "inline" para não pesar nas outras páginas.
+---
+<script is:inline data-imersao>
+  (function () {
+    var todos = function (s, em) { return Array.prototype.slice.call((em || document).querySelectorAll(s)); };
+
+    // 1. O menu mostra em que seção a pessoa está.
+    var itens = todos('.topo nav a');
+    if ('IntersectionObserver' in window) {
+      var onde = new IntersectionObserver(function (vistos) {
+        vistos.forEach(function (v) {
+          itens.forEach(function (a) {
+            if (a.hash !== '#' + v.target.id || a.pathname !== location.pathname) return;
+            if (v.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-45% 0px -54% 0px' });
+      todos('main section[id]').forEach(function (s) { onde.observe(s); });
+    }
+
+    // 2. Iceberg: apontar ou tocar numa camada destaca o custo dela, e o contrário também.
+    todos('.figura--iceberg svg').forEach(function (svg) {
+      var camadas = todos('g[clip-path] rect', svg);
+      var nomes = todos('text[fill="#0F1E36"]', svg);
+      if (camadas.length !== nomes.length) return;
+      svg.classList.add('camadas');
+      function apontar(e) {
+        var n = camadas.indexOf(e.target);
+        if (n < 0) n = nomes.indexOf(e.target.closest('text'));
+        svg.classList.toggle('camadas--uma', n >= 0);
+        camadas.concat(nomes).forEach(function (el, i) { el.classList.toggle('foco', n >= 0 && i % camadas.length === n); });
+      }
+      svg.addEventListener('pointerover', apontar);
+      svg.addEventListener('pointerdown', apontar);
+      svg.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') apontar({ target: svg }); });
+    });
+
+    var parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (parado) return;
+
+    // 3. O painel do topo acompanha o ponteiro, bem de leve e sem solavanco: a cada quadro ele anda uma parte do caminho.
+    var caixa = document.querySelector('.hero__caixa'), painel = document.querySelector('.hero__painel .figura');
+    if (caixa && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var alvo = [0, 0], agora = [0, 0], antes = 0;
+      var passo = function (t) {
+        var parte = 1 - Math.exp(-(antes ? Math.min(t - antes, 50) : 16) / 140);
+        antes = t;
+        agora = agora.map(function (v, i) { return v + (alvo[i] - v) * parte; });
+        var chegou = Math.abs(alvo[0] - agora[0]) + Math.abs(alvo[1] - agora[1]) < 0.01;
+        // Parado no centro não há transformação nenhuma, para o texto do painel ficar nítido.
+        painel.style.transform = chegou && !alvo[0] && !alvo[1] ? '' : 'perspective(75rem) rotateX(' + agora[1] + 'deg) rotateY(' + agora[0] + 'deg)';
+        if (chegou) antes = 0; else requestAnimationFrame(passo);
+      };
+      var virar = function (x, y) { var dormia = !antes; alvo = [x, y]; if (dormia) { antes = performance.now(); requestAnimationFrame(passo); } };
+      caixa.addEventListener('pointermove', function (e) {
+        var r = caixa.getBoundingClientRect();
+        virar(((e.clientX - r.left) / r.width - 0.5) * 4, (0.5 - (e.clientY - r.top) / r.height) * 3);
+      }, { passive: true });
+      caixa.addEventListener('pointerleave', function () { virar(0, 0); });
+    }
+
+    // 4. Desenhos que se montam.
+    if (!Element.prototype.animate || !('IntersectionObserver' in window)) return;
+    var suave = 'cubic-bezier(0.22, 0.7, 0.2, 1)';
+    var gestos = {
+      // Os nomes ficam visíveis, claros, antes da vez deles: o desenho nunca some por inteiro.
+      acende: function () { return [{ opacity: 0.3 }, { opacity: 1 }]; },
+      surge: function () { return [{ opacity: 0 }, { opacity: 1 }]; },
+      salta: function () { return [{ opacity: 0, transform: 'scale(0.5)' }, { opacity: 1, transform: 'none' }]; },
+      sobe: function () { return [{ opacity: 0, transform: 'translateY(0.8rem)' }, { opacity: 1, transform: 'none' }]; },
+      // Aparece da esquerda para a direita, como quem lê.
+      revela: function () { return [{ clipPath: 'inset(-8% 100% -8% -1%)' }, { clipPath: 'inset(-8% -1% -8% -1%)' }]; },
+      cresceX: function () { return [{ transform: 'scaleX(0)' }, { transform: 'none' }]; },
+      cresceY: function () { return [{ transform: 'scaleY(0)' }, { transform: 'none' }]; },
+      traca: function (el) {
+        // Alguns traços têm espessura fixa na tela; neles o comprimento também é medido na tela.
+        var l = el.getTotalLength() * (el.getAttribute('vector-effect') ? el.getScreenCTM().a : 1) + 1;
+        return [{ strokeDasharray: l + ' ' + l, strokeDashoffset: l }, { strokeDasharray: l + ' ' + l, strokeDashoffset: 0 }];
+      },
+    };
+    var origem = { cresceX: 'left', cresceY: 'bottom', salta: 'center' };
+
+    // O que cada parte de cada desenho faz: [gesto, espera em ms, duração em ms, origem].
+    var receitas = {
+      painel: function (p) {
+        if (p.tag === 'polyline') return p.traco === '#0F1E36' ? ['traca', 200, 700] : ['revela', 850, 1000];
+        if (p.tag === 'polygon') return ['revela', 850, 1000];
+        if (p.tag === 'circle') return ['salta', p.cor === '#0F1E36' ? 750 : 1600, 300];
+        if (p.tag === 'rect' && p.a === 10) return ['cresceX', 400, 700];
+      },
+      iceberg: function (p) {
+        if (p.recorte) return p.tag === 'rect' ? ['desce'] : ['surge', 700, 500];
+        if (p.tag === 'polygon') return ['traca', 0, 1100];
+        if (p.tag === 'line') return ['traca', p.traco === '#2D5BE3' ? 0 : 250, 600];
+        if (p.tag === 'text') return ['acende', 350, 450];
+        if (p.tag === 'rect' && p.a < 20) return ['salta', 200, 300];
+      },
+      passos: function (p) {
+        if (p.tag === 'line' || p.tag === 'polyline') return ['traca', p.traco === '#2D5BE3' ? 500 : 0, 900];
+        if (p.tag === 'polygon') return ['surge', 350, 300];
+        if (p.tag === 'rect') return ['salta', 150, 400];
+      },
+      comparativo: function (p) {
+        if (p.tag === 'rect' && p.cor === '#0F1E36') return ['cresceY', 0, 800, 'top'];
+        if (p.tag === 'rect' && p.cor === '#2D5BE3') return ['cresceX', 0, 500];
+      },
+      metodo: function (p) {
+        if (p.tag === 'path') return ['traca', 900, 900];
+        if (p.tag === 'polyline') return ['traca', 0, 1100];
+        if (p.tag === 'polygon') return ['surge', 500, 300];
+        if (p.tag === 'rect' && p.a === 14) return ['salta', 150, 400];
+      },
+      numeros: function (p) {
+        if (p.tag === 'polyline') return ['surge', 500, 300];
+        if (p.tag === 'line' && p.grupo) return ['traca', 200, 450];
+      },
+      horas: function (p) {
+        if (p.tag === 'rect' && p.a > 19 && p.a !== 24) return ['cresceX', p.cor === '#2D5BE3' ? 350 : 0, 600];
+      },
+      cascata: function (p, larga) {
+        if (p.tag === 'rect' && (larga ? p.l === 110 : p.a === 22)) return [larga ? 'cresceY' : 'cresceX', 0, 500];
+        if (p.tag === 'line' && p.tracejado) return ['surge', 400, 300];
+      },
+      escada: function (p, larga) {
+        if (p.tag !== 'rect' || p.l > 270 || p.l < 80) return;
+        return p.cor === '#E9EDF2' ? [larga ? 'cresceY' : 'cresceX', 0, 600] : ['surge', 350, 300];
+      },
+      fluxo: function (p) {
+        if (p.tag === 'line' || p.tag === 'polyline') return ['traca', 150, 400];
+        if (p.tag === 'polygon') return ['surge', 450, 250];
+        if (p.tag === 'circle') return ['salta', 300, 300];
+        if (p.tag === 'rect' && p.a < 4) return ['cresceX', 0, 500];
+      },
+      regras: function (p) { if (p.tag === 'line') return ['traca', 0, 600]; },
+    };
+    receitas.relatorio = receitas.painel;
+    // Desenhos largos contam a história da esquerda para a direita; os altos, de cima para baixo.
+    var deitados = ['passos', 'metodo', 'cascata', 'escada'];
+
+    var grupos = todos('.figura > div').map(function (d) {
+      return { el: d, svg: d.firstElementChild, nome: d.parentElement.className.match(/figura--(\w+)/)[1], larga: d.className === 'figura__larga' };
+    });
+    todos('main .titulo-secao, main .hero__selos ul, main .numeros').forEach(function (el) { grupos.push({ el: el }); });
+
+    // As seis camadas do iceberg fazem uma descida só, que começa rápida e termina suave, sem frear em cada camada.
+    var DESCIDA = 1000;
+    function quando(parte) { return (1 - Math.sqrt(1 - parte)) * DESCIDA; }
+
+    // Primeiro mede tudo, depois mexe: alternar as duas coisas é o que faz o navegador engasgar.
+    function preparar(g) {
+      var base = g.el.getBoundingClientRect(), planos = [];
+      if (!g.svg) {
+        if (g.el.tagName === 'UL') todos('li', g.el).forEach(function (li, i) { planos.push({ el: li, r: ['sobe', 0, 500], vez: i * 0.09, y: li.getBoundingClientRect().top - base.top }); });
+        else planos.push({ el: g.el, r: ['revela', 0, 750], vez: 0, y: 0 });
+      }
+      var receita = g.svg && receitas[g.nome], camada = 0;
+      if (receita) todos('rect, line, polyline, polygon, path, circle, text', g.svg).forEach(function (el) {
+        if (el.closest('defs')) return;
+        var n = function (a) { return Number(el.getAttribute(a)); };
+        var p = {
+          tag: el.tagName, a: n('height'), l: n('width'), cor: el.getAttribute('fill'), traco: el.getAttribute('stroke'),
+          recorte: !!el.closest('g[clip-path]'), grupo: el.parentNode !== g.svg, tracejado: el.hasAttribute('stroke-dasharray'),
+        };
+        // O fundo do desenho fica parado.
+        if (p.tag === 'rect' && !n('x') && !n('y') && p.cor === '#FFFFFF') return;
+        var r = receita(p, g.larga);
+        if (!r || (r[0] === 'traca' && p.tracejado)) return;
+        var c = el.getBoundingClientRect(), x = (c.left - base.left) / base.width, y = (c.top - base.top) / base.height;
+        var vez = g.larga && deitados.indexOf(g.nome) >= 0 ? x : y;
+        // No fluxo, a IA vai para a direita, a pessoa recebe e devolve para a esquerda.
+        if (g.nome === 'fluxo' && g.larga) vez = y > 0.8 ? 1.2 : y < 0.42 && x < 0.7 ? x * 0.7 : x > 0.7 ? 0.6 : 0.7 + (0.7 - x) * 0.6;
+        // O painel do topo termina de subir antes de o gráfico se desenhar.
+        if (g.nome === 'painel') r[1] += 450;
+        if (r[0] === 'desce') {
+          var de = quando(camada / 6), ate = quando(++camada / 6);
+          r = ['cresceY', de, ate - de, 'top', 'linear'];
+          vez = 0;
+        }
+        planos.push({ el: el, r: r, vez: vez, y: r[4] ? 0 : c.top - base.top });
+      });
+      planos.forEach(function (i) { i.quadros = gestos[i.r[0]](i.el); });
+      // Desenho que cabe na tela toca de uma vez, numa sequência só. O que não cabe vai tocando conforme aparece.
+      var inteiro = base.height < window.innerHeight * 0.95;
+      var chegada = inteiro ? Math.min(base.height * 0.3, window.innerHeight * 0.25) : 0;
+      return planos.map(function (i) {
+        var o = i.r[3] || origem[i.r[0]];
+        if (o) { i.el.style.transformOrigin = o; if (g.svg) i.el.style.transformBox = 'fill-box'; }
+        var anim = i.el.animate(i.quadros, { duration: i.r[2], easing: i.r[4] || suave, fill: 'both' });
+        anim.pause();
+        // No fim, o elemento volta a ser exatamente o original.
+        anim.onfinish = function () { anim.cancel(); i.el.style.transformOrigin = i.el.style.transformBox = ''; };
+        return { anim: anim, espera: i.r[1], vez: i.vez, y: g.svg && inteiro ? chegada : i.y };
+      });
+    }
+
+    function tocar(lista) {
+      if (!lista.length) return;
+      var primeira = Math.min.apply(null, lista.map(function (i) { return i.vez; }));
+      lista.forEach(function (i) {
+        i.anim.effect.updateTiming({ delay: i.espera + (i.vez - primeira) * 900 });
+        i.anim.play();
+      });
+    }
+
+    // Só o que está perto da tela é acompanhado, e cada desenho é medido uma vez por quadro.
+    var marcado = false, perto = [];
+    function olhar() {
+      marcado = false;
+      var alto = window.innerHeight, medidas = perto.map(function (g) { return g.el.getBoundingClientRect(); });
+      perto = perto.filter(function (g, n) {
+        var r = medidas[n], agora = [];
+        // Fechado ou da outra versão (celular ou computador): espera.
+        if (!r.width) return true;
+        g.lista = g.lista.filter(function (i) {
+          // Já passou: fica pronto, sem animar.
+          if (r.bottom < 0) { i.anim.finish(); return false; }
+          if (r.top + i.y > alto * 0.88) return true;
+          agora.push(i);
+          return false;
+        });
+        tocar(agora);
+        return g.lista.length > 0;
+      });
+    }
+    function marcar() { if (!marcado && perto.length) { marcado = true; requestAnimationFrame(olhar); } }
+    addEventListener('scroll', marcar, { passive: true });
+    addEventListener('resize', marcar);
+    // No papel, tudo sai pronto.
+    addEventListener('beforeprint', function () {
+      perto.forEach(function (g) { g.lista.forEach(function (i) { i.anim.finish(); }); });
+      perto = [];
+      chegando.disconnect();
+    });
+    // Cada desenho é preparado pouco antes de aparecer.
+    var chegando = new IntersectionObserver(function (vistos) {
+      vistos.forEach(function (v) {
+        if (!v.isIntersecting) return;
+        chegando.unobserve(v.target);
+        var g = grupos.filter(function (g) { return g.el === v.target; })[0];
+        g.lista = preparar(g);
+        perto.push(g);
+      });
+      olhar();
+    }, { rootMargin: '0px 0px 60% 0px' });
+    grupos.forEach(function (g) { chegando.observe(g.el); });
+  })();
+</script>

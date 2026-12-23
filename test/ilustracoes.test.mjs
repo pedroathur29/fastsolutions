@@ -2,23 +2,21 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { construir } from './ajuda.mjs';
 
-let principal, amostra;
+let principal;
 before(() => {
   const { ler } = construir();
   principal = ler('index.html');
-  amostra = ler('amostra/index.html');
 });
 
 const ilustracoes = (html) =>
   [...html.matchAll(/<figure[^>]*class="ilustracao ilustracao--(\w+)[^>]*>/g)].map((m) => m[1]);
 
-test('as duas páginas têm ilustrações', () => {
+test('a página principal tem ilustrações', () => {
   assert.deepEqual(ilustracoes(principal).sort(), ['painel', 'setores']);
-  assert.deepEqual(ilustracoes(amostra), ['setores']);
 });
 
 test('cada desenho tem uma descrição para quem usa leitor de tela', () => {
-  for (const html of [principal, amostra]) {
+  for (const html of [principal]) {
     for (const [f] of html.matchAll(/<figure[^>]*class="ilustracao [\s\S]*?<\/figure>/g)) {
       assert.match(f, /role="img"[^>]*aria-label="[^"]{20,}"/);
     }
@@ -33,10 +31,8 @@ test('a página principal anima sinais, números e setores', () => {
 });
 
 test('os textos surgem ao rolar, sem ficar escondidos quando não há JavaScript', () => {
-  for (const html of [principal, amostra]) {
-    assert.match(html, /classList\.add\('surgir'\)/);
-    assert.doesNotMatch(html, /class="[^"]*\bsurgir\b/);
-  }
+  assert.match(principal, /classList\.add\('surgir'\)/);
+  assert.doesNotMatch(principal, /class="[^"]*\b(surgir|chega)\b/);
 });
 
 test('os quatro custos ocultos são cartões com ícone, sem moedas desenhadas', () => {
@@ -72,7 +68,7 @@ test('os títulos surgem com um movimento um pouco maior que o dos textos', asyn
   const texto = desloc(/\.surgir \{[^}]*translate: 0 ([\d.]+)rem/);
   const titulo = desloc(/\.surgir--titulo \{[^}]*translate: 0 ([\d.]+)rem/);
   assert.ok(titulo > texto && titulo <= 1.5, `${titulo} x ${texto}`);
-  for (const html of [principal, amostra]) assert.match(html, /surgir--titulo/);
+  assert.match(principal, /surgir--titulo/);
 });
 
 test('"Como funciona mês a mês" vira uma faixa de 4 fases numeradas, com o texto todo', () => {

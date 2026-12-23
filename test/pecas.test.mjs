@@ -67,8 +67,9 @@ test('o link compartilhado mostra a imagem da marca', () => {
   assert.ok(site.existe('compartilhar.png'));
 });
 
-test('a principal e a amostra não recebem as peças', () => {
-  for (const p of ['.', 'amostra']) assert.doesNotMatch(site.ler(`${p}/index.html`), /<figure[^>]*class="figura |<body[^>]*class="guia"/);
+test('a principal não recebe as peças', () => {
+  assert.doesNotMatch(principal, /<figure[^>]*class="figura /);
+  assert.doesNotMatch(principal, /<body[^>]*class="guia"/);
 });
 
 test('a página de teste fica fora dos buscadores e a principal não aponta para ela', () => {

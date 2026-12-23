@@ -3,9 +3,9 @@
 import Base from '../../layouts/Base.astro';
 import Voltar from '../../components/Voltar.astro';
 import CfoDetalhes from '../../components/partes/CfoDetalhes.astro';
-import { site } from '../../data/site.ts';
+import { inicioDe } from '../../lib/inicio.ts';
 ---
-<Base guia titulo="CFO as a Service em detalhe (teste) | Fast Solutions" secoesEm={site.inicioNovo}>
+<Base guia titulo="CFO as a Service em detalhe (teste) | Fast Solutions" secoesEm={inicioDe(Astro.url)}>
   <section class="secao" aria-labelledby="cfo-titulo">
     <div class="dentro">
       <Voltar ancora="#cfo" />

@@ -3,10 +3,11 @@
 import Base from '../../layouts/Base.astro';
 import Voltar from '../../components/Voltar.astro';
 import Pendente from '../../components/Pendente.astro';
+import { inicioDe } from '../../lib/inicio.ts';
 import { site } from '../../data/site.ts';
 import { linkWhats } from '../../lib/whatsapp.ts';
 ---
-<Base guia titulo="Política de Privacidade (rascunho) | Fast Solutions" secoesEm={site.inicioNovo}>
+<Base guia titulo="Política de Privacidade (rascunho) | Fast Solutions" secoesEm={inicioDe(Astro.url)}>
   <section class="secao" aria-labelledby="priv-titulo">
     <div class="dentro privacidade">
       <Voltar />

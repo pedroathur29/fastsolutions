@@ -1,8 +1,9 @@
 ---
 // Página de teste: o site com o pacote de imagens e o guia de estilo do fundador.
+// A amostra é esta mesma página, com o movimento de Imersao.astro.
 // Não aparece no menu da principal. Se for aprovada, vira a página principal.
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site.ts';
+import { inicioDe } from '../lib/inicio.ts';
 import Hero from '../components/guia/Hero.astro';
 import Sinais from '../components/guia/Sinais.astro';
 import Oferta from '../components/guia/Oferta.astro';
@@ -14,8 +15,9 @@ import QuemConduz from '../components/guia/QuemConduz.astro';
 import ParaQuem from '../components/guia/ParaQuem.astro';
 import Perguntas from '../components/secoes/Perguntas.astro';
 import ChamadaFinal from '../components/guia/ChamadaFinal.astro';
+const { titulo = 'Teste de visual | Fast Solutions' } = Astro.props;
 ---
-<Base guia titulo="Teste de visual | Fast Solutions" secoesEm={site.inicioNovo}>
+<Base guia titulo={titulo} secoesEm={inicioDe(Astro.url)}>
   <Hero />
   <Sinais />
   <Oferta />

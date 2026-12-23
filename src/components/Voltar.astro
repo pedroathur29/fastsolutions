@@ -1,10 +1,10 @@
 ---
 import { caminho } from '../lib/caminho.ts';
-import { site } from '../data/site.ts';
+import { inicioDe } from '../lib/inicio.ts';
 interface Props { ancora?: string }
 const { ancora = '' } = Astro.props;
 ---
-<p class="voltar"><a href={caminho(site.inicioNovo) + ancora}>Voltar para a página inicial</a></p>
+<p class="voltar"><a href={caminho(inicioDe(Astro.url)) + ancora}>Voltar para a página inicial</a></p>
 
 <style>
   .voltar { margin: 0 0 1.5rem; }

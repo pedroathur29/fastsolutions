@@ -1,0 +1,64 @@
+---
+// Estilo da camada de movimento da amostra. Fica no começo da página: assim a abertura não pisca
+// e o navegador aceita a passagem suave entre as páginas.
+---
+<style is:inline>
+  .topo__menu a { position: relative; }
+  .topo__menu a::after, .sinal::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--azul); transform: scaleX(0); transform-origin: left; }
+  .topo__menu a:is(:hover, [aria-current])::after, .sinal:is(:hover, :focus-within)::after { transform: none; }
+  .sinal { position: relative; }
+  .sinal::after { bottom: -1px; }
+
+  .camadas { cursor: default; }
+  .camadas :is(line, polygon, g[opacity]) { pointer-events: none; }
+  .camadas--uma g[clip-path] rect:not(.foco) { opacity: 0.35; }
+  .camadas--uma text[fill="#0F1E36"]:not(.foco) { opacity: 0.45; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .topo__menu a::after, .sinal::after { transition: transform 0.3s ease-out; }
+    .camadas :is(rect, text) { transition: opacity 0.2s; }
+    .botao { transition: background-color 0.15s, color 0.15s, border-color 0.15s, scale 0.15s; }
+    .botao:active { scale: 0.98; }
+
+    /* Abertura: o bloco marinho entra pela direita, o texto chega em sequência e o painel sobe. */
+    /* É uma cortina branca que recolhe: mover custa pouco, redesenhar o fundo a cada quadro custa caro. */
+    .hero__texto::after { content: ''; position: absolute; inset: 0 0 0 50%; background: var(--branco); transform: scaleX(0); transform-origin: left; pointer-events: none; animation: recolhe 0.8s cubic-bezier(0.22, 0.7, 0.2, 1) backwards; }
+    @media (max-width: 1000px) { .hero__texto::after { content: none; } }
+    .hero__caixa::before, .hero__caixa::after { transform-origin: left; animation: regua 1s ease-out 0.2s backwards; }
+    .hero__texto > * { animation: chega-texto 0.55s ease-out backwards; }
+    .hero__texto > :nth-child(3) { animation-delay: 0.1s; }
+    .hero__texto > :nth-child(4) { animation-delay: 0.2s; }
+    .hero__texto > :nth-child(5) { animation-delay: 0.3s; }
+    .hero__painel { animation: chega-painel 0.8s cubic-bezier(0.22, 0.7, 0.2, 1) 0.15s backwards; }
+    /* Quem já se desenha não sobe ao mesmo tempo: um movimento por vez. */
+    .figura > .chega, .titulo-secao.chega { animation: none; }
+
+    /* Os três passos chegam um depois do outro. */
+    .passo.chega:nth-child(2) { animation-delay: 0.1s; animation-fill-mode: backwards; }
+    .passo.chega:nth-child(3) { animation-delay: 0.2s; animation-fill-mode: backwards; }
+
+    /* Blocos expansíveis abrem e fecham com suavidade, onde o navegador permite. */
+    main { interpolate-size: allow-keywords; }
+    main details::details-content { height: 0; overflow: clip; transition: height 0.3s ease-out, content-visibility 0.3s allow-discrete; }
+    main details[open]::details-content { height: auto; }
+
+    /* Sem o atalho "animation" junto da linha do tempo: o navegador descartaria a regra. */
+    @supports (animation-timeline: view()) {
+      /* A régua do topo mostra quanto da página já foi lido. */
+      .topo::after { content: ''; position: absolute; inset: auto 0 -3px; height: 3px; background: var(--azul); transform-origin: left; animation-name: regua; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(root); }
+      /* As seções marinho se abrem até a largura toda conforme a pessoa entra nelas. */
+      /* Duas faixas brancas que saem pelos lados: a seção em si não é redesenhada durante a rolagem. */
+      main > .secao--escura { position: relative; overflow: clip; }
+      main > .secao--escura::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--branco) 7%, transparent 7% 93%, var(--branco) 93%); animation-name: abre-secao; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --secao; animation-range: entry 0% entry 60%; }
+      main > .secao--escura { view-timeline-name: --secao; }
+    }
+    /* Entre as páginas da amostra, uma passa para a outra sem piscar. */
+    @view-transition { navigation: auto; }
+    ::view-transition-group(root) { animation-duration: 0.25s; }
+  }
+  @keyframes recolhe { from { transform: none; } }
+  @keyframes regua { from { transform: scaleX(0); } }
+  @keyframes chega-texto { from { opacity: 0; translate: 0 1rem; } }
+  @keyframes chega-painel { from { opacity: 0; translate: 0 2.5rem; } }
+  @keyframes abre-secao { from { transform: none; } to { transform: scaleX(1.18); } }
+</style>

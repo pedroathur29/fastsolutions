@@ -2,6 +2,7 @@
 import RelatorioCfo from '../RelatorioCfo.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import { caminho } from '../../lib/caminho.ts';
+import { inicioDe } from '../../lib/inicio.ts';
 import { site } from '../../data/site.ts';
 import Peca from '../Peca.astro';
 ---
@@ -22,7 +23,7 @@ import Peca from '../Peca.astro';
     <RelatorioCfo />
 
     <div class="botoes">
-      <a class="botao botao--secundario" href={caminho(`${site.inicioNovo}cfo-as-a-service/`)}>Ver o CFO as a Service em detalhe</a>
+      <a class="botao botao--secundario" href={caminho(`${inicioDe(Astro.url)}cfo-as-a-service/`)}>Ver o CFO as a Service em detalhe</a>
       <BotaoWhats mensagem={site.mensagens.nivel}>Qual nível faz sentido para mim?</BotaoWhats>
     </div>
   </div>
