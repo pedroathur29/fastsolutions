@@ -1,0 +1,70 @@
+---
+import Peca from '../Peca.astro';
+import BotaoWhats from '../BotaoWhats.astro';
+import { sinais } from '../../data/sinais.ts';
+---
+<section class="secao" id="sinais" aria-labelledby="sinais-titulo">
+  <div class="dentro">
+    <h2 class="titulo-secao" id="sinais-titulo">Alguma destas frases é sua?</h2>
+    <p class="abertura">
+      Elas aparecem em empresas de todos os setores. Quase nunca é falta de esforço. Falta alguém sênior olhando os
+      números todo mês, e sobra trabalho manual em sistemas que não conversam entre si.
+    </p>
+
+    <ul class="sinais" data-animar>
+      {sinais.map(([tema, frase, mensagem], n) => (
+        <li class="sinal" style={`--i:${n}`}>
+          <span class="sinal__tema">{tema}</span>
+          <q class="sinal__frase">{frase}</q>
+          <BotaoWhats mensagem={mensagem} variante="texto">Isso acontece aqui</BotaoWhats>
+        </li>
+      ))}
+    </ul>
+
+    <div class="custo">
+      <h3>O custo que não aparece com esse nome</h3>
+      <Peca nome="iceberg" recorte="60 24 1080 730" />
+      <p>
+        Esse custo fica espalhado pela operação e quase nunca vira uma linha própria no DRE (o demonstrativo de
+        resultado da empresa).
+      </p>
+      <a class="botao botao--principal" href="#como-funciona">Quero saber quanto isso me custa</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sinais {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    border-top: 1px solid var(--linha);
+  }
+  .sinal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem 1.5rem 1.6rem 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .sinal__tema { font-size: 0.85rem; font-weight: 600; color: var(--azul); }
+  .sinal__frase {
+    flex: 1;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--marinho);
+    line-height: 1.45;
+    quotes: '“' '”';
+  }
+  .custo {
+    margin-top: 3.5rem;
+  }
+  .custo p { max-width: 46rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .sinais .sinal { transition: opacity 0.5s ease-out; transition-delay: calc(var(--i) * 0.06s); }
+    :global(.js) .sinais:not(:global(.visto)) .sinal { opacity: 0; }
+  }
+</style>

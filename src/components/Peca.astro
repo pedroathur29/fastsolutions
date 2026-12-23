@@ -1,0 +1,47 @@
+---
+// Um desenho do pacote de imagens: versão larga no computador e versão própria no celular.
+import { prepararPeca } from '../lib/peca.ts';
+
+interface Props {
+  nome: string;
+  // Parte do desenho que aparece no computador (viewBox), para tirar margens que sobram.
+  recorte?: string;
+  // As linhas aparecem da esquerda para a direita, como se fossem desenhadas.
+  desenha?: boolean;
+  // Quando informada, o desenho vira uma imagem única com esta descrição.
+  descricao?: string;
+}
+const { nome, recorte, desenha = false, descricao } = Astro.props;
+
+const arquivos = import.meta.glob<string>('../assets/pecas/*.svg', { query: '?raw', import: 'default', eager: true });
+const abrir = (n: string) => arquivos[`../assets/pecas/${n}.svg`];
+if (!abrir(nome)) throw new Error(`Desenho não encontrado: ${nome}`);
+const rotulo = descricao ?? abrir(nome).match(/aria-label="([^"]*)"/)?.[1] ?? '';
+// O texto do desenho continua legível para leitor de tela ("group"), a não ser que haja descrição própria.
+const nomear = (svg: string) => svg.replace(/^<svg[^>]*>/, (abre) =>
+  abre.replace(/\s(role|aria-label)="[^"]*"/g, '').replace('<svg', `<svg role="${descricao ? 'img' : 'group'}" aria-label="${rotulo}"`));
+const larga = nomear(prepararPeca(abrir(nome), nome, recorte));
+const celular = abrir(`${nome}-celular`) && nomear(prepararPeca(abrir(`${nome}-celular`), `${nome}-celular`));
+---
+<figure class:list={['figura', `figura--${nome}`, { 'figura--desenha': desenha, 'figura--dupla': celular }]} data-animar>
+  <div class="figura__larga" set:html={larga} />
+  {celular && <div class="figura__celular" set:html={celular} />}
+</figure>
+
+<style is:global>
+  .figura { margin: 2rem 0; }
+  .figura svg { display: block; width: 100%; height: auto; }
+  .figura__celular { display: none; max-width: 30rem; margin-inline: auto; }
+  @media (max-width: 860px) {
+    .figura--dupla .figura__larga { display: none; }
+    .figura__celular { display: block; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .figura > div { transition: opacity 0.5s ease-out, translate 0.5s ease-out, clip-path 0.9s ease-out; }
+    .js .figura:not(.visto) > div { opacity: 0; translate: 0 0.75rem; }
+    .js .figura--desenha > div { clip-path: inset(0); }
+    .js .figura--desenha:not(.visto) > .figura__larga { opacity: 1; translate: none; clip-path: inset(0 100% 0 0); }
+    .js .figura--desenha:not(.visto) > .figura__celular { opacity: 1; translate: none; clip-path: inset(0 0 100% 0); }
+  }
+  @media print { .figura > div { opacity: 1 !important; translate: none !important; clip-path: none !important; } }
+</style>

@@ -1,0 +1,24 @@
+---
+import CfoDetalhes from '../partes/CfoDetalhes.astro';
+import Peca from '../Peca.astro';
+---
+<section class="secao" id="cfo" aria-labelledby="cfo-titulo">
+  <div class="dentro">
+    <span class="chapeu">CFO as a Service</span>
+    <h2 class="titulo-secao" id="cfo-titulo">Liderança financeira sênior, por mês, na dedicação que a sua empresa precisa</h2>
+    <p class="abertura">
+      CFO é o diretor financeiro: o executivo que responde pelo caixa, pelo resultado e pelas decisões financeiras. No
+      CFO as a Service, você contrata essa função por mês, sem vínculo de emprego e sem processo seletivo. A dedicação
+      acompanha o momento da empresa.
+    </p>
+
+    <h3 class="sub">Formas de ter liderança financeira</h3>
+    <Peca nome="comparativo" recorte="60 30 1100 690" />
+
+    <CfoDetalhes pecas />
+  </div>
+</section>
+
+<style>
+  .sub { margin-top: 3rem; }
+</style>

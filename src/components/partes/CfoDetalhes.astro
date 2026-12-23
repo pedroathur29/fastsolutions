@@ -4,6 +4,14 @@ import { cobre } from '../../data/conteudo.ts';
 import BotaoWhats from '../BotaoWhats.astro';
 import Pendente from '../Pendente.astro';
 import { site } from '../../data/site.ts';
+import Recolhe from '../Recolhe.astro';
+import Icone from '../Icone.astro';
+import RelatorioCfo from '../RelatorioCfo.astro';
+
+// pecas: ícones e modelo de relatório do pacote de imagens (só na página principal).
+interface Props { pecas?: boolean }
+const { pecas = false } = Astro.props;
+const icones = ['caixa', 'planejamento', 'fechamento', 'aprovacao', 'relatorios', 'custos'];
 
 const niveis = ['Base', 'Gestão', 'Direção'];
 const linhas: [string, string[]][] = [
@@ -24,18 +32,26 @@ const linhas: [string, string[]][] = [
 ];
 ---
     <h3 class="sub">O que o serviço cobre</h3>
-    <p class="nota">O escopo abaixo é o do nível Direção. Os níveis Base e Gestão estão na tabela seguinte.</p>
+    <p class="nota">O escopo abaixo é o do nível Direção. Os níveis Base e Gestão estão {pecas ? 'em “Níveis de dedicação”, mais abaixo' : 'na tabela seguinte'}.</p>
     <div class="cobre">
-      {cobre.map(([tema, itens]) => (
+      {cobre.map(([tema, itens], i) => (
         <details class="abre">
-          <summary>{tema}</summary>
+          {pecas ? <summary><span class="cobre__tema"><Icone nome={icones[i]} />{tema}</span></summary> : <summary>{tema}</summary>}
           <ul class="lista abre__corpo">{itens.map((i) => <li>{i}</li>)}</ul>
         </details>
       ))}
     </div>
 
-    <div class="fora">
-      <h3>O que não está incluído</h3>
+    {pecas && (
+      <Fragment>
+        <h3 class="sub">O relatório que você recebe todo mês</h3>
+        <RelatorioCfo />
+      </Fragment>
+    )}
+
+    <div class:list={{ fora: !pecas, recolhidos: pecas }}>
+      <Recolhe titulo="O que não está incluído" recolhido={pecas}>
+      <h3 slot="titulo">O que não está incluído</h3>
       <ul class="lista">
         <li><strong>Contabilidade e obrigações fiscais.</strong> Trabalhamos junto com o seu contador.</li>
         <li><strong>Execução da rotina</strong> (lançar, pagar, conciliar linha por linha). Fica com a sua equipe ou com um BPO financeiro (empresa que terceiriza a rotina financeira), cada vez mais apoiada por automação.</li>
@@ -43,9 +59,11 @@ const linhas: [string, string[]][] = [
         <li><strong>Recomendação de investimentos.</strong></li>
         <li><strong>Parecer jurídico ou de auditoria.</strong></li>
       </ul>
+      </Recolhe>
     </div>
 
-    <h3 class="sub">Níveis de dedicação</h3>
+    <Recolhe titulo="Níveis de dedicação: Base, Gestão e Direção" recolhido={pecas}>
+    <h3 slot="titulo" class="sub">Níveis de dedicação</h3>
     <p>Cada nível inclui tudo do anterior.</p>
     <div class="tabela-moldura">
       <table class="tabela niveis">
@@ -66,7 +84,8 @@ const linhas: [string, string[]][] = [
       <strong>O que define o preço:</strong> dedicação, faturamento, número de empresas e de contas bancárias, volume de
       lançamentos e frequência de reuniões.
     </p>
-    <BotaoWhats mensagem={site.mensagens.nivel}>Qual nível faz sentido para mim?</BotaoWhats>
+    </Recolhe>
+    <div class:list={{ botoes: pecas }}><BotaoWhats mensagem={site.mensagens.nivel}>Qual nível faz sentido para mim?</BotaoWhats></div>
 
     <h3 class="sub">Como funciona mês a mês</h3>
     <ol class="fases" data-animar>
@@ -125,6 +144,8 @@ const linhas: [string, string[]][] = [
     align-items: start;
   }
   .cobre .abre { border-bottom: 1px solid var(--linha); border-top: 3px solid var(--marinho); margin-bottom: 1rem; }
+  .recolhidos { margin-top: 2.5rem; }
+  .cobre__tema { display: flex; align-items: center; gap: 0.75rem; }
   .fora {
     margin-top: 2.5rem;
     background: var(--nevoa);

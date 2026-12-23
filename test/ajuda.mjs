@@ -6,9 +6,11 @@ import { join } from 'node:path';
 const raiz = new URL('..', import.meta.url);
 
 // Monta o site numa pasta temporária e devolve funções para ler o resultado.
+// SITE_PRONTO: pasta com o site já montado, para rodar os arquivos de teste ao mesmo tempo (só vale sem opções).
 export function construir(env = {}) {
-  const saida = mkdtempSync(join(tmpdir(), 'fs-site-'));
-  execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--force'], {
+  const pronto = Object.keys(env).length === 0 && process.env.SITE_PRONTO;
+  const saida = pronto || mkdtempSync(join(tmpdir(), 'fs-site-'));
+  if (!pronto)   execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--force'], {
     cwd: raiz,
     env: { ...process.env, ...env, SAIDA: saida, ASTRO_TELEMETRY_DISABLED: '1' },
     stdio: 'pipe',

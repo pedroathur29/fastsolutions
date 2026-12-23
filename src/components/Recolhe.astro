@@ -1,0 +1,14 @@
+---
+// Bloco de texto que, na página principal, fica recolhido até alguém tocar no título.
+// Nas outras páginas (recolhido = false) aparece aberto, com o título que vier no espaço "titulo".
+interface Props { titulo: string; recolhido?: boolean }
+const { titulo, recolhido = false } = Astro.props;
+---
+{recolhido ? (
+  <details class="abre">
+    <summary>{titulo}</summary>
+    <div class="abre__corpo"><slot /></div>
+  </details>
+) : (
+  <Fragment><slot name="titulo" /><slot /></Fragment>
+)}

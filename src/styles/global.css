@@ -361,3 +361,12 @@ mark.pendente {
 }
 .abre[open] > summary::after { content: '−'; }
 .abre__corpo { padding-bottom: 1.25rem; }
+
+/* ---------- Guia de estilo: títulos em Montserrat, texto em Source Sans 3 ---------- */
+
+.guia main { font-family: 'Source Sans 3', var(--fonte); font-size: 1.125rem; line-height: 1.55; }
+.guia main :is(h1, h2, h3, h4, th, summary, .botao, .chapeu, .passo__num, .fase__num, .numeros strong) { font-family: var(--fonte); }
+.guia main h4 { font-size: 1.0625rem; }
+.secao--escura .abre > summary, .secao--escura .abre > summary::after { color: var(--branco); }
+.guia .hero .botao--secundario { color: var(--marinho); }
+.guia .hero .botao--secundario:hover { background: var(--marinho); color: var(--branco); border-color: var(--marinho); }

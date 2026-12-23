@@ -1,0 +1,49 @@
+---
+import RegrasDados from '../partes/RegrasDados.astro';
+import { tarefas } from '../../data/conteudo.ts';
+import Peca from '../Peca.astro';
+
+---
+<section class="secao secao--escura" id="ia" aria-labelledby="ia-titulo">
+  <div class="dentro">
+    <span class="chapeu">Finanças com IA</span>
+    <h2 class="titulo-secao" id="ia-titulo">A IA concilia, confere e alerta. Uma pessoa aprova. Todo número tem fonte.</h2>
+    <p class="abertura">
+      A IA não é o produto. O objetivo é uma operação que custe menos e erre menos, com o resultado medido. Em
+      linguagem simples, a IA aqui é um conjunto de automações que executam tarefas definidas dentro de um processo,
+      como ler um boleto e preencher o lançamento. Ela trabalha dentro de limites que você aprova.
+    </p>
+
+    <Peca nome="fluxo" />
+
+    <details class="abre tarefas">
+    <summary>O que a IA faz e o que uma pessoa faz, tarefa por tarefa</summary>
+    <div class="abre__corpo">
+    <div class="tabela-moldura">
+      <table class="tabela divisao">
+        <thead>
+          <tr><th scope="col">Tarefa</th><th scope="col">A IA faz</th><th scope="col">Uma pessoa faz</th></tr>
+        </thead>
+        <tbody>
+          {tarefas.map(([tarefa, ia, pessoa]) => (
+            <tr>
+              <th scope="row">{tarefa}</th>
+              <td data-rotulo="A IA faz">{ia}</td>
+              <td data-rotulo="Uma pessoa faz" class="divisao__pessoa">{pessoa}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Exemplos ilustrativos. As tarefas de cada empresa saem do diagnóstico.</p>
+    </div>
+    </details>
+
+    <RegrasDados pecas />
+  </div>
+</section>
+
+<style>
+  .divisao td, .divisao th { font-size: 0.92rem; }
+  .divisao__pessoa { background: #f3f6fa; color: var(--marinho); font-weight: 600; }
+</style>

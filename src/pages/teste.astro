@@ -1,142 +1,29 @@
 ---
-// TESTE de direção visual, inspirada no ritmo do loopsii.com: títulos grandes, blocos de cor e pouco texto.
-// Não aparece no menu da página principal.
+// Página de teste: o site com o pacote de imagens e o guia de estilo do fundador.
+// Não aparece no menu da principal. Se for aprovada, vira a página principal.
 import Base from '../layouts/Base.astro';
-import BotaoWhats from '../components/BotaoWhats.astro';
-import Mosaico from '../components/teste/Mosaico.astro';
-import Frases from '../components/teste/Frases.astro';
-import Cartoes from '../components/teste/Cartoes.astro';
-import Orbita from '../components/teste/Orbita.astro';
-import Etapas from '../components/teste/Etapas.astro';
-import Passagem from '../components/teste/Passagem.astro';
-import Entrega from '../components/teste/Entrega.astro';
-import Fim from '../components/teste/Fim.astro';
-import Efeitos from '../components/teste/Efeitos.astro';
-import CfoDetalhes from '../components/partes/CfoDetalhes.astro';
-import ReestDetalhes from '../components/partes/ReestDetalhes.astro';
-import RegrasDados from '../components/partes/RegrasDados.astro';
-import Conciliacao from '../components/demos/Conciliacao.astro';
+import Hero from '../components/guia/Hero.astro';
+import Sinais from '../components/guia/Sinais.astro';
+import Oferta from '../components/guia/Oferta.astro';
+import Cfo from '../components/guia/Cfo.astro';
+import Reestruturacao from '../components/guia/Reestruturacao.astro';
+import ComoIA from '../components/guia/ComoIA.astro';
 import Trajetoria from '../components/secoes/Trajetoria.astro';
 import QuemConduz from '../components/secoes/QuemConduz.astro';
-import ParaQuem from '../components/secoes/ParaQuem.astro';
+import ParaQuem from '../components/guia/ParaQuem.astro';
 import Perguntas from '../components/secoes/Perguntas.astro';
-import { site } from '../data/site.ts';
-
-const menu = [
-  { rotulo: 'CFO as a Service', href: '/#cfo' },
-  { rotulo: 'Como funciona', href: '/#como-funciona' },
-  { rotulo: 'Como a IA entra', href: '/#ia' },
-  { rotulo: 'Trajetória', href: '/#trajetoria' },
-  { rotulo: 'Perguntas', href: '/#perguntas' },
-];
+import ChamadaFinal from '../components/guia/ChamadaFinal.astro';
 ---
-<Base titulo="Teste de visual | Fast Solutions" secoesEm="/teste/" itensMenu={menu}>
-  <section class="abre-pagina" aria-labelledby="hero-titulo">
-    <div class="abre-pagina__texto">
-      <h1 id="hero-titulo">Um CFO para a sua empresa, com IA para reduzir custos.</h1>
-      <div>
-        <p>
-          Um executivo de finanças com mais de 20 anos lidera o caixa, o planejamento, o fechamento e as decisões, sem
-          você contratar um diretor financeiro em tempo integral. O primeiro passo é um diagnóstico de preço fixo.
-        </p>
-        <BotaoWhats mensagem={site.mensagens.hero}>Falar no WhatsApp</BotaoWhats>
-      </div>
-    </div>
-    <Mosaico />
-  </section>
-  <div id="visual">
-    <Orbita />
-    <Frases />
-    <Cartoes />
-    <section class="secao" id="servico" aria-label="O que o CFO as a Service inclui">
-      <div class="dentro"><CfoDetalhes /></div>
-    </section>
-    <section class="secao secao--nevoa" id="reestruturacao" aria-labelledby="reest-titulo">
-      <div class="dentro cabeca">
-        <h2 class="titulo-secao" id="reest-titulo">Menos trabalho manual, menos erro, menos licença paga à toa. Com a economia medida em reais.</h2>
-        <p class="abertura">
-      Muitas empresas pagam por trabalho que a IA já pode fazer: digitar, copiar e conferir linha por linha. A
-      reestruturação ataca esse custo na empresa inteira, não só no financeiro. Quem desenha a mudança é um executivo de
-      finanças. Por isso cada automação nasce de uma conta: quanto o processo custa hoje e quanto deve custar depois. A
-      medição mostra o número real.
-    </p>
-      </div>
-      <Etapas />
-      <div class="dentro">
-        <p><strong>Você recebe:</strong> o processo redesenhado, as automações documentadas, a equipe treinada e os acessos em nome da sua empresa.</p>
-        <ReestDetalhes />
-      </div>
-    </section>
-    <Passagem />
-    <section class="secao secao--escura" id="ia" aria-labelledby="ia-titulo">
-      <div class="dentro">
-        <div class="cabeca cabeca--tela">
-          <div>
-            <h2 class="titulo-secao" id="ia-titulo">A IA concilia, confere e alerta. Uma pessoa aprova. Todo número tem fonte.</h2>
-            <p class="abertura">
-      A IA não é o produto. O objetivo é uma operação que custe menos e erre menos, com o resultado medido. Em
-      linguagem simples, a IA aqui é um conjunto de automações que executam tarefas definidas dentro de um processo,
-      como ler um boleto e preencher o lançamento. Ela trabalha dentro de limites que você aprova.
-    </p>
-          </div>
-          <Conciliacao />
-        </div>
-        <Entrega />
-        <RegrasDados />
-      </div>
-    </section>
-    <Trajetoria />
-    <QuemConduz />
-    <ParaQuem />
-    <Perguntas />
-    <Fim />
-  </div>
-  <Efeitos />
+<Base guia titulo="Teste de visual | Fast Solutions" secoesEm="/teste/">
+  <Hero />
+  <Sinais />
+  <Oferta />
+  <Cfo />
+  <Reestruturacao />
+  <ComoIA />
+  <Trajetoria />
+  <QuemConduz />
+  <ParaQuem />
+  <Perguntas />
+  <ChamadaFinal />
 </Base>
-
-<style>
-  .abre-pagina { background: var(--nevoa); }
-  .abre-pagina__texto {
-    width: min(100% - 2.5rem, 80rem);
-    margin-inline: auto;
-    padding-block: clamp(2rem, 4.5vw, 3.75rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-    gap: 2rem clamp(2rem, 5vw, 5rem);
-    align-items: end;
-  }
-  h1 { font-size: clamp(2.3rem, 5.6vw, 4.7rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; margin: 0; }
-  p { font-size: 1.05rem; margin-bottom: 1.25rem; }
-  @media (max-width: 860px) { .abre-pagina__texto { grid-template-columns: minmax(0, 1fr); } }
-  .cabeca { margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .cabeca--tela { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
-  @media (max-width: 860px) { .cabeca--tela { grid-template-columns: minmax(0, 1fr); } }
-</style>
-
-<style is:global>
-  /* As seções reaproveitadas da página principal ganham aqui os títulos grandes e a largura do teste. */
-  #visual .dentro { width: min(100% - 2.5rem, 80rem); }
-  #visual .secao { padding-block: clamp(4rem, 9vw, 7.5rem); }
-  #visual .chapeu { display: none; }
-  #visual .titulo-secao {
-    display: block; border: 0; padding: 0; margin-bottom: 1.5rem; max-width: 15em;
-    font-size: clamp(1.9rem, 4.4vw, 3.4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.06;
-  }
-  #visual .sub { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; letter-spacing: -0.025em; }
-  #servico .dentro > .sub:first-child { margin-top: 0; }
-  #visual .para-quem .titulo-secao { font-size: clamp(1.6rem, 3vw, 2.4rem); }
-  #visual .numeros { gap: 1rem; border: 0; }
-  #visual .numeros li { border: 0; padding: 1.6rem; border-radius: 1.25rem; background: var(--nevoa); }
-  #visual .numeros li:nth-child(1) { background: var(--azul); color: var(--branco); }
-  #visual .numeros li:nth-child(1) :is(strong, b) { color: var(--branco); }
-  #visual .numeros b { display: block; font-size: clamp(4rem, 7vw, 6rem); line-height: 1; letter-spacing: -0.05em; }
-  #visual :is(.principios, .ferramentas, .fora, .exemplo) { border-radius: 1.5rem; }
-  #visual .exemplo { border-top: 0; }
-  #visual .ferramentas__lista li { border-top: 0; border-radius: 1rem; }
-  #visual .perguntas { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.5rem 4rem; align-items: start; }
-  #visual .perguntas .titulo-secao { position: sticky; top: calc(var(--topo-altura) + 1.5rem); }
-  @media (max-width: 860px) {
-    #visual .perguntas { grid-template-columns: minmax(0, 1fr); }
-    #visual .perguntas .titulo-secao { position: static; }
-  }
-</style>

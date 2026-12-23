@@ -2,8 +2,12 @@
 import { caminho } from '../lib/caminho.ts';
 import '@fontsource/montserrat/300.css';
 import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/500.css';
 import '@fontsource/montserrat/600.css';
 import '@fontsource/montserrat/700.css';
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/600.css';
+import '@fontsource/source-sans-3/700.css';
 import '../styles/global.css';
 import '../styles/demos.css';
 import Movimento from '../components/Movimento.astro';
@@ -20,8 +24,10 @@ interface Props {
   secoesEm?: string;
   // Itens do menu, quando a página não tem todas as seções.
   itensMenu?: { rotulo: string; href: string }[];
+  // Texto corrido em Source Sans 3, como pede o guia de estilo.
+  guia?: boolean;
 }
-const { titulo = site.titulo, descricao = site.descricao, secoesEm = '/', itensMenu } = Astro.props;
+const { titulo = site.titulo, descricao = site.descricao, secoesEm = '/', itensMenu, guia = false } = Astro.props;
 // "Conteúdo" só entra no menu quando existir ao menos um artigo publicado.
 const extrasMenu = (await artigosPublicados()).length > 0 ? [{ rotulo: 'Conteúdo', href: '/conteudo/' }] : [];
 ---
@@ -34,10 +40,18 @@ const extrasMenu = (await artigosPublicados()).length > 0 ? [{ rotulo: 'Conteúd
     <meta name="description" content={descricao} />
     <!-- Em avaliação: fora dos buscadores. Apagar a linha abaixo para lançar o site. -->
     <meta name="robots" content="noindex, nofollow">
+    {/* Imagem que aparece quando o link é enviado no WhatsApp ou nas redes. */}
+    {guia && (
+      <Fragment>
+        <meta property="og:title" content={titulo} />
+        <meta property="og:description" content={descricao} />
+        <meta property="og:image" content={site.endereco + caminho('/compartilhar.png')} />
+      </Fragment>
+    )}
     <link rel="icon" href={caminho('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#0F1E36" />
   </head>
-  <body>
+  <body class={guia ? 'guia' : undefined}>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <Topo extras={extrasMenu} secoesEm={secoesEm} itens={itensMenu} />
     <main id="conteudo">

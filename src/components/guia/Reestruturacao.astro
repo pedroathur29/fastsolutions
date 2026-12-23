@@ -1,0 +1,58 @@
+---
+import ReestDetalhes from '../partes/ReestDetalhes.astro';
+import Peca from '../Peca.astro';
+import { etapas } from '../../data/conteudo.ts';
+---
+<section class="secao secao--nevoa" id="reestruturacao" aria-labelledby="reest-titulo">
+  <div class="dentro">
+    <span class="chapeu">Reestruturação de processos e sistemas com IA</span>
+    <h2 class="titulo-secao" id="reest-titulo">Menos trabalho manual, menos erro, menos licença paga à toa. Com a economia medida em reais.</h2>
+    <p class="abertura">
+      Muitas empresas pagam por trabalho que a IA já pode fazer: digitar, copiar e conferir linha por linha. A
+      reestruturação ataca esse custo na empresa inteira, não só no financeiro. Quem desenha a mudança é um executivo de
+      finanças. Por isso cada automação nasce de uma conta: quanto o processo custa hoje e quanto deve custar depois. A
+      medição mostra o número real.
+    </p>
+
+    <h3 class="sub">Como funciona</h3>
+    <Peca nome="metodo" recorte="0 24 1200 590" desenha />
+    <details class="abre">
+    <summary>Ver cada passo em detalhe</summary>
+    <ol class="etapas abre__corpo">
+      {etapas.map(([titulo, texto]) => <li><strong>{titulo}</strong> {texto}</li>)}
+    </ol>
+    </details>
+
+    <ReestDetalhes pecas />
+  </div>
+</section>
+
+<style>
+  .sub { margin-top: 3.5rem; }
+  .etapas {
+    list-style: none;
+    counter-reset: etapa;
+    padding: 0;
+    margin: 1.5rem 0 1.5rem;
+    max-width: 52rem;
+  }
+  .etapas li {
+    counter-increment: etapa;
+    position: relative;
+    padding: 0 0 1.25rem 3.5rem;
+    min-height: 2.5rem;
+  }
+  .etapas li::before {
+    content: counter(etapa);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    background: var(--marinho);
+    color: var(--branco);
+    font-weight: 700;
+  }
+</style>

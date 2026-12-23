@@ -1,6 +1,7 @@
 ---
 // Processos, medição da economia e exemplo fictício. Usado na página principal e na de teste.
-import MuralHoras from '../ilustracoes/MuralHoras.astro';
+import Recolhe from '../Recolhe.astro';
+import Peca from '../Peca.astro';
 import BotaoWhats from '../BotaoWhats.astro';
 import { site } from '../../data/site.ts';
 
@@ -12,8 +13,16 @@ const horas: [string, number, number][] = [
   ['Fechamento e relatório', 40, 16],
 ];
 
-interface Props { mural?: boolean }
-const { mural = false } = Astro.props;
+// pecas: gráficos do pacote de imagens no lugar das barras e da conta escrita (só na página principal).
+interface Props { pecas?: boolean }
+const { pecas = false } = Astro.props;
+
+// A faixa de números tem três quadros; cada um é um recorte do mesmo desenho.
+const quadros = [
+  ['0 0 376 300', 'Exemplo fictício: conciliação bancária de 60 horas para 8 horas por mês, medida por registro de horas, 2 meses antes e 2 meses depois.'],
+  ['412 0 376 300', 'Exemplo fictício: relatório de fechamento pronto no 3º dia útil, antes no 10º, medido pela data de entrega.'],
+  ['824 0 376 300', 'Exemplo fictício: contas a pagar de 50 horas para 15 horas por mês, medidas pelo tempo por documento.'],
+];
 
 const exemplo = [
   ['Conciliação bancária', '60 h por mês, 2 pessoas conferindo linha por linha', '8 h por mês, 1 pessoa revisa só as exceções', 'Registro de horas, 2 meses antes e 2 meses depois'],
@@ -23,7 +32,8 @@ const exemplo = [
   ['Sistemas', 'Sistema duplicado: R$ 1.800 por mês', 'Desligado', 'Faturas do fornecedor'],
 ];
 ---
-    <h3 class="sub">Quais processos</h3>
+    <Recolhe titulo="Quais processos entram" recolhido={pecas}>
+    <h3 slot="titulo" class="sub">Quais processos</h3>
     <div class="grade-2">
       <div>
         <h4>No financeiro</h4>
@@ -42,8 +52,10 @@ const exemplo = [
       </div>
     </div>
     <p>A lista da sua empresa sai do diagnóstico.</p>
+    </Recolhe>
 
-    <h3 class="sub">Como medimos a economia</h3>
+    <Recolhe titulo="Como medimos a economia" recolhido={pecas}>
+    <h3 slot="titulo" class="sub">Como medimos a economia</h3>
     <p>Antes de começar, combinamos por escrito três coisas: a linha de base, o período de medição e quem na sua empresa valida o número.</p>
     <dl class="formulas">
       <div><dt>Custo-hora completo</dt><dd>= (salário + encargos + benefícios) ÷ horas trabalhadas no mês.</dd></div>
@@ -61,7 +73,10 @@ const exemplo = [
         <p>Horas que a equipe deixa de gastar em tarefa manual. Viram dinheiro quando você decide o destino delas: absorver o crescimento sem contratar, levar pessoas para tarefas de mais valor ou ajustar a estrutura. A decisão é sua. Nós mostramos o número de cada opção.</p>
       </div>
     </div>
-    <p>No CFO as a Service, você vê todo mês a economia realizada contra a projetada. <strong>Não prometemos número. Medimos.</strong></p>
+    </Recolhe>
+    <p class:list={{ medimos: pecas }}>No CFO as a Service, você vê todo mês a economia realizada contra a projetada. <strong>Não prometemos número. Medimos.</strong></p>
+
+    {pecas && <div class="quadros">{quadros.map(([recorte, descricao]) => <Peca nome="numeros" recorte={recorte} descricao={descricao} />)}</div>}
 
     <div class="exemplo">
       <details class="abre">
@@ -72,7 +87,7 @@ const exemplo = [
         caso de cliente nem promessa de resultado.
       </p>
       <p><strong>Empresa do exemplo:</strong> distribuidora fictícia com 40 funcionários. Custo-hora completo usado na conta: R$ 50.</p>
-      {mural ? <MuralHoras /> : (
+      {pecas ? <Fragment><Peca nome="horas" recorte="60 18 1080 690" /><Peca nome="cascata" recorte="60 18 1080 670" /></Fragment> : (
       <div class="barras" data-animar>
         {horas.map(([nome, antes, depois]) => (
           <div class="barras__item">
@@ -109,14 +124,14 @@ const exemplo = [
         </table>
       </div>
       </details>
-      <h4>A conta do exemplo fictício</h4>
+      {!pecas && <Fragment><h4>A conta do exemplo fictício</h4>
       <ul class="lista conta">
         <li>Horas liberadas: 52 + 35 + 16 + 24 = 127 h por mês. A R$ 50 a hora, são <strong>R$ 6.350 por mês de capacidade liberada</strong>.</li>
         <li>Caixa que deixa de sair: R$ 1.200 em multas e juros + R$ 1.800 da licença = R$ 3.000 por mês.</li>
         <li>Custo mensal da solução: R$ 1.200.</li>
         <li><strong>Efeito líquido no caixa: R$ 1.800 por mês</strong> (R$ 3.000 menos R$ 1.200).</li>
         <li><strong>Economia mensal líquida: R$ 8.150</strong> (R$ 6.350 de capacidade + R$ 1.800 de caixa).</li>
-      </ul>
+      </ul></Fragment>}
       <p>Com o investimento do projeto na mesa, a mesma conta mostra o payback de duas formas: só com o efeito no caixa (R$ 1.800 por mês) e com a capacidade liberada (R$ 8.150 por mês).</p>
       </div>
       </details>
@@ -142,6 +157,10 @@ const exemplo = [
   .formulas dd { margin: 0.25rem 0 0; }
   .ganhos > div { background: var(--branco); padding: 1.25rem 1.5rem; }
   .ganhos p { margin: 0; }
+  .medimos { margin-top: 2rem; }
+  .quadros { margin-top: 2.5rem; display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quadros :global(.figura) { margin: 0; }
+  @media (max-width: 760px) { .quadros { grid-template-columns: minmax(0, 26rem); } }
   .exemplo {
     margin-top: 2.5rem;
     background: var(--branco);
