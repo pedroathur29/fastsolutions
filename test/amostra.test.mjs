@@ -1,9 +1,9 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { construir } from './ajuda.mjs';
+import { construir, textoVisivel } from './ajuda.mjs';
 
-const internas = ['cfo-as-a-service/', 'ia-e-seguranca/', 'politica-de-privacidade/'];
+const internas = ['cfo-as-a-service/', 'ia-e-seguranca/', 'politica-de-privacidade/', 'como-medimos-a-economia/'];
 let ler, pagina, principal;
 before(() => {
   ({ ler } = construir());
@@ -13,11 +13,46 @@ before(() => {
 const main = (html) => html.match(/<main[\s\S]*<\/main>/)[0];
 const camada = () => ['Imersao', 'ImersaoEstilo'].map((n) => readFileSync(new URL(`../src/components/${n}.astro`, import.meta.url), 'utf8')).join('');
 
-test('a amostra e as páginas internas são cópias fiéis da página de teste', () => {
-  for (const p of ['', ...internas]) {
-    const original = main(ler(`teste/${p}index.html`)).replaceAll('/teste/', '/amostra/');
-    assert.ok(main(ler(`amostra/${p}index.html`)) === original, p || 'início');
-  }
+const texto = (p) => textoVisivel(ler(`amostra/${p}index.html`));
+
+test('a página fica na ordem pedida, sem as partes retiradas', () => {
+  const ids = [...pagina.matchAll(/<section[^>]* id="([\w-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['sinais', 'como-funciona', 'cfo', 'reestruturacao', 'ia', 'trajetoria', 'perguntas', 'contato']);
+  assert.doesNotMatch(pagina, /figura--(passos|comparativo|escada|horas|numeros)|Ver mais 5 frases|Ver cada passo|É para você se/);
+  assert.equal((texto('').match(/andar juntos/g) ?? []).length, 1);
+});
+
+test('valores de economia e nomes retirados não aparecem em nenhuma página da amostra', () => {
+  for (const p of ['', ...internas]) assert.doesNotMatch(ler(`amostra/${p}index.html`), /\b[31] milh(ão|ões) por ano|NetSuite|Salesforce|INPG|FGV/, p);
+});
+
+test('só restam colchetes na privacidade e na devolução dos dados', () => {
+  const colchetes = (p) => texto(p).match(/\[[^\]]+\]/g) ?? [];
+  for (const p of ['', 'cfo-as-a-service/', 'como-medimos-a-economia/']) assert.deepEqual(colchetes(p), [], p);
+  assert.deepEqual(colchetes('ia-e-seguranca/'), ['[Procedimento de devolução e exclusão de dados no fim do contrato: a confirmar.]']);
+  assert.equal(main(ler('amostra/politica-de-privacidade/index.html')), main(ler('teste/politica-de-privacidade/index.html')).replaceAll('/teste/', '/amostra/'));
+});
+
+test('preços e condições dos três níveis', () => {
+  const t = texto('cfo-as-a-service/');
+  for (const x of ['25 horas por mês', '40 horas por mês', '60 horas por mês', 'R$ 8.750 por mês', 'R$ 14.000 por mês', 'R$ 21.000 por mês',
+    'Quinzenal', 'Semanal', '10º dia útil', 'prazo mínimo de 3 meses', 'aviso de 30 dias']) assert.ok(t.includes(x), x);
+  assert.ok(texto('').includes('preço fixo de R$ 8.750 · 3 semanas'));
+  assert.ok(texto('').includes('de R$ 5 milhões a R$ 100 milhões por ano'));
+});
+
+test('respostas das perguntas com até 50 palavras', () => {
+  const bloco = pagina.match(/id="perguntas"[\s\S]*?<\/section>/)[0];
+  const respostas = [...bloco.matchAll(/abre__corpo[^>]*>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => textoVisivel(m[1]));
+  assert.equal(respostas.length, 9);
+  for (const r of respostas) assert.ok(r.split(' ').length <= 50, `${r.split(' ').length}: ${r}`);
+});
+
+test('rodapé só com cidade, WhatsApp e avisos', () => {
+  const r = textoVisivel(pagina.match(/<footer class="rodape"[\s\S]*<\/footer>/)[0]);
+  assert.match(r, /Fast Solutions · Campinas, São Paulo Fale direto pelo WhatsApp/);
+  assert.match(r, /não garante resultado financeiro/);
+  assert.doesNotMatch(r, /CNPJ|Ltda|LinkedIn|e-mail/);
 });
 
 test('quem navega pela amostra não sai dela', () => {
@@ -32,8 +67,8 @@ test('quem navega pela amostra não sai dela', () => {
 test('só a amostra recebe a camada de movimento', () => {
   for (const p of ['', ...internas]) {
     assert.match(ler(`amostra/${p}index.html`), /data-imersao/);
-    assert.doesNotMatch(ler(`teste/${p}index.html`), /data-imersao/);
   }
+  assert.doesNotMatch(ler('teste/index.html'), /data-imersao/);
   assert.doesNotMatch(principal, /data-imersao|\/amostra\//);
 });
 

@@ -56,13 +56,13 @@ const extrasMenu = (await artigosPublicados()).length > 0 ? [{ rotulo: 'Conteúd
     <meta name="theme-color" content="#0F1E36" />
     {secoesEm === AMOSTRA && <ImersaoEstilo />}
   </head>
-  <body class={guia ? 'guia' : undefined}>
+  <body class={guia ? (secoesEm === AMOSTRA ? 'guia amostra' : 'guia') : undefined}>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <Topo extras={extrasMenu} secoesEm={secoesEm} itens={itensMenu} inicio={guia ? secoesEm : '/'} />
     <main id="conteudo">
       <slot />
     </main>
-    <Rodape guia={guia} />
+    <Rodape guia={guia} amostra={secoesEm === AMOSTRA} />
     {guia ? <MovimentoLeve /> : <Movimento />}
     {secoesEm === AMOSTRA && <Imersao />}
     <a class="whats-fixo" href={linkWhats(site.mensagens.hero)} target="_blank" rel="noopener" aria-label="Falar no WhatsApp">

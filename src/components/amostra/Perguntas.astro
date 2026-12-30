@@ -1,0 +1,43 @@
+---
+// Perguntas da amostra: respostas de até 50 palavras, com link quando há detalhe em página interna.
+import { caminho } from '../../lib/caminho.ts';
+import { inicioDe } from '../../lib/inicio.ts';
+import { oferta } from '../../data/oferta.ts';
+
+const inicio = inicioDe(Astro.url);
+// [pergunta, resposta, página interna, texto do link]
+const perguntas: [string, string, string?, string?][] = [
+  ['Quanto custa?', `A primeira conversa não tem custo. O diagnóstico custa ${oferta.diagnostico}, preço fixo. O CFO as a Service parte de ${oferta.cfo}, conforme dedicação e complexidade. A reestruturação tem preço fechado depois do diagnóstico, com pagamento por etapa entregue. Licenças e IA entram na proposta.`, 'cfo-as-a-service/#niveis', 'Ver os níveis e os preços'],
+  ['Preciso trocar meus sistemas?', 'Não necessariamente. A automação parte do que você já usa: sistema de gestão, planilhas, extratos, e-mail e WhatsApp. O diagnóstico indica o que manter, ajustar, integrar, trocar ou desligar. Trocar só entra na recomendação quando a conta mostra que manter custa mais, com custo e prazo na mesa.'],
+  ['A IA decide sozinha ou mexe no meu dinheiro?', 'Não. A IA concilia, confere, prepara e alerta. Quem decide é uma pessoa. Nenhum pagamento sai sem aprovação de alguém da sua empresa e, acima da alçada, duas pessoas aprovam. O que foge da regra vai para uma pessoa, e tudo fica registrado.'],
+  ['Meus dados ficam seguros?', `A IA acessa só os dados que você autorizar, e você pode retirar o acesso quando quiser. Dados pessoais seguem a LGPD. ${oferta.dadosIA}`, 'ia-e-seguranca/', 'Ver IA e segurança'],
+  ['Como vocês medem a economia? Vocês garantem resultado?', 'Não garantimos. Medimos. Antes de começar, combinamos por escrito a linha de base, o período de medição e quem na sua empresa valida o número. Depois, mostramos a economia realizada contra a projetada, separando o efeito no caixa da capacidade liberada.', 'como-medimos-a-economia/', 'Ver como medimos a economia'],
+  ['Qual a diferença para um BPO financeiro e para o meu contador?', 'O contador cuida da contabilidade e das obrigações fiscais. O BPO financeiro (terceirização da rotina) lança, paga e concilia. O CFO as a Service lidera: organiza o caixa e o fechamento, planeja, apoia as decisões e responde pelos números com você. Trabalhamos junto com os dois.', 'cfo-as-a-service/', 'Ver o que o serviço cobre'],
+  ['Em quanto tempo começamos?', `A primeira conversa acontece em até ${oferta.ateConversa}. O diagnóstico começa em até ${oferta.ateDiagnostico} e leva ${oferta.prazoDiagnostico}. No CFO as a Service, as primeiras entregas saem em até ${oferta.entregas}: caixa consolidado, calendário de fechamento e primeira reunião de resultados.`],
+  ['O atendimento é remoto ou presencial?', 'A rotina é remota, com reuniões por vídeo e contato por WhatsApp. Visitas presenciais são combinadas na proposta, conforme a necessidade. O diagnóstico pode incluir uma visita à operação, quando o processo pede.'],
+  ['Para quem não é?', 'Para quem quer só um software pronto, só contabilidade ou só terceirizar a rotina; quer que a IA pague sozinha; quer garantia de economia; procura recomendação de investimentos; ou não tem ninguém para acompanhar o trabalho.'],
+];
+---
+<section class="secao secao--nevoa" id="perguntas" aria-labelledby="perg-titulo">
+  <div class="dentro perguntas">
+    <h2 class="titulo-secao" id="perg-titulo">Perguntas frequentes</h2>
+    <div>
+      {perguntas.map(([p, r, pagina, rotulo]) => (
+        <details class="abre">
+          <summary>{p}</summary>
+          <div class="abre__corpo">
+            <p>{r}</p>
+            {pagina && <a class="mais" href={caminho(inicio + pagina)}>{rotulo}</a>}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .perguntas { max-width: 52rem; }
+  .perguntas p { margin: 0; }
+  .mais { display: inline-block; padding-block: 0.6rem; }
+  .perguntas summary { font-size: 1.08rem; }
+</style>

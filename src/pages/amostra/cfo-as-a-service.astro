@@ -1,5 +1,16 @@
 ---
-// A mesma página interna da versão de teste, com o movimento da amostra.
-import Pagina from '../teste/cfo-as-a-service.astro';
+// Página interna da amostra: escopo, níveis e mês a mês do CFO as a Service.
+import Base from '../../layouts/Base.astro';
+import Voltar from '../../components/Voltar.astro';
+import CfoDetalhes from '../../components/amostra/CfoDetalhes.astro';
+import { inicioDe } from '../../lib/inicio.ts';
 ---
-<Pagina />
+<Base guia titulo="CFO as a Service em detalhe (amostra) | Fast Solutions" secoesEm={inicioDe(Astro.url)}>
+  <section class="secao" aria-labelledby="cfo-titulo">
+    <div class="dentro">
+      <Voltar ancora="#cfo" />
+      <h1 class="titulo-secao" id="cfo-titulo">CFO as a Service em detalhe</h1>
+      <CfoDetalhes />
+    </div>
+  </section>
+</Base>

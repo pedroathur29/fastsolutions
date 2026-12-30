@@ -1,0 +1,88 @@
+---
+// Fórmula, exemplo fictício e tabela da medição da economia. Só na página interna.
+import Peca from '../Peca.astro';
+import BotaoWhats from '../BotaoWhats.astro';
+import { site } from '../../data/site.ts';
+
+// A faixa de números tem três quadros; cada um é um recorte do mesmo desenho.
+const quadros = [
+  ['0 0 376 300', 'Exemplo fictício: conciliação bancária de 60 horas para 8 horas por mês, medida por registro de horas, 2 meses antes e 2 meses depois.'],
+  ['412 0 376 300', 'Exemplo fictício: relatório de fechamento pronto no 3º dia útil, antes no 10º, medido pela data de entrega.'],
+  ['824 0 376 300', 'Exemplo fictício: contas a pagar de 50 horas para 15 horas por mês, medidas pelo tempo por documento.'],
+];
+
+const exemplo = [
+  ['Conciliação bancária', '60 h por mês, 2 pessoas conferindo linha por linha', '8 h por mês, 1 pessoa revisa só as exceções', 'Registro de horas, 2 meses antes e 2 meses depois'],
+  ['Contas a pagar', '50 h por mês digitando boletos e notas em 2 sistemas; R$ 1.500 por mês em multas e juros', '15 h por mês conferindo o que a IA leu; R$ 300 por mês em multas e juros', 'Tempo por documento e multas pagas no período'],
+  ['Compras', '24 h por mês cotando e aprovando por e-mail', '8 h por mês em um fluxo único, com aprovação por alçada', 'Horas registradas e prazo de cada pedido'],
+  ['Fechamento e relatório', '40 h por mês; relatório pronto no 10º dia útil', '16 h por mês; relatório pronto no 3º dia útil', 'Horas registradas e data de entrega'],
+  ['Sistemas', 'Sistema duplicado: R$ 1.800 por mês', 'Desligado', 'Faturas do fornecedor'],
+];
+---
+    <p>Antes de começar, combinamos por escrito três coisas: a linha de base, o período de medição e quem na sua empresa valida o número.</p>
+    <dl class="formulas">
+      <div><dt>Custo-hora completo</dt><dd>= (salário + encargos + benefícios) ÷ horas trabalhadas no mês.</dd></div>
+      <div><dt>Economia mensal líquida</dt><dd>= (horas por mês antes menos horas por mês depois) × custo-hora completo + multas, juros e erros evitados + licenças desligadas e contratos renegociados, menos o custo mensal da solução (licenças, uso de IA e manutenção).</dd></div>
+      <div><dt>Payback em meses</dt><dd>calculado de duas formas: <strong>em caixa</strong> = investimento no projeto ÷ efeito líquido no caixa; <strong>com a capacidade liberada</strong> = investimento no projeto ÷ economia mensal líquida.</dd></div>
+    </dl>
+    <p>O relatório separa dois tipos de ganho:</p>
+    <div class="grade-2 ganhos">
+      <div>
+        <h4>Efeito no caixa</h4>
+        <p>O que deixa de sair. Multas e juros evitados, pagamentos errados ou em duplicidade evitados, licenças desligadas e contratos renegociados, menos o custo da solução.</p>
+      </div>
+      <div>
+        <h4>Capacidade liberada</h4>
+        <p>Horas que a equipe deixa de gastar em tarefa manual. Viram dinheiro quando você decide o destino delas: absorver o crescimento sem contratar, levar pessoas para tarefas de mais valor ou ajustar a estrutura. A decisão é sua. Nós mostramos o número de cada opção.</p>
+      </div>
+    </div>
+
+    <h2 class="sub">Exemplo fictício de antes e depois</h2>
+      <p class="aviso">
+        <strong>Exemplo fictício.</strong> Empresa e números inventados, só para mostrar o formato do relatório. Não é
+        caso de cliente nem promessa de resultado.
+      </p>
+      <p><strong>Empresa do exemplo:</strong> distribuidora fictícia com 40 funcionários. Custo-hora completo usado na conta: R$ 50.</p>
+      <div class="quadros">{quadros.map(([recorte, descricao]) => <Peca nome="numeros" recorte={recorte} descricao={descricao} />)}</div>
+      <Peca nome="horas" recorte="60 18 1080 690" />
+      <Peca nome="cascata" recorte="60 18 1080 670" />
+      <p>Com o investimento do projeto na mesa, a mesma conta mostra o payback de duas formas: só com o efeito no caixa (R$ 1.800 por mês) e com a capacidade liberada (R$ 8.150 por mês).</p>
+
+    <h3 class="sub">A tabela completa, com sistemas e como medimos</h3>
+      <div class="tabela-moldura">
+        <table class="tabela">
+          <thead>
+            <tr><th scope="col">Processo</th><th scope="col">Antes</th><th scope="col">Depois</th><th scope="col">Como medimos</th></tr>
+          </thead>
+          <tbody>
+            {exemplo.map(([processo, antes, depois, como]) => (
+              <tr>
+                <th scope="row">{processo}</th>
+                <td data-rotulo="Antes">{antes}</td>
+                <td data-rotulo="Depois">{depois}</td>
+                <td data-rotulo="Como medimos">{como}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    <div class="botoes"><BotaoWhats mensagem={site.mensagens.reestruturacao}>Quero reduzir custos com IA</BotaoWhats></div>
+
+<style>
+  .sub { margin-top: 3rem; }
+  .formulas { margin: 1.5rem 0; max-width: 52rem; }
+  .formulas > div {
+    background: var(--nevoa);
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--marinho);
+    margin-bottom: 0.75rem;
+  }
+  .formulas dt { font-weight: 700; color: var(--marinho); }
+  .formulas dd { margin: 0.25rem 0 0; }
+  .ganhos > div { background: var(--nevoa); padding: 1.25rem 1.5rem; }
+  .ganhos p { margin: 0; }
+  .quadros { margin-top: 2.5rem; display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quadros :global(.figura) { margin: 0; }
+  @media (max-width: 1000px) { .quadros { grid-template-columns: minmax(0, 26rem); } }
+  .aviso { background: var(--pendente); border-left-color: var(--marinho); }
+</style>

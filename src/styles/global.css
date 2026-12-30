@@ -375,3 +375,20 @@ mark.pendente {
 .guia .topo__logo { padding-block: 0.8rem; }
 .guia .rodape a { padding-block: 0.6rem; }
 .guia .rodape img { margin-bottom: 1rem; }
+
+/* ---------- Amostra: menos espaço vazio no celular ---------- */
+@media (max-width: 700px) {
+  .amostra { --espaco-secao: 2rem; }
+  .amostra main > .secao .figura { margin-block: 1.25rem; }
+  .amostra main .sub { margin-top: 1.75rem; }
+  .amostra main .botoes { margin: 1.25rem 0 0; }
+  .amostra main .botoes:not(:last-child) { margin-bottom: 1rem; }
+  .amostra main .custo { margin-top: 1.75rem; }
+  .amostra main .numeros { grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-block: 1.25rem; }
+  .amostra main .numeros li { padding: 0.9rem 0; }
+  .amostra main .numeros li:nth-child(2) { border-top: 0; }
+  .amostra main .aviso { padding: 0.8rem 1rem; font-size: 1rem; }
+  .amostra main .passos { margin-top: 1.5rem; gap: 1rem; }
+  .amostra main .passo { padding: 1.25rem; }
+  .amostra .rodape { padding-top: 2.25rem; }
+}

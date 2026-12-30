@@ -5,8 +5,9 @@ import { site } from '../data/site.ts';
 import { linkWhats } from '../lib/whatsapp.ts';
 import Pendente from './Pendente.astro';
 // guia: rodapé da versão nova, sem a frase que ainda não foi aprovada.
-interface Props { guia?: boolean }
-const { guia = false } = Astro.props;
+// amostra: só cidade, WhatsApp e avisos legais, como o sócio-fundador pediu.
+interface Props { guia?: boolean; amostra?: boolean }
+const { guia = false, amostra = false } = Astro.props;
 ---
 <footer class="rodape">
   <div class="rodape__dentro">
@@ -14,16 +15,20 @@ const { guia = false } = Astro.props;
       <img src={caminho('/logo-escuro.svg')} alt="Fast Solutions" width="220" height="31" />
       {!guia && <p class="rodape__frase">{site.frase}</p>}
     </div>
-    <p class="rodape__linha">
+    {amostra ? <p class="rodape__linha">
+      Fast Solutions · Campinas, São Paulo<br />
+      <a href={linkWhats(site.mensagens.final)} target="_blank" rel="noopener">Fale direto pelo WhatsApp</a> {site.numeroFormatado}<br />
+      <a href={caminho(`${inicioDe(Astro.url)}politica-de-privacidade/`)}>Política de Privacidade</a>
+    </p> : <p class="rodape__linha">
       Fast Solutions · {guia ? 'CFO as a Service' : 'CFO sob demanda'} com IA para pequenas e médias empresas ·
       <Pendente texto="[e-mail]" /> · WhatsApp
       <a href={linkWhats(site.mensagens.final)} target="_blank" rel="noopener">{site.numeroFormatado}</a> ·
       {guia
         ? <Fragment><Pendente texto="[LinkedIn da empresa]" /> · <a href={caminho(`${inicioDe(Astro.url)}politica-de-privacidade/`)}>Política de Privacidade</a></Fragment>
         : <Pendente texto="[LinkedIn da empresa] · [Política de Privacidade]" />}
-    </p>
+    </p>}
     <p class="rodape__legal">
-      <Pendente texto={`${site.razaoSocial} · CNPJ [CNPJ] · [endereço].`} />
+      {!amostra && <Pendente texto={`${site.razaoSocial} · CNPJ [CNPJ] · [endereço].`} />}
       A Fast Solutions não faz recomendação de investimentos e não garante resultado financeiro. Os resultados
       citados vêm da trajetória do sócio-fundador, nas empresas em que atuou, e não são resultados de clientes nem
       promessa para a sua empresa.

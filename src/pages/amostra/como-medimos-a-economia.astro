@@ -1,0 +1,16 @@
+---
+// Página interna da amostra: fórmula, exemplo fictício e tabela da medição da economia.
+import Base from '../../layouts/Base.astro';
+import Voltar from '../../components/Voltar.astro';
+import Medicao from '../../components/amostra/Medicao.astro';
+import { inicioDe } from '../../lib/inicio.ts';
+---
+<Base guia titulo="Como medimos a economia (amostra) | Fast Solutions" secoesEm={inicioDe(Astro.url)}>
+  <section class="secao" aria-labelledby="medir-titulo">
+    <div class="dentro">
+      <Voltar ancora="#reestruturacao" />
+      <h1 class="titulo-secao" id="medir-titulo">Como medimos a economia</h1>
+      <Medicao />
+    </div>
+  </section>
+</Base>

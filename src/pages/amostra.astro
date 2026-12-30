@@ -1,5 +1,25 @@
 ---
-// AMOSTRA: cópia da página de teste. O layout Base acrescenta a camada de movimento (Imersao.astro).
-import Pagina from './teste.astro';
+// AMOSTRA: versão curta, com seções próprias. A camada de movimento (Imersao.astro) vem do layout Base.
+import Base from '../layouts/Base.astro';
+import { AMOSTRA } from '../lib/inicio.ts';
+import Hero from '../components/amostra/Hero.astro';
+import Sinais from '../components/amostra/Sinais.astro';
+import Oferta from '../components/amostra/Oferta.astro';
+import Cfo from '../components/amostra/Cfo.astro';
+import Reestruturacao from '../components/amostra/Reestruturacao.astro';
+import ComoIA from '../components/guia/ComoIA.astro';
+import Trajetoria from '../components/amostra/Trajetoria.astro';
+import Perguntas from '../components/amostra/Perguntas.astro';
+import ChamadaFinal from '../components/amostra/ChamadaFinal.astro';
 ---
-<Pagina titulo="Amostra do novo visual | Fast Solutions" />
+<Base guia titulo="Amostra do novo visual | Fast Solutions" secoesEm={AMOSTRA}>
+  <Hero />
+  <Sinais />
+  <Oferta />
+  <Cfo />
+  <Reestruturacao />
+  <ComoIA />
+  <Trajetoria />
+  <Perguntas />
+  <ChamadaFinal />
+</Base>

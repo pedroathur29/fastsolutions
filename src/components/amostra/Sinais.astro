@@ -1,0 +1,70 @@
+---
+import Peca from '../Peca.astro';
+import BotaoWhats from '../BotaoWhats.astro';
+import { sinais } from '../../data/sinais.ts';
+
+import { site } from '../../data/site.ts';
+
+// Quatro frases, de temas diferentes.
+const frases = [0, 2, 3, 7].map((i) => sinais[i]);
+---
+<section class="secao" id="sinais" aria-labelledby="sinais-titulo">
+  <div class="dentro">
+    <h2 class="titulo-secao" id="sinais-titulo">Alguma destas frases é sua?</h2>
+    <p class="abertura">
+      Elas aparecem em empresas de todos os setores. Quase nunca é falta de esforço. Falta alguém sênior olhando os
+      números todo mês, e sobra trabalho manual em sistemas que não conversam entre si.
+    </p>
+
+    <ul class="sinais">
+      {frases.map(([tema, frase]) => (
+        <li class="sinal">
+          <span class="sinal__tema">{tema}</span>
+          <q class="sinal__frase">{frase}</q>
+        </li>
+      ))}
+    </ul>
+
+    <div class="custo">
+      <h3>O custo que não aparece com esse nome</h3>
+      <Peca nome="iceberg" recorte="60 24 1080 730" />
+      <p>
+        Esse custo fica espalhado pela operação e quase nunca vira uma linha própria no DRE (o demonstrativo de
+        resultado da empresa).
+      </p>
+      <BotaoWhats mensagem={site.mensagens.diagnostico}>Quero saber quanto isso me custa</BotaoWhats>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sinais {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    column-gap: 2.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    border-top: 1px solid var(--linha);
+  }
+  .sinal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .sinal__tema { font-size: 0.85rem; font-weight: 600; color: var(--azul); }
+  .sinal__frase {
+    flex: 1;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--marinho);
+    line-height: 1.45;
+    quotes: '“' '”';
+  }
+  .custo {
+    margin-top: 2.5rem;
+  }
+  .custo p { max-width: 46rem; }
+</style>
