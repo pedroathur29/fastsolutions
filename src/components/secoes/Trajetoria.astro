@@ -4,12 +4,12 @@ const numeros: [string, number, string, string][] = [
   ['Mais de ', 20, ' anos', 'em finanças corporativas'],
   ['Mais de R$ ', 50, ' milhões', 'em crédito viabilizado'],
   ['Mais de R$ ', 20, ' milhões', 'em financiamentos renegociados'],
-  ['Mais de R$ ', 3, ' milhões por ano', 'de economia em despesas operacionais com renegociação de contratos'],
+  ['Equipes de até ', 30, ' pessoas', 'lideradas'],
 ];
 
 const grupos = [
   ['Custos, contratos e compras', [
-    'Como gerente administrativo-financeiro, mais de R$ 1 milhão por ano de economia em despesas operacionais e contratos renegociados para ajustar os compromissos ao caixa.',
+    'Como gerente administrativo-financeiro, redução de despesas operacionais e renegociação de contratos para ajustar os compromissos ao caixa.',
     'Prazo do processo de compras 30% menor.',
   ]],
   ['Cobrança e crédito a clientes', [
@@ -18,7 +18,7 @@ const grupos = [
     'Como gerente administrativo-financeiro, inadimplência de 4% para 2%.',
   ]],
   ['Processos e sistemas', [
-    'Implantações de ERP (Oracle NetSuite), de faturamento e CRM (Salesforce) e de uma plataforma de compras.',
+    'Implantações de ERP, de faturamento e CRM e de uma plataforma de compras.',
     'Revisão de negócio com mais de 50 iniciativas de automação de processos.',
     'Como gerente de operações, implantação de ERP e estoque rebalanceado em cerca de 30%.',
   ]],
@@ -29,7 +29,6 @@ const grupos = [
   ]],
   ['Diagnóstico e pessoas', [
     'Como especialista financeiro sênior em uma consultoria de gestão financeira, diagnósticos econômico-financeiros de empresas clientes: rentabilidade por unidade de negócio, EBITDA (resultado da operação antes de juros, impostos, depreciação e amortização), margem de contribuição, ponto de equilíbrio e ciclo de caixa. Também painéis gerenciais, modelo de fluxo de caixa, políticas e treinamento.',
-    'Liderou equipes de até 30 pessoas.',
     'Conduziu um workshop de IA para Finanças voltado a uma equipe financeira.',
   ]],
 ] as const;
@@ -54,6 +53,11 @@ const ferramentas = [
         <li><strong>{antes}<b data-contar={valor}>{valor}</b>{depois}</strong> <span>{rotulo}</span></li>
       ))}
     </ul>
+
+    <p>
+      <strong>Renegociação de contratos:</strong> a economia depende do tamanho e do potencial dos contratos de cada
+      empresa. O diagnóstico estima a sua, em reais.
+    </p>
 
     <div class="grupos">
       {grupos.map(([tema, itens]) => (

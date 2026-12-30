@@ -22,7 +22,7 @@ test('um único h1, com o título da seção 1', () => {
 test('topo traz os 4 selos e o aviso do asterisco', () => {
   for (const selo of [
     'Executivo de finanças com mais de 20 anos',
-    'Mais de R$ 3 milhões por ano de economia com renegociação de contratos*',
+    'Experiência em renegociar contratos e reduzir custos*',
     'Ferramentas de finanças construídas com IA*',
     'A IA confere e alerta. Uma pessoa aprova.',
   ]) assert.ok(texto.includes(selo), selo);

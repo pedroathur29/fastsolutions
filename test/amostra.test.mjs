@@ -1,6 +1,6 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { construir, textoVisivel } from './ajuda.mjs';
 
 const internas = ['cfo-as-a-service/', 'ia-e-seguranca/', 'politica-de-privacidade/', 'como-medimos-a-economia/'];
@@ -22,8 +22,19 @@ test('a página fica na ordem pedida, sem as partes retiradas', () => {
   assert.equal((texto('').match(/andar juntos/g) ?? []).length, 1);
 });
 
-test('valores de economia e nomes retirados não aparecem em nenhuma página da amostra', () => {
-  for (const p of ['', ...internas]) assert.doesNotMatch(ler(`amostra/${p}index.html`), /\b[31] milh(ão|ões) por ano|NetSuite|Salesforce|INPG|FGV/, p);
+// A lista fica em docs/, que não é publicada, para os termos não aparecerem no código público.
+const lista = new URL('../docs/termos-retirados.txt', import.meta.url);
+test('valores de economia e nomes retirados não aparecem em nenhuma página nem no código', { skip: !existsSync(lista) }, () => {
+  const termos = readFileSync(lista, 'utf8').split(/\r?\n/).filter(Boolean);
+  const paginas = ['', 'teste/', 'amostra/'].flatMap((v) => ['', ...(v ? internas : [])].map((p) => `${v}${p}index.html`))
+    .filter((p) => p !== 'teste/como-medimos-a-economia/index.html').map((p) => [p, ler(p)]);
+  const codigo = ['src', 'test', 'public'].flatMap((d) => {
+    const raiz = new URL(`../${d}/`, import.meta.url);
+    return readdirSync(raiz, { recursive: true }).filter((f) => /\.(astro|ts|mjs|js|css|svg|html|json|txt|xml)$/.test(f))
+      .map((f) => [`${d}/${f}`, readFileSync(new URL(f.replaceAll('\\', '/'), raiz), 'utf8')]);
+  });
+  for (const [nome, conteudo] of [...paginas, ...codigo]) for (const termo of termos)
+    assert.doesNotMatch(conteudo.replace(/&nbsp;|\u00a0/g, ' '), new RegExp(`(?<![\\d.,])${termo}`, 'i'), `${nome}: ${termo}`);
 });
 
 test('só restam colchetes na privacidade e na devolução dos dados', () => {

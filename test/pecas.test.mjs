@@ -93,7 +93,7 @@ test('prepararPeca aumenta só as letras pequenas', () => {
 
 test('na versão nova nenhum conteúdo depende de JavaScript para aparecer', () => {
   for (const p of [html, ia, cfo, privacidade]) assert.doesNotMatch(p, /data-contar|data-animar|classList\.add\('js'\)|surgir/);
-  assert.match(textoVisivel(secao('trajetoria')), /Mais de 20 anos.*Mais de R\$ 50 milhões.*Mais de R\$ 20 milhões.*Mais de R\$ 3 milhões por ano/);
+  assert.match(textoVisivel(secao('trajetoria')), /Mais de 20 anos.*Mais de R\$ 50 milhões.*Mais de R\$ 20 milhões.*Equipes de até 30 pessoas/);
 });
 
 test('o rodapé da versão nova não traz a frase que falta aprovar e leva à política', () => {
